@@ -229,7 +229,11 @@ jobs:
           (cd apk && sha256sum *.apk | tee SHA256SUMS.txt)
       - name: Gambar layar aplikasi
         run: |
-          android/ci/step.sh apk-4-screens android/scripts/ui-screenshots.sh || echo "::warning::gambar layar gagal dibuat"
+          # Robolectric mengunduh Android dari Maven saat tes berjalan; unduhan itu kadang terputus.
+          for try in 1 2 3; do
+            android/ci/step.sh apk-4-screens android/scripts/ui-screenshots.sh && break
+            echo "::warning::gambar layar gagal dibuat (percobaan $try)"; sleep 20
+          done
           mkdir -p "$CI_LOGS/screens"; cp android/build/ui-screenshots/{diagnostics,vm-list-tablet,vm-settings,create-progress,create-pick}*.png "$CI_LOGS/screens/" 2>/dev/null || true
       - uses: actions/upload-artifact@v4
         with: { name: VPhone-Android, path: apk }
