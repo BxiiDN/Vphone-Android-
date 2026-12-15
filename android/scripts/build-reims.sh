@@ -91,7 +91,7 @@ EOF
 NM=$ANDROID_NDK_ROOT/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-nm
 READELF=$ANDROID_NDK_ROOT/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf
 "$NM" -D --defined-only "$CHECK/libreims-link-check.so" | grep ' T rvg_android_pointer$' > /dev/null
-ALIGN=$("$READELF" -lW "$CHECK/libreims-link-check.so" | awk '$1 == "LOAD" { print $NF; exit }')
+ALIGN=$("$READELF" -lW "$CHECK/libreims-link-check.so" | awk '$1 == "LOAD" && !seen { print $NF; seen = 1 }') # no early exit: llvm-readelf ends with 74 on a closed pipe
 if [ "$ALIGN" != "0x4000" ]; then
     echo "error: load segments are aligned to $ALIGN, not 16 KiB" >&2
     exit 1

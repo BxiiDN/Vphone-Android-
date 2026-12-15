@@ -40,7 +40,7 @@ if [ ${#missing[@]} -gt 0 ]; then
 fi
 for symbol in qemu_android_main rvg_android_set_vulkan_gipa rvg_android_set_window rvg_android_pointer \
     rvg_android_perf_line vphone_android_cpu_line; do
-  if ! "$READELF" -W --dyn-syms "$QEMU_LIB" | grep -qw "$symbol"; then
+  if ! "$READELF" -W --dyn-syms "$QEMU_LIB" | grep -w "$symbol" >/dev/null; then
     echo "build-apk.sh: $QEMU_LIB does not export $symbol" >&2
     exit 1
   fi
@@ -101,7 +101,7 @@ done
 
 # The helpers are exec'd: a helper that is not a PIE executable cannot be run from nativeLibraryDir.
 for helper in libvphone_vm.so libvusbd.so libusbmuxd_vphone.so libvphone_portfwd.so libvphone_apfs.so libvphone_cli.so; do
-  if ! "$READELF" -h "$STAGE/$helper" | grep -q 'Type:.*DYN'; then
+  if ! "$READELF" -h "$STAGE/$helper" | grep 'Type:.*DYN' >/dev/null; then
     echo "build-apk.sh: $helper is not a PIE executable" >&2
     exit 1
   fi
