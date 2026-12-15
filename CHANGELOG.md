@@ -1,5 +1,12 @@
 # Catatan perubahan
 
+## 0.8.3
+
+- **Patch firmware tidak lagi menghabiskan RAM.** Puncaknya turun dari 5.014 MiB menjadi 210 MiB untuk
+  kernelcache yang sama, dengan hasil yang identik byte demi byte (diukur di runner Linux). Inilah sebab
+  *Patch the firmware* dihentikan dengan status 137 di tablet 8 GB. Pengulangan dari 0.8.2 tetap ada.
+- VM yang gagal di versi sebelumnya bisa dilanjutkan dengan *Retry from the failed step*.
+
 ## 0.8.2
 
 - **Langkah offline yang dihentikan Android diulang sendiri** (membaca driver GPU, menggabungkan, dan
