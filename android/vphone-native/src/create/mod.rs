@@ -95,11 +95,16 @@ pub fn preflight(paths: &Paths, spec: &Spec) -> Preflight {
         p.errors.push(format!("A VM named {} already exists.", spec.name));
     }
     let mem = MemInfo::read();
-    if mem.total_mib < 8 * 1024 {
+    // A device sold as 8 GB reports 7.2 to 7.6 GiB: the kernel and the firmware keep the rest.
+    if mem.total_mib < 6 * 1024 + 512 {
         p.errors.push(format!(
-            "This phone has {} GiB of RAM; creating a VM needs at least 8.",
-            mem.total_mib / 1024
+            "This device has {:.1} GiB of RAM; creating a VM needs a device sold with 8 GB or more.",
+            mem.total_mib as f64 / 1024.0
         ));
+    } else if mem.total_mib < crate::config::SMALL_DEVICE_MIB {
+        p.warnings.push(
+            "This device has 8 GB of RAM: during the restore the guest's memory is kept in a file of up to 6 GB in the app's storage. It is slower than on a 12 GB phone. Close other apps and keep the device charging.".into(),
+        );
     } else if mem.usable_mib() < 7 * 1024 {
         p.warnings.push(format!(
             "Only {} GiB of memory is free right now. Close other apps first; a VM process that runs out of memory stops the creation.",

@@ -23,6 +23,7 @@ import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import com.vphone.android.ui.AppDialog
+import com.vphone.android.ui.CheckUi
 import com.vphone.android.ui.ControlItem
 import com.vphone.android.ui.CreatePickActions
 import com.vphone.android.ui.CreatePickScreen
@@ -31,6 +32,8 @@ import com.vphone.android.ui.CreateProgressActions
 import com.vphone.android.ui.CreateProgressScreen
 import com.vphone.android.ui.CreateProgressUi
 import com.vphone.android.ui.CreateStep
+import com.vphone.android.ui.DiagnosticsScreen
+import com.vphone.android.ui.DiagnosticsUi
 import com.vphone.android.ui.DialogSpec
 import com.vphone.android.ui.Fact
 import com.vphone.android.ui.FailureUi
@@ -157,6 +160,19 @@ class ScreenshotTest {
 
     @Config(qualifiers = TALL)
     @Test fun settingsDark() = shot("vm-settings", true) { SettingsScreen("Test bench", settings, 8, 11264, {}, {}) }
+
+    private val checks = listOf(
+        CheckUi("CPU", "info", "8 core: 1x 3.19 GHz + 3x 2.42 GHz + 4x 1.80 GHz"),
+        CheckUi("Eksekusi kode JIT", "lulus", "1000 fungsi dibuat dan dijalankan dalam 2.1 ms, semua hasilnya benar"),
+        CheckUi("RAM", "perhatian", "Total 7450 MiB, tersedia 3120 MiB, swap kosong 2048 MiB"),
+        CheckUi("Rendering GPU", "gagal", "65280 piksel salah; yang pertama (0, 0): [0, 0, 0, 0], seharusnya [8, 8, 128, 255]"),
+    )
+
+    @Config(qualifiers = TABLET)
+    @Test fun diagnosticsLight() = shot("diagnostics", false) { DiagnosticsScreen(DiagnosticsUi(checks = checks), {}, {}, {}) }
+
+    @Config(qualifiers = TABLET)
+    @Test fun diagnosticsDark() = shot("diagnostics", true) { DiagnosticsScreen(DiagnosticsUi(running = true), {}, {}, {}) }
 
     @Composable
     private fun Cards(content: @Composable () -> Unit) = Box(Modifier.padding(16.dp)) { content() }

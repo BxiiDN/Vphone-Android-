@@ -11,6 +11,8 @@ object Native {
     external fun setup(files: String, cache: String, external: String, nativeLib: String)
     external fun listVms(): String
     external fun deviceInfo(): String
+    /** Runs every check of the device (src/diagnostics): `{"checks":[...],"report":"..."}`. Slow; not on the main thread. */
+    external fun diagnostics(app: String): String
     external fun saveVmConfig(name: String, configJson: String): String
     external fun preflight(name: String): String
     external fun boot(name: String): String

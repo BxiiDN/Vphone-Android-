@@ -1,6 +1,7 @@
 #!/bin/bash
-# Assembles android/build/out/vphone-android-debug.apk: libadrenotools (pinned, built here), the
-# Rust library, and the libraries the QEMU and Mesa builds left in android/build/out.
+# Assembles android/build/out/VPhone-Android.apk (release) and VPhone-Android-debug.apk:
+# libadrenotools (pinned, built here), the Rust library, and the libraries the QEMU and Mesa builds
+# left in android/build/out. Signed with VPHONE_KEYSTORE when it is set (app/build.gradle.kts).
 set -euo pipefail
 
 ANDROID_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
@@ -107,6 +108,7 @@ for helper in libvphone_vm.so libvusbd.so libusbmuxd_vphone.so libvphone_portfwd
 done
 
 cd "$ANDROID_DIR"
-./gradlew --no-daemon --project-cache-dir "$BUILD/.gradle" :app:assembleDebug
-cp "$BUILD/gradle/app/outputs/apk/debug/app-debug.apk" "$OUT/vphone-android-debug.apk"
-echo "built $OUT/vphone-android-debug.apk"
+./gradlew --no-daemon --project-cache-dir "$BUILD/.gradle" :app:assembleDebug :app:assembleRelease
+cp "$BUILD/gradle/app/outputs/apk/debug/app-debug.apk" "$OUT/VPhone-Android-debug.apk"
+cp "$BUILD/gradle/app/outputs/apk/release/app-release.apk" "$OUT/VPhone-Android.apk"
+ls -l "$OUT"/VPhone-Android*.apk

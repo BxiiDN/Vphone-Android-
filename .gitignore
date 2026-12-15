@@ -49,3 +49,10 @@ __pycache__/
 /android/.gradle/
 /android/local.properties
 *.hprof
+
+# Engine yang diambil android/scripts/fetch-engines.sh
+/qemu/
+/reims-vgpu/
+/metal2vulkan/
+*.keystore
+*.jks

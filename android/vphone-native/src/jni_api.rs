@@ -104,6 +104,19 @@ pub extern "system" fn Java_com_vphone_android_Native_deviceInfo(
 }
 
 #[no_mangle]
+pub extern "system" fn Java_com_vphone_android_Native_diagnostics(
+    mut env: JNIEnv,
+    _this: JObject,
+    app: JString,
+) -> jstring {
+    guarded(&mut env, |env| {
+        let app = text(env, &app);
+        let checks = crate::diagnostics::run(Paths::get());
+        json!({ "report": crate::diagnostics::report_text(&checks, &app), "checks": checks }).to_string()
+    })
+}
+
+#[no_mangle]
 pub extern "system" fn Java_com_vphone_android_Native_saveVmConfig(
     mut env: JNIEnv,
     _this: JObject,

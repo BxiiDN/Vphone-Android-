@@ -191,8 +191,7 @@ do_phase sources && {
       https://github.com/YahiaAngelo/vphone-linux.git "$VSETUP_SRC"
   fi
   log " Fetching submodules (single level — NOT --recursive)"
-  git -C "$VSETUP_SRC" submodule update --init
-  git -C "$VSETUP_SRC/qemu" submodule update --init util/mlib
+  "$VSETUP_SRC/android/scripts/fetch-engines.sh"
 }
 
 # --------------------------------------------------------------- 3. build ---

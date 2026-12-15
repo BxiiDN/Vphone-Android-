@@ -51,6 +51,7 @@ class VmSettingsActivity : ComponentActivity() {
             longerLaunchLimits = config.optBoolean("longerLaunchLimits", true),
             verboseKernelLog = config.optBoolean("verboseKernelLog", false),
             rootBoost = config.optBoolean("rootBoost", false),
+            ramOnStorage = config.optBoolean("ramOnStorage", false),
         )
         setContent {
             VphoneTheme {
@@ -95,6 +96,7 @@ class VmSettingsActivity : ComponentActivity() {
             .put("longerLaunchLimits", s.longerLaunchLimits)
             .put("verboseKernelLog", s.verboseKernelLog)
             .put("rootBoost", s.rootBoost)
+            .put("ramOnStorage", s.ramOnStorage)
         val error = Native.saveVmConfig(name, saved.toString())
         if (error.isNotEmpty()) {
             dialogs.show(DialogSpec.error("$name's settings were not saved", error))

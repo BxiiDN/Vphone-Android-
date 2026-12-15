@@ -77,6 +77,8 @@ pub fn create_config() -> VmConfig {
         .ram_mib
         .max(MIN_CREATE_RAM_MIB)
         .min((mem.total_mib.saturating_sub(3072) as u32).max(MIN_CREATE_RAM_MIB));
+    // An 8 GB device cannot hold the restore's RAM: it goes to a file Android can write out.
+    cfg.ram_on_storage = mem.total_mib < crate::config::SMALL_DEVICE_MIB;
     // Asked for in the VM's own process; whether the system grants them is logged there.
     cfg.performance_hints = true;
     cfg
@@ -99,8 +101,12 @@ pub fn dfu_spec(
         machine += &format!(",serial={serial}");
     }
     let res = format!("{}x{}", b.res.0, b.res.1);
+    let ram = launcher::ram_dir(paths);
+    let ram = cfg.ram_on_storage.then_some(ram.as_path());
     if display {
         machine += &launcher::gfx_machine(&res, 60);
+    } else if ram.is_some() {
+        machine += ",memory-backend=ram0";
     }
     let (nvram, disk) = (file("nvram.bin"), file("Disk.img"));
     let mut args: Vec<String> = ["qemu-system-aarch64", "-name", "vphone,debug-threads=on", "-M", &machine, "-accel"]
@@ -138,8 +144,10 @@ pub fn dfu_spec(
     // The card alone, as before QEMU had its NAT: a restore talks over the virtual USB.
     push(&launcher::net_args(false));
     if display {
-        let gfx = launcher::gfx_args(&res, &mem);
+        let gfx = launcher::gfx_args(&res, &mem, ram);
         push(&gfx.iter().map(String::as_str).collect::<Vec<_>>());
+    } else if ram.is_some() {
+        push(&["-object", &launcher::ram_object(&mem, ram)]);
     }
     push(&["-display", "none"]);
     let qmp = opt(&paths.qmp_socket().to_string_lossy());
@@ -948,6 +956,13 @@ mod tests {
             spec.env.iter().find(|(k, _)| k == "REIMS_VGPU_WINDOW").map(|(_, v)| v.as_str()),
             Some("1")
         );
+        let stored = VmConfig { ram_on_storage: true, ..cfg() };
+        for display in [false, true] {
+            let spec = dfu_spec(&b, &stored, &paths(), &dir.join("r"), Path::new("/cv/vusb.sock"), display);
+            let line = spec.args.join(" ");
+            assert_eq!(line.matches("memory-backend=ram0").count(), 1, "{line}");
+            assert_eq!(line.matches("-object memory-backend-file,id=ram0,size=6G,mem-path=/data/files/guest-ram,").count(), 1, "{line}");
+        }
         let headless = dfu_spec(&b, &cfg(), &paths(), &dir.join("r"), Path::new("/cv/vusb.sock"), false);
         assert!(!headless.args.join(" ").contains("memory-backend"), "no shared RAM without a display");
         assert!(!headless.gfx);

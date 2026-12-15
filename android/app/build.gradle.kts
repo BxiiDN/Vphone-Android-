@@ -8,13 +8,38 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.vphone.android"
+        applicationId = "com.bxiidn.vphone"
         minSdk = 35
         targetSdk = 37
-        versionCode = 41
-        versionName = "0.7.2"
+        versionCode = 100
+        versionName = "0.8.0"
         ndk {
             abiFilters += "arm64-v8a"
+        }
+    }
+
+    // The permanent key, from the environment (scripts/build-apk.sh, .github/workflows/android.yml).
+    // Without it both builds are signed with the SDK's debug key.
+    val keystore = System.getenv("VPHONE_KEYSTORE")?.takeIf { file(it).isFile }
+    if (keystore != null) {
+        signingConfigs.create("permanent") {
+            storeFile = file(keystore)
+            storePassword = System.getenv("VPHONE_KEYSTORE_PASSWORD")
+            keyAlias = System.getenv("VPHONE_KEY_ALIAS")
+            keyPassword = System.getenv("VPHONE_KEY_PASSWORD") ?: System.getenv("VPHONE_KEYSTORE_PASSWORD")
+        }
+    }
+    buildTypes {
+        val key = signingConfigs.getByName(if (keystore != null) "permanent" else "debug")
+        debug {
+            signingConfig = key
+            // Beside the release build, with its own data.
+            applicationIdSuffix = ".debug"
+            versionNameSuffix = "-debug"
+        }
+        release {
+            signingConfig = key
+            isMinifyEnabled = false
         }
     }
 
@@ -29,6 +54,9 @@ android {
             jniLibs.directories.add(rootDir.resolve("build/jniLibs").path)
         }
     }
+
+    // Lint is not part of making the APKs.
+    lint { checkReleaseBuilds = false }
 
     buildFeatures {
         viewBinding = false

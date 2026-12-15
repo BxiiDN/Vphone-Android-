@@ -155,6 +155,7 @@ class MainActions(
     val importUsb: () -> Unit = {},
     val importFolder: () -> Unit = {},
     val storage: () -> Unit = {},
+    val diagnostics: () -> Unit = {},
     val checkUpdates: () -> Unit = {},
     val updatePrimary: () -> Unit = {},
     val updateNotes: () -> Unit = {},
@@ -176,7 +177,7 @@ fun MainScreen(ui: MainUi, actions: MainActions, fabInitiallyOpen: Boolean = fal
         modifier = Modifier.nestedScroll(scroll.nestedScrollConnection),
         topBar = {
             LargeFlexibleTopAppBar(
-                title = { Text("vphone") },
+                title = { Text("VPhone-Android") },
                 subtitle = {
                     Text(
                         if (ui.device.isEmpty()) "Version ${ui.version}" else "Version ${ui.version} · ${ui.device}",
@@ -193,6 +194,7 @@ fun MainScreen(ui: MainUi, actions: MainActions, fabInitiallyOpen: Boolean = fal
                             )
                         }
                     }
+                    IconButton(onClick = actions.diagnostics) { Icon(VIcons.Check, contentDescription = "Device diagnostics") }
                     IconButton(onClick = actions.storage) { Icon(VIcons.Storage, contentDescription = "Storage") }
                 },
                 scrollBehavior = scroll,

@@ -89,6 +89,7 @@ class MainActivity : ComponentActivity() {
             importUsb = ::usbImport,
             importFolder = ::pickFolder,
             storage = { startActivity(Intent(this, StorageActivity::class.java)) },
+            diagnostics = { startActivity(Intent(this, DiagnosticsActivity::class.java)) },
             checkUpdates = { Updater.check(this, manual = true) },
             updatePrimary = ::updatePrimary,
             updateNotes = {

@@ -1,0 +1,4 @@
+# nama  url  commit (SHA-1). Dipakai android/scripts/fetch-engines.sh.
+qemu https://github.com/YahiaAngelo/qemu-vphone.git 86e6a93a1678f28988ad3512c4369da6cf8d56e8
+reims-vgpu https://github.com/YahiaAngelo/reims-vgpu.git 310da076ade2ef2a008b287b5bb001e59637878c
+metal2vulkan https://github.com/YahiaAngelo/metal2vulkan.git 82797567b123ed53710000a5dff0aa2d9b90e16b

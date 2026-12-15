@@ -1,0 +1,290 @@
+# APK Android ARM64 dari nol: engine (QEMU + reims-vgpu), Turnip, alat pembuatan VM, lalu APK.
+#
+# Repositori ini berformat SHA-256, yang belum tentu didukung actions/checkout, jadi kode diambil
+# dengan git biasa.
+#
+# Signing: secret ANDROID_KEYSTORE (base64), dengan ANDROID_KEYSTORE_PASSWORD dan ANDROID_KEY_ALIAS
+# (bawaan: "android" dan "vphone"). Tanpa secret itu APK ditandatangani kunci sekali pakai dan hanya
+# terbit sebagai build uji: pembaruan berikutnya akan meminta uninstall.
+name: Android
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**/*.md', 'laporan/**']
+  pull_request:
+    paths-ignore: ['**/*.md', 'laporan/**']
+  workflow_dispatch:
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CI_LOGS: /tmp/ci-logs
+  GH_REPO: ${{ github.repository }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  tests:
+    name: Unit test native
+    runs-on: ubuntu-24.04
+    steps:
+      - &checkout
+        name: Ambil kode
+        run: |
+          git clone -q --depth 1 "https://github.com/$GITHUB_REPOSITORY" .
+          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git -c advice.detachedHead=false checkout -q FETCH_HEAD
+          git log -1 --oneline
+      - name: Driver Vulkan perangkat lunak
+        run: sudo apt-get update -q && sudo apt-get install -qy mesa-vulkan-drivers libvulkan1
+      - name: Dependensi APFS
+        run: |
+          d=android/build/apfs-deps/apfs-explorer; mkdir -p $d
+          git -C $d init -q
+          git -C $d fetch -q --depth 1 https://github.com/enesilhaydin/apfs-explorer.git 7d6cd8006e9234f9d4aabe9d132cb89227ecd6d3
+          git -C $d checkout -q FETCH_HEAD
+          for p in "$PWD"/android/create/apfs/patches/apfs-explorer/*.patch; do git -C $d apply "$p"; done
+      - name: Tes
+        env:
+          VPHONE_TEST_VULKAN: 1
+        run: |
+          rustup toolchain install stable --profile minimal && rustup default stable
+          cd android/vphone-native
+          ../ci/step.sh unit-test cargo test -- --nocapture
+      - &logs
+        name: Simpan log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: log-${{ github.job }}
+          path: /tmp/ci-logs
+          if-no-files-found: ignore
+
+  tests-arm64:
+    name: Atomik tanpa LSE2 di ARM64 asli
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - *checkout
+      - run: android/ci/step.sh arm64-patches android/scripts/apply-patches.sh
+      - name: Tes akses RAM guest
+        run: |
+          cd reims-vgpu
+          rustup show
+          ../android/ci/step.sh arm64-atomics env CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_RUSTFLAGS="-C target-feature=+lse,+rcpc" \
+            cargo test -p reims-vgpu-core --lib guest::ptr
+      - *logs
+
+  engine:
+    name: Engine (QEMU + reims-vgpu)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env: &build-env
+      RUSTUP_HOME: /home/runner/.rustup
+      CARGO_HOME: /home/runner/.cargo
+    steps:
+      - *checkout
+      - id: cache
+        uses: actions/cache@v4
+        with:
+          path: android/build/out
+          key: engine-${{ hashFiles('android/engines.lock', 'android/patches/*.patch', 'android/patches/pad6/**', 'android/patches/libslirp/**', 'android/scripts/build-deps.sh', 'android/scripts/build-reims.sh', 'android/scripts/build-qemu.sh', 'android/env.sh', 'android/deps/**') }}
+      - &sdk
+        name: SDK
+        run: |
+          echo "ANDROID_SDK=$ANDROID_HOME" >> "$GITHUB_ENV"
+      - name: Alat
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: android/ci/setup.sh space apt ndk
+      - name: Bangun
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          set -e
+          android/ci/step.sh engine-1-patches android/scripts/apply-patches.sh
+          android/ci/step.sh engine-2-deps android/scripts/build-deps.sh
+          android/ci/step.sh engine-3-reims android/scripts/build-reims.sh
+          android/ci/step.sh engine-4-qemu android/scripts/build-qemu.sh
+      - name: Kemas
+        run: tar -C android/build --zstd -cf out.tar.zst out && ls -l out.tar.zst
+      - uses: actions/upload-artifact@v4
+        with: { name: out-engine, path: out.tar.zst, compression-level: 0, retention-days: 3 }
+      - *logs
+
+  turnip:
+    name: Turnip (Adreno)
+    runs-on: ubuntu-24.04
+    env: *build-env
+    steps:
+      - *checkout
+      - id: cache
+        uses: actions/cache@v4
+        with:
+          path: android/build/out
+          key: turnip-${{ hashFiles('android/patches/mesa/**', 'android/scripts/build-turnip.sh', 'android/env.sh') }}
+      - *sdk
+      - name: Alat
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: android/ci/setup.sh apt ndk
+      - name: Bangun
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: android/ci/step.sh turnip android/scripts/build-turnip.sh
+      - name: Kemas
+        run: tar -C android/build --zstd -cf out.tar.zst out
+      - uses: actions/upload-artifact@v4
+        with: { name: out-turnip, path: out.tar.zst, compression-level: 0, retention-days: 3 }
+      - *logs
+
+  create:
+    name: Alat pembuatan VM
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env: *build-env
+    steps:
+      - *checkout
+      - id: cache
+        uses: actions/cache@v4
+        with:
+          path: android/build/out
+          key: create-${{ hashFiles('android/create/**', 'android/deps-create/**', 'linux-create/**', 'android/scripts/build-vusb.sh', 'android/scripts/build-apfs.sh', 'android/scripts/build-create-tools.sh', 'android/env.sh') }}
+      - *sdk
+      - name: Alat
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: android/ci/setup.sh space apt ndk swift
+      - name: Bangun
+        if: steps.cache.outputs.cache-hit != 'true'
+        env:
+          VPHONE_SWIFT: /home/runner/swift/usr/bin/swift
+        run: |
+          set -e
+          android/ci/step.sh create-1-vusb android/scripts/build-vusb.sh
+          android/ci/step.sh create-2-apfs android/scripts/build-apfs.sh
+          android/ci/step.sh create-3-tools android/scripts/build-create-tools.sh
+      - name: Kemas
+        run: tar -C android/build --zstd -cf out.tar.zst out
+      - uses: actions/upload-artifact@v4
+        with: { name: out-create, path: out.tar.zst, compression-level: 0, retention-days: 3 }
+      - *logs
+
+  apk:
+    name: APK
+    needs: [engine, turnip, create]
+    runs-on: ubuntu-24.04
+    env: *build-env
+    outputs:
+      signed: ${{ steps.key.outputs.signed }}
+      version: ${{ steps.apk.outputs.version }}
+    steps:
+      - *checkout
+      - *sdk
+      - name: Alat
+        run: android/ci/setup.sh space apt ndk
+      - uses: actions/download-artifact@v4
+        with: { pattern: out-*, path: /tmp/out }
+      - name: Gabungkan hasil
+        run: |
+          mkdir -p android/build
+          for t in /tmp/out/*/out.tar.zst; do tar -C android/build --zstd -xf "$t"; done
+          find android/build/out -maxdepth 2 -name '*.so' | sort
+      - name: Kunci tanda tangan
+        id: key
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
+          PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          store=$RUNNER_TEMP/vphone.keystore pass=${PASSWORD:-android} alias=${ALIAS:-vphone}
+          echo "::add-mask::$pass"
+          if [ -n "$KEYSTORE" ]; then
+            echo "$KEYSTORE" | base64 --decode --ignore-garbage > "$store"
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Tidak ada secret ANDROID_KEYSTORE: APK memakai kunci sekali pakai"
+            keytool -genkeypair -keystore "$store" -storepass "$pass" -alias "$alias" -keyalg RSA -keysize 4096 \
+              -validity 10000 -dname "CN=VPhone-Android build uji"
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+          fi
+          keytool -list -v -keystore "$store" -storepass "$pass" -alias "$alias" | grep 'SHA256:'
+          { echo "VPHONE_KEYSTORE=$store"; echo "VPHONE_KEYSTORE_PASSWORD=$pass"; echo "VPHONE_KEY_ALIAS=$alias"; } >> "$GITHUB_ENV"
+      - name: APK
+        id: apk
+        run: |
+          set -e
+          [ -d android/build/apfs-deps ] || android/ci/step.sh apk-1-apfs android/scripts/build-apfs.sh
+          android/ci/step.sh apk-2-package android/scripts/build-apk.sh
+          aapt=$(ls -d "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
+          "$aapt" dump badging android/build/out/VPhone-Android.apk | grep -E '^(package|minSdk|targetSdk|native-code|uses-permission)' | tee "$CI_LOGS/apk-3-badging.log"
+          unzip -l android/build/out/VPhone-Android.apk | grep -E 'lib/' | tee -a "$CI_LOGS/apk-3-badging.log"
+          echo "version=$(sed -n 's/.*versionName = "\(.*\)"/\1/p' android/app/build.gradle.kts | head -1)" >> "$GITHUB_OUTPUT"
+          mkdir apk && cp android/build/out/VPhone-Android.apk android/build/out/VPhone-Android-debug.apk apk/
+          (cd apk && sha256sum *.apk | tee SHA256SUMS.txt)
+      - name: Gambar layar aplikasi
+        run: |
+          android/ci/step.sh apk-4-screens android/scripts/ui-screenshots.sh || echo "::warning::gambar layar gagal dibuat"
+          mkdir -p "$CI_LOGS/screens"; cp android/build/ui-screenshots/{diagnostics,vm-list-tablet,vm-settings}*.png "$CI_LOGS/screens/" 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        with: { name: VPhone-Android, path: apk }
+      - *logs
+
+  publish:
+    name: Terbitkan
+    needs: [tests, tests-arm64, apk]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SIGNED: ${{ needs.apk.outputs.signed }}
+      VERSION: ${{ needs.apk.outputs.version }}
+    steps:
+      - *checkout
+      - uses: actions/download-artifact@v4
+        with: { name: VPhone-Android, path: apk }
+      - name: Rilis
+        run: |
+          notes=$RUNNER_TEMP/notes.md
+          if [ "$SIGNED" = true ]; then
+            tag=v$VERSION title="VPhone-Android $VERSION"
+            if gh release view "$tag" >/dev/null 2>&1; then echo "$tag sudah terbit"; exit 0; fi
+            : > "$notes"
+          else
+            tag=uji title="Build uji $VERSION (kunci sementara)"
+            gh release delete "$tag" --yes --cleanup-tag 2>/dev/null || true
+            printf '**Build uji dengan kunci sekali pakai.** Pakai hanya untuk menjalankan diagnostik: build berikutnya harus di-uninstall dulu, dan VM di dalamnya ikut terhapus.\n\n' > "$notes"
+          fi
+          awk -v v="$VERSION" '$0 ~ "^## " v {on=1; next} /^## / {on=0} on' CHANGELOG.md >> "$notes"
+          gh release create "$tag" apk/*.apk apk/SHA256SUMS.txt --prerelease --target "$GITHUB_SHA" --title "$title" --notes-file "$notes"
+
+  report:
+    name: Laporan
+    if: always() && github.event_name != 'pull_request'
+    needs: [tests, tests-arm64, engine, turnip, create, apk, publish]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { pattern: log-*, path: logs, merge-multiple: true }
+      - name: Tulis ke branch ci-status
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+          TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p site && cd site
+          git init -q --object-format=sha256 -b ci-status
+          echo "$NEEDS" | jq '{commit: env.GITHUB_SHA, run: env.GITHUB_RUN_ID, jobs: map_values(.result), apk: .apk.outputs}' > status.json
+          cat status.json
+          mkdir -p logs
+          [ -d ../logs ] && (cd ../logs && find . -name '*.log' -printf '%P\n') | while read -r f; do tail -n 400 "../logs/$f" | cut -c1-400 > "logs/$(basename "$f")"; done
+          cp -r ../logs/screens . 2>/dev/null || true
+          git add -A
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "CI $GITHUB_RUN_NUMBER: $GITHUB_SHA"
+          git push -q --force "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" ci-status

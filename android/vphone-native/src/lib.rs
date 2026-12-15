@@ -6,6 +6,7 @@ pub mod bootargs;
 pub mod bundle;
 pub mod config;
 pub mod create;
+pub mod diagnostics;
 pub mod import;
 pub mod launcher;
 pub mod load;

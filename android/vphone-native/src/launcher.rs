@@ -67,7 +67,8 @@ pub fn build(b: &Bundle, cfg: &VmConfig, paths: &Paths) -> Launch {
             &format!("file={sep},if=none,id=sep-storage,format=raw,file.locking=off"),
         ]);
     }
-    let gfx = gfx_args(&res, &mem);
+    let ram = ram_dir(paths);
+    let gfx = gfx_args(&res, &mem, cfg.ram_on_storage.then_some(ram.as_path()));
     push(&gfx.iter().map(String::as_str).collect::<Vec<_>>());
     // The virtual network card's boot ROM is not in the app, and iOS does not use it.
     push(&["-global", "virtio-net-pci.romfile="]);
@@ -178,11 +179,31 @@ pub fn gfx_machine(res: &str, refresh_hz: u32) -> String {
     format!(",gfx-device=apple-gfx-mmio,memory-backend=ram0,gfx-modes={res}@{refresh_hz}")
 }
 
+/// Guest RAM as QEMU's backend `ram0`: a memfd, or an unnamed file in `dir` (QEMU makes the file
+/// in a directory it is given and unlinks it at once, so nothing is left whatever ends the
+/// process). The file is sparse and its pages can be written back, where a memfd's can only be
+/// swapped.
+pub fn ram_object(mem: &str, dir: Option<&std::path::Path>) -> String {
+    match dir {
+        None => format!("memory-backend-memfd,id=ram0,size={mem},share=on"),
+        Some(dir) => format!(
+            "memory-backend-file,id=ram0,size={mem},mem-path={},share=on,discard-data=on",
+            opt(&dir.to_string_lossy())
+        ),
+    }
+}
+
+/// Where guest RAM's file is made: the app's internal storage, as shared storage cannot be mapped
+/// shared and writable on every Android.
+pub fn ram_dir(paths: &Paths) -> std::path::PathBuf {
+    paths.files.join("guest-ram")
+}
+
 /// run-vphone.sh's GFX=1 arguments: the paravirtual GPU needs guest RAM as a shared mapping.
-pub fn gfx_args(res: &str, mem: &str) -> Vec<String> {
+pub fn gfx_args(res: &str, mem: &str, ram_dir: Option<&std::path::Path>) -> Vec<String> {
     [
         "-object".to_string(),
-        format!("memory-backend-memfd,id=ram0,size={mem},share=on"),
+        ram_object(mem, ram_dir),
         "-global".to_string(),
         format!("apple-gfx-mmio.resolution={res}"),
         "-global".to_string(),
@@ -214,6 +235,7 @@ pub fn runtime_dirs(paths: &Paths) -> Vec<std::path::PathBuf> {
         frame_dump_dir(paths),
         paths.files.join("home"),
         paths.files.join("vsock"),
+        ram_dir(paths),
         paths.cache.join("tmp"),
     ]
 }
@@ -404,5 +426,17 @@ mod tests {
         let l = build(&Bundle::open(&dir).unwrap(), &cfg(), &paths());
         assert!(l.args.iter().any(|a| a.contains("a,,b/Disk.img")));
         assert!(!l.args.iter().any(|a| a.contains("a,b/Disk.img")));
+    }
+
+    #[test]
+    fn guest_ram_in_storage_is_a_shared_unnamed_file() {
+        let bundle = Bundle::open(&fixture("ram-on-storage")).unwrap();
+        let stored = build(&bundle, &VmConfig { ram_on_storage: true, ram_mib: 1536, ..cfg() }, &paths());
+        let line = stored.args.join(" ");
+        assert!(line.contains(
+            "-object memory-backend-file,id=ram0,size=1536M,mem-path=/data/files/guest-ram,share=on,discard-data=on"
+        ), "{line}");
+        assert!(line.contains("memory-backend=ram0"));
+        assert!(!line.contains("memory-backend-memfd"));
     }
 }

@@ -19,9 +19,10 @@ export CARGO_TARGET_DIR=$ROOT/android/build/rust
 # 16 KiB-page devices: max-page-size on every link this build makes; -z defs refuses an undefined
 # symbol at link time rather than at dlopen on the phone.
 PAGE_FLAGS=(-Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384)
-# reims-vgpu-core's guest accesses are written against LSE, LSE2 and RCPC (guest/ptr/raw/aarch64.rs);
-# the phones this targets (Snapdragon 8 Gen 3, 8 Elite Gen 5) are ARMv9 and have all three.
-RUSTFLAGS_ANDROID="-C target-feature=+lse,+lse2,+rcpc -C link-arg=${PAGE_FLAGS[0]} -C link-arg=${PAGE_FLAGS[1]} -C link-arg=-Wl,-z,defs"
+# The library runs on Armv8.2 (Snapdragon 870: Cortex-A77 and A55), which has LSE and RCPC but not
+# LSE2. +lse2 must stay out: it would let the compiler use instructions that fault there, and make
+# std's run-time check for it (android/patches/pad6/reims-vgpu/0001) a constant "yes".
+RUSTFLAGS_ANDROID="-C target-feature=+lse,+rcpc -C link-arg=${PAGE_FLAGS[0]} -C link-arg=${PAGE_FLAGS[1]} -C link-arg=-Wl,-z,defs"
 export CARGO_TARGET_AARCH64_LINUX_ANDROID_RUSTFLAGS="$RUSTFLAGS_ANDROID"
 
 cd "$ROOT/reims-vgpu"

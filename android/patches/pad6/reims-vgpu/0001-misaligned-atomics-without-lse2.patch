@@ -1,0 +1,207 @@
+Akses atomik tak sejajar tanpa FEAT_LSE2 (Snapdragon 870, ARMv8.2)
+
+ldapr/ldar/stlr/ldsetal pada alamat yang bukan kelipatan 4 menghasilkan SIGBUS pada Cortex-A77/A55.
+Di CPU tanpa LSE2 keempatnya kini memakai caspal atas granul 16 byte. CPU dengan LSE2 tidak berubah.
+---
+diff --git a/crates/reims-vgpu-core/src/guest/ptr/raw/aarch64.rs b/crates/reims-vgpu-core/src/guest/ptr/raw/aarch64.rs
+index 8b538c3..3a8f57f 100644
+--- a/crates/reims-vgpu-core/src/guest/ptr/raw/aarch64.rs
++++ b/crates/reims-vgpu-core/src/guest/ptr/raw/aarch64.rs
+@@ -153,9 +153,166 @@ pub(super) fn stp_zero_16(a: HostPtr) {
+     }
+ }
+ 
++/// Whether the CPU performs a misaligned atomic inside a 16-byte granule (FEAT_LSE2, Armv8.4;
++/// Linux's `uscat`). An Armv8.2 part does not: `ldapr`, `ldar`, `stlr` and `ldsetal` take an
++/// alignment fault (SIGBUS) at every address that is not a multiple of 4. The Snapdragon 870
++/// (Cortex-A77 and A55) of the Xiaomi Pad 6 is one, so the four accesses below go through
++/// [`granule`] there. The answer is std's, read once and cached.
++#[inline]
++fn misaligned_atomics_work() -> bool {
++    #[cfg(any(target_os = "linux", target_os = "android"))]
++    {
++        std::arch::is_aarch64_feature_detected!("lse2")
++    }
++    // Every Apple arm64 part has it.
++    #[cfg(not(any(target_os = "linux", target_os = "android")))]
++    {
++        true
++    }
++}
++
++/// The misaligned atomics without FEAT_LSE2: each is a compare-and-swap of the whole aligned
++/// 16-byte granule the word lies in (`caspal`, FEAT_LSE, which Armv8.1 made mandatory), so it is
++/// single-copy atomic against every other access of those bytes, the guest's included, and has
++/// both the acquire and the release ordering.
++///
++/// A load is a compare-and-swap too: `caspal` of zero for zero, which leaves the bytes as they
++/// are and returns them whole. It needs the page writable, as guest RAM is.
++mod granule {
++    /// `caspal`: if the 16 bytes at `at` (16-byte aligned) are `old`, makes them `new`. Returns
++    /// what was there.
++    fn swap_if(at: usize, old: u128, new: u128) -> u128 {
++        let [old_lo, old_hi] = halves(old);
++        let [new_lo, new_hi] = halves(new);
++        let seen_lo: u64;
++        let seen_hi: u64;
++        // SAFETY: the caller's address is inside guest RAM (`check`) and the granule holding a
++        // mapped byte is mapped, as pages are larger than it. The pairs are consecutive
++        // registers starting at an even one, as `casp` needs.
++        unsafe {
++            core::arch::asm!(
++                ".arch_extension lse",
++                "caspal x4, x5, x6, x7, [{at}]",
++                at = in(reg) at,
++                inout("x4") old_lo => seen_lo,
++                inout("x5") old_hi => seen_hi,
++                in("x6") new_lo,
++                in("x7") new_hi,
++                options(nostack, preserves_flags)
++            );
++        }
++        whole(seen_lo, seen_hi)
++    }
++
++    /// The low and high words of a granule. Little-endian: the low word is at the lower address.
++    fn halves(v: u128) -> [u64; 2] {
++        let b = v.to_le_bytes();
++        let mut lo = [0; 8];
++        let mut hi = [0; 8];
++        lo.copy_from_slice(b.split_at(8).0);
++        hi.copy_from_slice(b.split_at(8).1);
++        [u64::from_le_bytes(lo), u64::from_le_bytes(hi)]
++    }
++
++    fn whole(lo: u64, hi: u64) -> u128 {
++        u128::from(lo) | (u128::from(hi) << 64)
++    }
++
++    /// The aligned granule `addr` is in, and how many bits into it the word at `addr` starts.
++    fn place(addr: usize) -> (usize, u32) {
++        (addr & !0xf, ((addr & 0xf) as u32) << 3)
++    }
++
++    /// The word at `addr`, which lies inside one granule.
++    pub(super) fn load(addr: usize) -> u32 {
++        let (at, shift) = place(addr);
++        (swap_if(at, 0, 0) >> shift) as u32
++    }
++
++    /// Replaces the word at `addr` by `f` of it and returns what it was.
++    pub(super) fn update(addr: usize, f: impl Fn(u32) -> u32) -> u32 {
++        let (at, shift) = place(addr);
++        let mask = u128::from(u32::MAX) << shift;
++        let mut old = swap_if(at, 0, 0);
++        loop {
++            let word = (old >> shift) as u32;
++            let new = (old & !mask) | (u128::from(f(word)) << shift);
++            let seen = swap_if(at, old, new);
++            if seen == old {
++                return word;
++            }
++            old = seen;
++        }
++    }
++
++    #[cfg(test)]
++    mod tests {
++        use super::*;
++
++        #[repr(align(16))]
++        struct Granule(std::cell::UnsafeCell<[u8; 16]>);
++        // SAFETY: the tests reach the bytes through the atomic accesses under test alone.
++        unsafe impl Sync for Granule {}
++
++        impl Granule {
++            fn new(bytes: [u8; 16]) -> Granule {
++                Granule(std::cell::UnsafeCell::new(bytes))
++            }
++            fn addr(&self) -> usize {
++                self.0.get() as usize
++            }
++        }
++
++        fn pattern() -> [u8; 16] {
++            std::array::from_fn(|i| 0x10 + i as u8)
++        }
++
++        #[test]
++        fn a_word_at_every_offset_of_a_granule_is_read_and_replaced_alone() {
++            for offset in 0..=12usize {
++                let mut expected = pattern();
++                let g = Granule::new(expected);
++                let mut word = [0; 4];
++                word.copy_from_slice(&expected[offset..offset + 4]);
++                let word = u32::from_le_bytes(word);
++                assert_eq!(load(g.addr() + offset), word, "offset {offset}");
++                assert_eq!(update(g.addr() + offset, |_| 0xdead_beef), word);
++                expected[offset..offset + 4].copy_from_slice(&0xdead_beef_u32.to_le_bytes());
++                assert_eq!(g.0.into_inner(), expected, "offset {offset}");
++            }
++        }
++
++        #[test]
++        fn no_bit_is_lost_between_threads_setting_bits_of_two_overlapping_words() {
++            let g = Granule::new([0; 16]);
++            std::thread::scope(|s| {
++                for t in 0..4u32 {
++                    let g = &g;
++                    s.spawn(move || {
++                        for i in 0..20_000u32 {
++                            // Two words that share bytes 5 to 6: one at 3, one at 5.
++                            let at = g.addr() + if t % 2 == 0 { 3 } else { 5 };
++                            let bit = 1u32 << (16 + (t / 2) * 4 + (i % 4));
++                            update(at, |w| w | bit);
++                            update(at, |w| w & !bit);
++                            update(at, |w| w | bit);
++                        }
++                    });
++                }
++            });
++            // Every thread ended on setting its last bits: 16..20 and 20..24 of its word.
++            assert_eq!(load(g.addr() + 3) & 0x00ff_0000, 0x00ff_0000);
++            assert_eq!(load(g.addr() + 5) & 0x00ff_0000, 0x00ff_0000);
++        }
++    }
++}
++
+ /// A misaligned `ldapr` (acquire, RCpc), what Rust's `Acquire` load emits; the caller checked
+ /// that it stays inside one 16-byte granule, where FEAT_LSE2 performs it.
+ pub(super) fn ldapr_u32_unaligned(a: HostPtr) -> u32 {
++    if !misaligned_atomics_work() {
++        return granule::load(a.addr());
++    }
+     let v: u32;
+     // SAFETY: as `load_u16_unaligned`; inside one granule (`within_granule`), so no fault.
+     unsafe {
+@@ -167,6 +324,9 @@ pub(super) fn ldapr_u32_unaligned(a: HostPtr) -> u32 {
+ 
+ /// A misaligned `ldar` (seq_cst, RCsc), clang's `std::atomic<uint32_t>::load()`.
+ pub(super) fn ldar_u32_unaligned(a: HostPtr) -> u32 {
++    if !misaligned_atomics_work() {
++        return granule::load(a.addr());
++    }
+     let v: u32;
+     // SAFETY: as `ldapr_u32_unaligned`.
+     unsafe {
+@@ -178,6 +338,10 @@ pub(super) fn ldar_u32_unaligned(a: HostPtr) -> u32 {
+ 
+ /// A misaligned `stlr`, clang's release and seq_cst `store`.
+ pub(super) fn stlr_u32_unaligned(a: HostPtr, v: u32) {
++    if !misaligned_atomics_work() {
++        granule::update(a.addr(), |_| v);
++        return;
++    }
+     // SAFETY: as `ldapr_u32_unaligned`.
+     unsafe {
+         core::arch::asm!("stlr {v:w}, [{a}]", a = in(reg) a.as_ptr::<u8>(), v = in(reg) v,
+@@ -187,6 +351,9 @@ pub(super) fn stlr_u32_unaligned(a: HostPtr, v: u32) {
+ 
+ /// A misaligned `ldsetal`, clang's seq_cst `fetch_or` (`|=`); returns the old value.
+ pub(super) fn ldsetal_u32_unaligned(a: HostPtr, v: u32) -> u32 {
++    if !misaligned_atomics_work() {
++        return granule::update(a.addr(), |word| word | v);
++    }
+     let old: u32;
+     // SAFETY: as `ldapr_u32_unaligned` (FEAT_LSE2 covers the LSE atomics inside a granule).
+     unsafe {

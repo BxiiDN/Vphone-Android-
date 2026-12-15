@@ -119,7 +119,16 @@ pub struct VmConfig {
     /// priorities while the VM runs. Off by default: it needs root and
     /// makes the phone warm.
     pub root_boost: bool,
+    /// "RAM guest di penyimpanan": guest RAM is a shared mapping of an unnamed file in the app's
+    /// own storage instead of memory, so that Android can write pages iOS is not using to the
+    /// flash storage where it would otherwise end the app. Slower, and it wears the storage. For
+    /// a guest larger than an 8 GB tablet can hold. Off by default.
+    #[serde(default)]
+    pub ram_on_storage: bool,
 }
+
+/// Devices below this report under 8 GiB and are sold as 8 GB (the Xiaomi Pad 6: about 7.3 GiB).
+pub const SMALL_DEVICE_MIB: u64 = 10 * 1024;
 
 impl Default for VmConfig {
     fn default() -> Self {
@@ -132,9 +141,17 @@ pub fn online_cpus() -> u32 {
 }
 
 impl VmConfig {
-    /// A "12 GB" phone reports about 11 GiB, so 14 GiB separates it from a 16 GB one.
+    /// A "12 GB" phone reports about 11 GiB, so 14 GiB separates it from a 16 GB one, and an
+    /// "8 GB" one under 8 GiB.
+    ///
+    /// On an 8 GB device Android and its apps hold about half of the memory: the guest gets 2 GiB
+    /// and a 512 MiB code cache, one vCPU per big core (the Snapdragon 870 has four; a vCPU on a
+    /// little core holds up every other that waits for it), 60 Hz, and the shorter list of iOS's
+    /// background services.
     pub fn for_phone(total_mib: u64, cpus: u32) -> VmConfig {
+        let small = total_mib < SMALL_DEVICE_MIB;
         let (ram_mib, tb_mib) = match total_mib {
+            _ if small => (2048, 512),
             t if t >= 22 * 1024 => (8192, MAX_TB_MIB),
             t if t >= 14 * 1024 => (6144, MAX_TB_MIB),
             _ => (4096, 1024),
@@ -142,8 +159,8 @@ impl VmConfig {
         VmConfig {
             version: VERSION,
             performance: Performance::Max,
-            refresh_hz: 120,
-            vcpus: 6.min(cpus.max(1)),
+            refresh_hz: if small { 60 } else { 120 },
+            vcpus: if small { 4 } else { 6 }.min(cpus.max(1)),
             ram_mib,
             tb_mib,
             performance_hints: true,
@@ -152,13 +169,14 @@ impl VmConfig {
             gpu_diagnostics: false,
             swapchain_layout: SwapchainLayout::Auto,
             software_display: false,
-            services: crate::services::Level::Unchanged,
+            services: if small { crate::services::Level::Trimmed } else { crate::services::Level::Unchanged },
             network: true,
             sound: true,
             lighter_visuals: true,
             longer_launch_limits: true,
             verbose_kernel_log: false,
             root_boost: false,
+            ram_on_storage: false,
         }
     }
 
@@ -235,6 +253,21 @@ mod tests {
     use super::*;
 
     #[test]
+    fn an_8_gb_tablet_gets_settings_it_can_hold() {
+        // The Xiaomi Pad 6: 8 GB, of which Linux reports about 7.3 GiB.
+        let c = VmConfig::for_phone(7_450, 8);
+        assert_eq!((c.vcpus, c.ram_mib, c.tb_mib, c.refresh_hz), (4, 2048, 512, 60));
+        assert_eq!(c.services, crate::services::Level::Trimmed);
+        assert!(!c.ram_on_storage);
+        assert!(c.validate(8, 7_450).is_ok());
+        // The sizes the project offers for this device, and the smallest code cache.
+        for ram_mib in [1024, 1536, 2048, 3072, 4096] {
+            assert!(VmConfig { ram_mib, tb_mib: 128, ..c }.validate(8, 7_450).is_ok());
+        }
+        assert_eq!(VmConfig { ram_mib: 1536, ..c }.ram_arg(), "1536M");
+    }
+
+    #[test]
     fn defaults_follow_the_phone() {
         let c = VmConfig::for_phone(11 * 1024, 8);
         assert_eq!((c.vcpus, c.ram_mib, c.tb_mib), (6, 4096, 1024));
@@ -272,7 +305,8 @@ mod tests {
         std::fs::write(dir.join(FILE), r#"{"vcpus":4,"gpuDiagnostics":true,"performanceHints":true}"#).unwrap();
         let old = VmConfig::load(&dir);
         assert_eq!((old.vcpus, old.gpu_diagnostics, old.version), (4, false, VERSION));
-        assert_eq!((old.performance, old.refresh_hz), (Performance::Max, 120));
+        // What the file lacks is this device's default: the test may run on any machine.
+        assert_eq!((old.performance, old.refresh_hz), (Performance::Max, VmConfig::default().refresh_hz));
         assert_eq!(old.tu_debug().as_deref(), Some("noubwc"));
         std::fs::write(dir.join(FILE), r#"{"version":2,"gpuDiagnostics":true,"performance":"balanced","refreshHz":60}"#).unwrap();
         let new = VmConfig::load(&dir);
@@ -287,12 +321,14 @@ mod tests {
         assert_eq!((fresh.performance, fresh.refresh_hz, fresh.version), (Performance::Max, 120, VERSION));
     }
 
-    /// Settings saved before the services had a setting leave the VM's services alone.
+    /// Settings saved before the services had a setting take the device's default: unchanged on a
+    /// large phone, trimmed on an 8 GB one.
     #[test]
-    fn the_services_setting_defaults_to_unchanged() {
+    fn the_services_setting_defaults_by_the_devices_size() {
         use crate::services::Level;
         let old: VmConfig = serde_json::from_str(r#"{"vcpus":4,"version":2}"#).unwrap();
-        assert_eq!(old.services, Level::Unchanged);
+        assert_eq!(old.services, VmConfig::default().services);
+        assert_eq!(VmConfig::for_phone(11 * 1024, 8).services, Level::Unchanged);
         let set: VmConfig = serde_json::from_str(r#"{"services":"fewest"}"#).unwrap();
         assert_eq!(set.services, Level::Fewest);
         assert!(serde_json::to_string(&VmConfig { services: Level::Trimmed, ..old }).unwrap().contains(r#""services":"trimmed""#));

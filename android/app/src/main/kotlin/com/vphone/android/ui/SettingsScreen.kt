@@ -73,7 +73,11 @@ data class VmSettings(
     val longerLaunchLimits: Boolean = true,
     val verboseKernelLog: Boolean = false,
     val rootBoost: Boolean = false,
+    val ramOnStorage: Boolean = false,
 )
+
+/** The sizes offered beside the number: no iPhone with less than 3 GB runs iOS 26, so the first three are tight. */
+private val RAM_SIZES = listOf("1024" to "1 GB", "1536" to "1.5", "2048" to "2 GB", "3072" to "3 GB", "4096" to "4 GB")
 
 private typealias RowContent = @Composable (ListItemShapes) -> Unit
 
@@ -150,8 +154,20 @@ fun SettingsScreen(
                             "The memory iOS gets: at least 1024 MiB, and below the phone's $totalMib MiB. " +
                                 "If Android ends the VM for memory, lower it.",
                         ) {
-                            NumberField(ram, { v -> ram = v }, "RAM (MiB)", ramValue == null || ramValue < 1024 || ramValue >= totalMib)
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Choice(RAM_SIZES.filter { (mib, _) -> mib.toLong() < totalMib }, ram) { v -> ram = v }
+                                NumberField(ram, { v -> ram = v }, "RAM (MiB)", ramValue == null || ramValue < 1024 || ramValue >= totalMib)
+                            }
                         }
+                    },
+                    {
+                        SwitchRow(
+                            it,
+                            "RAM in storage",
+                            "Keeps iOS's memory in a file Android can write out, so that a VM larger than the free memory is not " +
+                                "ended. Slower, and it wears the storage: for 3 GB and more on an 8 GB device.",
+                            s.ramOnStorage,
+                        ) { v -> s = s.copy(ramOnStorage = v) }
                     },
                     {
                         ControlRow(it, "Performance", performanceNote(s.performance)) {
@@ -412,7 +428,7 @@ private val SettingsSaver = androidx.compose.runtime.saveable.listSaver<VmSettin
         listOf(
             it.version, it.vcpus, it.ramMib, it.tbMib, it.performance, it.refreshHz, it.performanceHints, it.services,
             it.network, it.sound, it.display, it.gpuCompression, it.gpuDiagnostics, it.softwareDisplay, it.swapchainLayout,
-            it.lighterVisuals, it.longerLaunchLimits, it.verboseKernelLog, it.rootBoost,
+            it.lighterVisuals, it.longerLaunchLimits, it.verboseKernelLog, it.rootBoost, it.ramOnStorage,
         )
     },
     restore = {
@@ -420,7 +436,7 @@ private val SettingsSaver = androidx.compose.runtime.saveable.listSaver<VmSettin
             it[0] as Int, it[1] as Int, it[2] as Int, it[3] as Int, it[4] as String, it[5] as Int, it[6] as Boolean,
             it[7] as String, it[8] as Boolean, it[9] as Boolean, it[10] as Boolean, it[11] as Boolean, it[12] as Boolean,
             it[13] as Boolean, it[14] as String, it[15] as Boolean, it[16] as Boolean, it[17] as Boolean,
-            it[18] as Boolean,
+            it[18] as Boolean, it[19] as Boolean,
         )
     },
 )

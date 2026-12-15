@@ -24,7 +24,8 @@ pub struct Report {
 /// Guest RAM has to fit; the code cache and the GPU's memory only ought to.
 pub fn check_memory(cfg: &VmConfig, mem: MemInfo, report: &mut Report) {
     let usable = mem.usable_mib();
-    let guest = u64::from(cfg.ram_mib);
+    // RAM in a file can be written out: what has to fit is what iOS uses at one time.
+    let guest = if cfg.ram_on_storage { u64::from(cfg.ram_mib).min(1536) } else { u64::from(cfg.ram_mib) };
     if usable < guest + 512 {
         report.errors.push(format!(
             "Not enough free memory: the VM's {guest} MiB of RAM needs about {} MiB, the phone has {usable} MiB free. Close other apps or lower the VM's RAM.",

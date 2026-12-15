@@ -6,8 +6,7 @@ cd "$(dirname "$0")"
 # Use the system clang/lld, not the copies in a swiftly Swift toolchain on PATH.
 PATH=$(printf '%s' "$PATH" | tr ':' '\n' | grep -v -e '/swiftly/bin$' -e '/swiftly/toolchains/' | paste -sd:)
 
-git submodule update --init qemu reims-vgpu metal2vulkan   # not --recursive
-git -C qemu submodule update --init util/mlib
+android/scripts/fetch-engines.sh   # commits: android/engines.lock
 
 echo "== reims-vgpu (the first build takes a while)"
 make -C reims-vgpu

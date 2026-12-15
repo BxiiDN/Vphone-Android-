@@ -17,14 +17,14 @@ import java.security.MessageDigest
 import kotlin.concurrent.thread
 
 /**
- * Updates from the project's GitHub releases: finds a newer `android-debug-X.Y.Z` release, downloads
+ * Updates from the project's GitHub releases: finds a newer `vX.Y.Z` release, downloads
  * its APK (resuming a partial download), checks it is this app signed with the same key and newer,
  * and installs it with PackageInstaller. A downloaded APK is deleted once the app runs as that
  * version or a later one.
  */
 object Updater {
-    private const val REPO = "akshaynexus/vphone-android"
-    private const val TAG_PREFIX = "android-debug-"
+    private const val REPO = "BxiiDN/Vphone-Android-"
+    private const val TAG_PREFIX = "v"
     private const val CHECK_EVERY_MS = 6 * 60 * 60 * 1000L
     private const val PREFS = "update"
 
@@ -149,7 +149,7 @@ object Updater {
             if (parse(version) == null) continue
             val assets = r.optJSONArray("assets") ?: continue
             val apk = (0 until assets.length()).map { assets.getJSONObject(it) }
-                .firstOrNull { it.optString("name").endsWith(".apk") } ?: continue
+                .firstOrNull { it.optString("name") == "VPhone-Android.apk" } ?: continue
             out += Release(
                 version = version,
                 tag = tag,
