@@ -174,6 +174,18 @@ class ScreenshotTest {
     @Config(qualifiers = TABLET)
     @Test fun diagnosticsDark() = shot("diagnostics", true) { DiagnosticsScreen(DiagnosticsUi(running = true), {}, {}, {}) }
 
+    @Config(qualifiers = TABLET)
+    @Test fun createProgressTablet() = shot("create-progress-tablet", true) { CreateProgressScreen(creating, CreateProgressActions()) }
+
+    @Config(qualifiers = TABLET)
+    @Test fun createPickTablet() = shot("create-pick-tablet", true) { CreatePickScreen(pick, CreatePickActions()) }
+
+    @Config(qualifiers = TABLET)
+    @Test fun settingsTablet() = shot("vm-settings-tablet", true) { SettingsScreen("Test bench", settings, 8, 7450, {}, {}) }
+
+    @Config(qualifiers = "w800dp-h1280dp-xhdpi")
+    @Test fun createProgressTabletPortrait() = shot("create-progress-tablet-portrait", true) { CreateProgressScreen(creating, CreateProgressActions()) }
+
     @Composable
     private fun Cards(content: @Composable () -> Unit) = Box(Modifier.padding(16.dp)) { content() }
 

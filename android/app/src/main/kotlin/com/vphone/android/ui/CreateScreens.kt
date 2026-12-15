@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
@@ -130,11 +129,10 @@ fun CreatePickScreen(ui: CreatePickUi, actions: CreatePickActions) {
             )
         },
     ) { inner ->
-        Box(Modifier.fillMaxSize().padding(inner).windowInsetsPadding(WindowInsets.ime), contentAlignment = Alignment.TopCenter) {
-            Column(
-                Modifier.widthIn(max = 720.dp).verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, bottom = 32.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
+        Panes(
+            Modifier.padding(inner).windowInsetsPadding(WindowInsets.ime),
+            spacing = 12.dp,
+            first = {
                 Card(
                     shape = MaterialTheme.shapes.extraLarge,
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
@@ -171,6 +169,8 @@ fun CreatePickScreen(ui: CreatePickUi, actions: CreatePickActions) {
                         ) { Text("${scale}x") }
                     }
                 }
+            },
+            second = {
                 Column(verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
                     Toggle(0, "Allow downloads over cellular", "About 12 GB.", ui.cellular, actions.cellular)
                     Toggle(
@@ -204,8 +204,8 @@ fun CreatePickScreen(ui: CreatePickUi, actions: CreatePickActions) {
                 TextButton(onClick = actions.importInstead, modifier = Modifier.fillMaxWidth()) {
                     Text("I already have a VM folder: import it instead")
                 }
-            }
-        }
+            },
+        )
     }
 }
 
@@ -329,11 +329,10 @@ fun CreateProgressScreen(ui: CreateProgressUi, actions: CreateProgressActions) {
             )
         },
     ) { inner ->
-        Box(Modifier.fillMaxSize().padding(inner), contentAlignment = Alignment.TopCenter) {
-            Column(
-                Modifier.widthIn(max = 720.dp).verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, bottom = 32.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
+        Panes(
+            Modifier.padding(inner),
+            spacing = 12.dp,
+            first = {
                 Card(
                     shape = MaterialTheme.shapes.extraLarge,
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
@@ -403,7 +402,8 @@ fun CreateProgressScreen(ui: CreateProgressUi, actions: CreateProgressActions) {
                         colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
                     ) { Text("Delete VM") }
                 }
-
+            },
+            second = {
                 SectionTitle("Steps", Modifier.padding(top = 0.dp))
                 Card(
                     shape = MaterialTheme.shapes.large,
@@ -431,8 +431,8 @@ fun CreateProgressScreen(ui: CreateProgressUi, actions: CreateProgressActions) {
                     SectionTitle("VM and phone")
                     Facts(ui.machine)
                 }
-            }
-        }
+            },
+        )
     }
 }
 

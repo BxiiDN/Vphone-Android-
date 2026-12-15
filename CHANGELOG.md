@@ -1,5 +1,13 @@
 # Catatan perubahan
 
+## 0.8.1
+
+- **Layar pembuatan VM tidak lagi terpotong di lanskap.** Layar itu dikunci ke potret, sehingga tablet
+  menampilkannya sebagai jendela sempit dengan sisi hitam. Kini mengisi seluruh layar dan mengikuti orientasi.
+- Layar pembuatan VM dan pengaturan memakai dua kolom di lanskap. Penyimpanan dan diagnostik mengisi lebar layar.
+- Memutar tablet saat memilih perangkat dan versi iOS tidak menghapus pilihan.
+- Proses pembuatan VM, engine, dan format data tidak berubah.
+
 ## 0.8.0
 
 Rilis pertama VPhone-Android, berbasis port Android `akshaynexus/vphone-android` 0.7.2.

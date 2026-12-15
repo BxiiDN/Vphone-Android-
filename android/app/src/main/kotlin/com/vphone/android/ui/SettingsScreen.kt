@@ -123,15 +123,11 @@ fun SettingsScreen(
             )
         },
     ) { inner ->
-        Box(Modifier.fillMaxSize().padding(inner).windowInsetsPadding(WindowInsets.ime), contentAlignment = Alignment.TopCenter) {
-            Column(
-                Modifier
-                    .widthIn(max = 720.dp)
-                    .verticalScroll(rememberScrollState())
-                    .padding(start = 16.dp, end = 16.dp, bottom = 32.dp),
-            ) {
-                val ramValue = ram.toIntOrNull()
-                val cacheValue = cache.toIntOrNull()
+        val ramValue = ram.toIntOrNull()
+        val cacheValue = cache.toIntOrNull()
+        Panes(
+            Modifier.padding(inner).windowInsetsPadding(WindowInsets.ime),
+            first = {
                 Group(
                     "Performance",
                     {
@@ -213,6 +209,8 @@ fun SettingsScreen(
                         ) { v -> s = s.copy(gpuCompression = v) }
                     },
                 )
+            },
+            second = {
                 Group(
                     "iOS",
                     {
@@ -308,8 +306,8 @@ fun SettingsScreen(
                         ) { v -> s = s.copy(verboseKernelLog = v) }
                     },
                 )
-            }
-        }
+            },
+        )
     }
     if (leaving) {
         AppDialog(

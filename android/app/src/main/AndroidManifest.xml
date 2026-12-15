@@ -74,9 +74,9 @@
 
         <activity
             android:name=".CreateActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation"
             android:exported="false"
             android:launchMode="singleTask"
-            android:screenOrientation="portrait"
             android:theme="@style/Theme.Vphone" />
 
         <!-- The VM's screen during creation; follows rotation, its Surface crosses to :createvm. -->

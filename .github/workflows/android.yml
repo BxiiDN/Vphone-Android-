@@ -230,7 +230,7 @@ jobs:
       - name: Gambar layar aplikasi
         run: |
           android/ci/step.sh apk-4-screens android/scripts/ui-screenshots.sh || echo "::warning::gambar layar gagal dibuat"
-          mkdir -p "$CI_LOGS/screens"; cp android/build/ui-screenshots/{diagnostics,vm-list-tablet,vm-settings}*.png "$CI_LOGS/screens/" 2>/dev/null || true
+          mkdir -p "$CI_LOGS/screens"; cp android/build/ui-screenshots/{diagnostics,vm-list-tablet,vm-settings,create-progress,create-pick}*.png "$CI_LOGS/screens/" 2>/dev/null || true
       - uses: actions/upload-artifact@v4
         with: { name: VPhone-Android, path: apk }
       - *logs
