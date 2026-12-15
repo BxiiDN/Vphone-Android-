@@ -1,5 +1,15 @@
 # Catatan perubahan
 
+## 0.8.2
+
+- **Langkah offline yang dihentikan Android diulang sendiri** (membaca driver GPU, menggabungkan, dan
+  mem-patch firmware), paling banyak dua kali, setelah jeda 20 detik. Di Pad 6, *Patch the firmware*
+  berhenti dengan status 137, yaitu dihentikan dari luar aplikasi. Firmware digabungkan ulang lebih dulu,
+  jadi tidak pernah di-patch dua kali, dan tidak ada yang diunduh ulang.
+- Penyebab penghentian itu belum terbukti. Log kini mencatat memori alat, memori tersisa, dan prioritas
+  proses saat itu, dan ditulis per baris sehingga titik berhentinya terlihat.
+- VM yang gagal di 0.8.1 bisa dilanjutkan dengan *Retry from the failed step*.
+
 ## 0.8.1
 
 - **Layar pembuatan VM tidak lagi terpotong di lanskap.** Layar itu dikunci ke potret, sehingga tablet

@@ -36,6 +36,54 @@ pub fn freeze(on: bool) {
     groups.retain(|pid| signal_group(*pid, signal));
 }
 
+/// What a helper used, sampled while it runs: what is left to say about one Android has killed.
+#[derive(Default, Debug)]
+struct Usage {
+    /// The most anonymous memory it held, resident and swapped, in KiB.
+    peak_kib: u64,
+    /// The least memory the device had available meanwhile, in MiB.
+    least_free_mib: Option<u64>,
+    /// Its OOM score adjustment, as last read.
+    adj: String,
+}
+
+impl Usage {
+    fn sample(&mut self, pid: u32) {
+        let status = fs::read_to_string(format!("/proc/{pid}/status")).unwrap_or_default();
+        self.peak_kib = self.peak_kib.max(anonymous_kib(&status));
+        let free = crate::meminfo::MemInfo::read().available_mib;
+        self.least_free_mib = Some(self.least_free_mib.map_or(free, |l| l.min(free)));
+        if let Ok(adj) = fs::read_to_string(format!("/proc/{pid}/oom_score_adj")) {
+            self.adj = adj.trim().to_string();
+        }
+    }
+
+    fn line(&self, ran: Duration) -> String {
+        format!(
+            "[killed] signal 9 from outside the app after {} s: the tool held {} MiB at most, the device had {} MiB available at least, oom_score_adj {} (the app's own: {})",
+            ran.as_secs(),
+            self.peak_kib / 1024,
+            self.least_free_mib.map_or("?".into(), |m| m.to_string()),
+            if self.adj.is_empty() { "?" } else { &self.adj },
+            // 0 is an app on the screen; a larger number, one in the background.
+            fs::read_to_string("/proc/self/oom_score_adj").map_or("?".into(), |a| a.trim().to_string())
+        )
+    }
+}
+
+/// `RssAnon` + `VmSwap` of a `/proc/<pid>/status`.
+fn anonymous_kib(status: &str) -> u64 {
+    status
+        .lines()
+        .filter_map(|l| l.strip_prefix("RssAnon:").or_else(|| l.strip_prefix("VmSwap:")))
+        .filter_map(|v| v.split_whitespace().next()?.parse::<u64>().ok())
+        .sum()
+}
+
+/// [`Exec::run`]'s code for a helper ended by SIGKILL. Its own stops (a cancel, a time limit) are
+/// errors instead, so this one came from outside: Android, or the kernel short of memory.
+pub const KILLED: i32 = 128 + libc::SIGKILL;
+
 #[derive(Clone, Debug)]
 pub struct Exec {
     pub program: PathBuf,
@@ -99,6 +147,8 @@ impl Exec {
         let mut child = self.start()?;
         let mut started = Instant::now();
         let mut finished_at: Option<Instant> = None;
+        let mut usage = Usage::default();
+        let began = Instant::now();
         const TICK: Duration = Duration::from_millis(500);
         loop {
             // Time spent paused does not count against the helper's limit.
@@ -112,8 +162,15 @@ impl Exec {
                         return Ok(0);
                     }
                 }
-                return Ok(exit_code(status));
+                let code = exit_code(status);
+                if code == KILLED {
+                    if let Ok(mut log) = OpenOptions::new().append(true).open(&self.log) {
+                        let _ = writeln!(log, "\n{}", usage.line(began.elapsed()));
+                    }
+                }
+                return Ok(code);
             }
+            usage.sample(child.id());
             // Ahead of `cancelled`, which may be watching the VM: a VM that goes away after the
             // restore finished has not failed it.
             if let Some((needles, grace)) = &self.done_when {
@@ -235,6 +292,13 @@ mod tests {
     }
 
     #[test]
+    fn anonymous_memory_counts_what_was_swapped_out() {
+        let status = "VmHWM:\t  900000 kB\nRssAnon:\t  500000 kB\nRssFile:\t 100000 kB\nVmSwap:\t  250000 kB\n";
+        assert_eq!(anonymous_kib(status), 750_000);
+        assert_eq!(anonymous_kib(""), 0);
+    }
+
+    #[test]
     fn logs_output_and_returns_the_code() {
         let p = log("ok");
         assert_eq!(exec(&["echo hello $FOO; exit 3"], p.clone()).run(&|| false), Ok(3));
@@ -339,7 +403,11 @@ mod tests {
 
     #[test]
     fn a_helper_killed_by_a_signal_reports_128_plus_it() {
-        assert_eq!(exec(&["kill -9 $$"], log("kill-run")).run(&|| false), Ok(137));
+        let killed = log("kill-run");
+        assert_eq!(exec(&["sleep 0.7; kill -9 $$"], killed.clone()).run(&|| false), Ok(KILLED));
+        let text = fs::read_to_string(killed).unwrap();
+        assert!(text.contains("[killed] signal 9 from outside the app after "), "{text}");
+        assert!(!text.contains("at least, oom_score_adj ?"), "the tool was sampled: {text}");
         let mut running = exec(&["kill -9 $$"], log("kill-bg")).spawn().unwrap();
         let end = Instant::now() + Duration::from_secs(10);
         let code = loop {

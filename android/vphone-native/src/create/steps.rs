@@ -22,24 +22,34 @@ pub struct StepDef {
     /// Whether the time is spent running the emulated guest.
     pub emulated: bool,
     pub floor: u64,
+    /// Whether it may run again by itself after Android ended its tool: the offline steps, which
+    /// start over from files already on the device.
+    pub restarts: bool,
     pub run: fn(&Arc<Engine>) -> Result<(), String>,
 }
 
 pub static STEPS: &[StepDef] = &[
-    StepDef { key: "sanity", title: "Check the phone", emulated: false, floor: 2 * GIB, run: sanity },
-    StepDef { key: "bundle", title: "Make the VM's empty disk and files", emulated: false, floor: 2 * GIB, run: bundle },
-    StepDef { key: "firmware", title: "Download firmware from Apple", emulated: false, floor: 2 * GIB, run: firmware },
-    StepDef { key: "gpu-driver", title: "Read the GPU driver from cloudOS", emulated: false, floor: 5 * GIB, run: gpu_driver },
-    StepDef { key: "prepare", title: "Merge the firmware", emulated: false, floor: 16 * GIB, run: prepare },
-    StepDef { key: "patch", title: "Patch the firmware", emulated: false, floor: 3 * GIB, run: patch },
-    StepDef { key: "restore", title: "Restore iOS onto the VM's disk", emulated: true, floor: RESTORE_FREE_FLOOR, run: restore },
+    StepDef { key: "sanity", title: "Check the phone", emulated: false, floor: 2 * GIB, restarts: false, run: sanity },
+    StepDef { key: "bundle", title: "Make the VM's empty disk and files", emulated: false, floor: 2 * GIB, restarts: false, run: bundle },
+    StepDef { key: "firmware", title: "Download firmware from Apple", emulated: false, floor: 2 * GIB, restarts: false, run: firmware },
+    StepDef { key: "gpu-driver", title: "Read the GPU driver from cloudOS", emulated: false, floor: 5 * GIB, restarts: true, run: gpu_driver },
+    StepDef { key: "prepare", title: "Merge the firmware", emulated: false, floor: 16 * GIB, restarts: true, run: prepare },
+    StepDef { key: "patch", title: "Patch the firmware", emulated: false, floor: 3 * GIB, restarts: true, run: patch },
+    StepDef { key: "restore", title: "Restore iOS onto the VM's disk", emulated: true, floor: RESTORE_FREE_FLOOR, restarts: false, run: restore },
     // Ends with the snapshot flip and the restore tree put back, as do_cfw does.
-    StepDef { key: "cfw", title: "Install the custom firmware", emulated: true, floor: 9 * GIB, run: cfw },
-    StepDef { key: "booted", title: "First boot and setup", emulated: true, floor: 3 * GIB, run: first_boot },
+    StepDef { key: "cfw", title: "Install the custom firmware", emulated: true, floor: 9 * GIB, restarts: false, run: cfw },
+    StepDef { key: "booted", title: "First boot and setup", emulated: true, floor: 3 * GIB, restarts: false, run: first_boot },
 ];
 
 const CLI: &str = "libvphone_cli.so";
 const PATCH_STARTED: &str = ".patch-started";
+/// How often one run starts a step again by itself after Android ended its tool.
+const KILLED_RETRIES: u32 = 2;
+/// The rest before that: Android goes on freeing memory for a while after a kill.
+#[cfg(not(test))]
+const RETRY_REST: Duration = Duration::from_secs(20);
+#[cfg(test)]
+const RETRY_REST: Duration = Duration::from_millis(10);
 
 pub fn run(e: &Arc<Engine>) -> Result<(), String> {
     e.spawn_pause_watch();
@@ -55,6 +65,7 @@ fn run_steps(e: &Arc<Engine>, steps: &'static [StepDef]) -> Result<(), String> {
     }
     let total = steps.len();
     let mut i = 0;
+    let mut killed = 0;
     while i < total {
         let def = &steps[i];
         if state::done(&e.vm, def.key) {
@@ -93,6 +104,16 @@ fn run_steps(e: &Arc<Engine>, steps: &'static [StepDef]) -> Result<(), String> {
                 // A step that fails after a pause has failed: every time limit in it and in its
                 // helpers is counted without the paused time, so nothing here runs it again.
                 if !cancelled {
+                    // Android ended the tool, not the tool itself: the same step again often passes,
+                    // once memory has been freed. `patch` gets `prepare` first, as above.
+                    if def.restarts && m.contains(super::engine::ENDED_BY_ANDROID) && killed < KILLED_RETRIES {
+                        killed += 1;
+                        e.append_log(m);
+                        e.append_log(&format!("  trying {} again by itself ({killed} of {KILLED_RETRIES})", def.key));
+                        e.end_step(def.key, "pending", started.elapsed());
+                        e.rest(RETRY_REST)?;
+                        continue;
+                    }
                     // A display must never cost a creation: this boot runs again without one.
                     if let Some(why) = e.sup.take_display_failure() {
                         e.display_failed(&why);
@@ -493,7 +514,7 @@ mod tests {
 
     macro_rules! def {
         ($key:expr, $run:expr) => {
-            StepDef { key: $key, title: $key, emulated: false, floor: 0, run: $run }
+            StepDef { key: $key, title: $key, emulated: false, floor: 0, restarts: true, run: $run }
         };
     }
 
@@ -534,6 +555,39 @@ mod tests {
         assert_eq!(P_PREP.load(Ordering::SeqCst), 2, "prepare runs again");
         assert_eq!(P_PATCH.load(Ordering::SeqCst), 2);
         assert!(state::done(&e.vm, "patch"));
+    }
+
+    static K_PREP: AtomicU32 = AtomicU32::new(0);
+    static K_PATCH: AtomicU32 = AtomicU32::new(0);
+    static KILLED_ONCE: [StepDef; 2] = [
+        def!("prepare", |_| { K_PREP.fetch_add(1, Ordering::SeqCst); Ok(()) }),
+        def!("patch", |e| {
+            let script = if K_PATCH.fetch_add(1, Ordering::SeqCst) == 0 { "kill -9 $$" } else { "true" };
+            e.run_lib(shell(e, "killed-once.log", script), "fw patch")
+        }),
+    ];
+
+    #[test]
+    fn a_patch_android_ended_runs_again_by_itself_on_a_fresh_tree() {
+        let e = engine("killed-once");
+        run_steps(&e, &KILLED_ONCE).unwrap();
+        assert_eq!(K_PATCH.load(Ordering::SeqCst), 2);
+        assert_eq!(K_PREP.load(Ordering::SeqCst), 2, "never patched twice on the same tree");
+        assert!(state::done(&e.vm, "patch"));
+    }
+
+    static K_ALWAYS: AtomicU32 = AtomicU32::new(0);
+    static KILLED_ALWAYS: [StepDef; 1] = [def!("x", |e| {
+        K_ALWAYS.fetch_add(1, Ordering::SeqCst);
+        e.run_lib(shell(e, "killed-always.log", "kill -9 $$"), "fw patch")
+    })];
+
+    #[test]
+    fn it_gives_up_after_a_few_kills_and_says_what_to_do() {
+        let e = engine("killed-always");
+        let err = run_steps(&e, &KILLED_ALWAYS).unwrap_err();
+        assert!(err.contains("ended by Android (status 137)") && err.contains("Close the other apps"), "{err}");
+        assert_eq!(K_ALWAYS.load(Ordering::SeqCst), 1 + KILLED_RETRIES);
     }
 
     static CANCELS: [StepDef; 1] = [def!("x", |_| Err("cancelled".to_string()))];

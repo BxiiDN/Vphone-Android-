@@ -233,6 +233,9 @@ struct Followed {
     prefix: &'static str,
 }
 
+/// In the error of a helper that was killed from outside the app ([`Engine::run_lib`]).
+pub const ENDED_BY_ANDROID: &str = "ended by Android";
+
 impl Engine {
     pub fn new(paths: Paths, name: &str, process: Arc<dyn VmProcess>) -> Result<Arc<Engine>, String> {
         let vm = paths.vms_internal().join(name);
@@ -583,6 +586,16 @@ impl Engine {
         }
     }
 
+    /// Waits `for_` before a step runs again, unless the creation is cancelled meanwhile.
+    pub fn rest(&self, for_: Duration) -> Result<(), String> {
+        let end = std::time::Instant::now() + for_;
+        while let Some(left) = end.checked_duration_since(std::time::Instant::now()).filter(|l| !l.is_zero()) {
+            self.is_cancelled()?;
+            std::thread::sleep(left.min(Duration::from_millis(250)));
+        }
+        self.is_cancelled()
+    }
+
     /// Environment every helper needs (worker notes in COORDINATION-create.md).
     pub fn helper_env(&self) -> Vec<(String, String)> {
         let dir = |p: PathBuf| p.to_string_lossy().into_owned();
@@ -624,6 +637,11 @@ impl Engine {
     /// Runs a CLI helper; a non-zero exit is an error naming it and its log.
     pub fn run_lib(&self, exec: Exec, what: &str) -> Result<(), String> {
         let code = exec.run(&|| self.cancelled_now())?;
+        if code == super::exec::KILLED {
+            return Err(format!(
+                "{what} was {ENDED_BY_ANDROID} (status {code}), usually because memory ran short. Close the other apps, keep this one on the screen and retry; nothing is downloaded again."
+            ));
+        }
         if code != 0 {
             return Err(format!("{what} failed with status {code}; see its log"));
         }
