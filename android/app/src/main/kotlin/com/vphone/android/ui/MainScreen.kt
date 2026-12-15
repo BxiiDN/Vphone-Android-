@@ -480,14 +480,14 @@ fun UpdateCard(ui: UpdateUi, actions: MainActions, modifier: Modifier = Modifier
         UpdateUi.Checking -> BusyCard("Checking for updates", modifier)
         is UpdateUi.Installing -> BusyCard("Installing ${ui.version}: the app restarts when it is done", modifier)
         is UpdateUi.Available -> OfferCard(
-            "vphone ${ui.version} is available",
+            "VPhone-Android ${ui.version} is available",
             "A ${ui.sizeMb} MB download. On Wi-Fi it starts by itself.",
             "Download and install",
             actions,
             modifier,
         )
         is UpdateUi.Ready -> OfferCard(
-            "vphone ${ui.version} is downloaded",
+            "VPhone-Android ${ui.version} is downloaded",
             "Installing replaces the app and restarts it. Your VMs stay.",
             "Install",
             actions,
@@ -497,7 +497,7 @@ fun UpdateCard(ui: UpdateUi, actions: MainActions, modifier: Modifier = Modifier
             val left = if (ui.bytesPerSec > 0 && ui.total > ui.done) leftText((ui.total - ui.done) / ui.bytesPerSec) else ""
             ProgressCard(
                 ProgressUi(
-                    title = "Downloading vphone ${ui.version}",
+                    title = "Downloading VPhone-Android ${ui.version}",
                     fraction = if (ui.total > 0) ui.done.toFloat() / ui.total else null,
                     stats = listOf("${ui.done / MIB} of ${ui.total / MIB} MB", rateText(ui.bytesPerSec), left),
                     cancelLabel = "Cancel",

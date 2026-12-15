@@ -369,7 +369,7 @@ class CreateActivity : ComponentActivity() {
         val failed = (0 until steps.length()).map { steps.getJSONObject(it) }
             .firstOrNull { it.getString("state") == "failed" }
         val report = buildString {
-            appendLine("vphone ${BuildConfig.VERSION_NAME}, ${s.optString("device")} iOS ${s.optString("ios")}")
+            appendLine("VPhone-Android ${BuildConfig.VERSION_NAME}, ${s.optString("device")} iOS ${s.optString("ios")}")
             appendLine("${Build.MANUFACTURER} ${Build.MODEL}, ${Build.SOC_MODEL}, Android ${Build.VERSION.RELEASE}")
             failed?.let { appendLine("Failed step: ${it.getString("key")}") }
             appendLine()

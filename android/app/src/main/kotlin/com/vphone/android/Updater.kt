@@ -298,7 +298,7 @@ object Updater {
         if (mine.isNotEmpty() && theirs.isNotEmpty() && mine != theirs) {
             throw IllegalStateException(
                 "the APK is signed with a different key than this app, so Android will not install it over this one. " +
-                    "Installing it means uninstalling vphone first, which deletes its VMs.",
+                    "Installing it means uninstalling VPhone-Android first, which deletes its VMs.",
             )
         }
     }

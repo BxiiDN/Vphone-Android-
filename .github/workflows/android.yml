@@ -220,6 +220,9 @@ jobs:
           android/ci/step.sh apk-2-package android/scripts/build-apk.sh
           aapt=$(ls -d "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
           "$aapt" dump badging android/build/out/VPhone-Android.apk | grep -E '^(package|minSdk|targetSdk|native-code|uses-permission)' | tee "$CI_LOGS/apk-3-badging.log"
+          for a in android/build/out/VPhone-Android.apk android/build/out/VPhone-Android-debug.apk; do
+            "$(dirname "$aapt")/apksigner" verify --min-sdk-version 35 --print-certs "$a" | tee -a "$CI_LOGS/apk-3-badging.log"
+          done
           unzip -l android/build/out/VPhone-Android.apk | grep -E 'lib/' | tee -a "$CI_LOGS/apk-3-badging.log"
           echo "version=$(sed -n 's/.*versionName = "\(.*\)"/\1/p' android/app/build.gradle.kts | head -1)" >> "$GITHUB_OUTPUT"
           mkdir apk && cp android/build/out/VPhone-Android.apk android/build/out/VPhone-Android-debug.apk apk/
@@ -261,6 +264,10 @@ jobs:
           fi
           awk -v v="$VERSION" '$0 ~ "^## " v {on=1; next} /^## / {on=0} on' CHANGELOG.md >> "$notes"
           gh release create "$tag" apk/*.apk apk/SHA256SUMS.txt --prerelease --target "$GITHUB_SHA" --title "$title" --notes-file "$notes"
+          if [ "$SIGNED" = true ] && gh release view uji >/dev/null 2>&1; then
+            gh release edit uji --title "Build uji lama: pakai $tag" \
+              --notes "Sudah diganti [$tag](https://github.com/$GH_REPO/releases/tag/$tag), yang memakai kunci tetap. APK di sini tidak bisa diperbarui tanpa uninstall."
+          fi
 
   report:
     name: Laporan

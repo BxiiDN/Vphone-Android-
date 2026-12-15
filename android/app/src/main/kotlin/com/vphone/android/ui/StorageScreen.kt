@@ -72,7 +72,7 @@ fun StorageScreen(ui: StorageUi, onBack: () -> Unit) {
         topBar = {
             LargeFlexibleTopAppBar(
                 title = { Text("Storage") },
-                subtitle = { Text("What vphone keeps on this phone") },
+                subtitle = { Text("What VPhone-Android keeps on this phone") },
                 navigationIcon = {
                     IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
                 },

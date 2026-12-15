@@ -164,7 +164,7 @@ class MainActivity : ComponentActivity() {
             if (intent.getBooleanExtra(android.hardware.usb.UsbManager.EXTRA_PERMISSION_GRANTED, false)) {
                 listUsbFiles(device)
             } else {
-                Toast.makeText(this@MainActivity, "vphone needs USB access to read the other phone", Toast.LENGTH_LONG).show()
+                Toast.makeText(this@MainActivity, "VPhone-Android needs USB access to read the other phone", Toast.LENGTH_LONG).show()
             }
         }
     }
@@ -561,7 +561,7 @@ class MainActivity : ComponentActivity() {
             is Updater.State.Checking -> UpdateUi.Checking
             is Updater.State.UpToDate -> {
                 if (s.manual && first !== s) {
-                    Toast.makeText(this, "vphone ${BuildConfig.VERSION_NAME} is the newest release", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, "VPhone-Android ${BuildConfig.VERSION_NAME} is the newest release", Toast.LENGTH_SHORT).show()
                 }
                 UpdateUi.Hidden
             }
@@ -589,7 +589,7 @@ class MainActivity : ComponentActivity() {
     private fun notes(release: Updater.Release) {
         dialogs.show(
             DialogSpec(
-                "vphone ${release.version}",
+                "VPhone-Android ${release.version}",
                 release.notes.ifEmpty { "No notes." },
                 confirm = DialogAction("Close"),
                 neutral = DialogAction("Open on GitHub") { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(release.page))) },
@@ -602,7 +602,7 @@ class MainActivity : ComponentActivity() {
         if (!Updater.canInstall(this)) {
             dialogs.show(
                 DialogSpec(
-                    "Allow vphone to install updates",
+                    "Allow VPhone-Android to install updates",
                     "Android asks once: turn on \"Allow from this source\" for vphone, come back, and tap Install again.",
                     confirm = DialogAction("Open the setting") {
                         startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:$packageName")))
@@ -626,7 +626,7 @@ class MainActivity : ComponentActivity() {
         }
         dialogs.show(
             DialogSpec(
-                "Install vphone ${release.version}?",
+                "Install VPhone-Android ${release.version}?",
                 warning,
                 confirm = DialogAction("Install") { Updater.install(this, release, apk) },
                 dismiss = DialogAction("Later"),
@@ -721,7 +721,7 @@ class MainActivity : ComponentActivity() {
         dialogs.show(
             DialogSpec(
                 "Keep the VM running in the background?",
-                "This phone's battery manager can stop the VM when the app is not on screen. Allow vphone to run unrestricted to prevent that.",
+                "This phone's battery manager can stop the VM when the app is not on screen. Allow VPhone-Android to run unrestricted to prevent that.",
                 confirm = DialogAction("Allow") {
                     startActivity(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:$packageName")))
                     boot(name)
