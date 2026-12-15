@@ -108,7 +108,22 @@ for helper in libvphone_vm.so libvusbd.so libusbmuxd_vphone.so libvphone_portfwd
 done
 
 cd "$ANDROID_DIR"
-./gradlew --no-daemon --project-cache-dir "$BUILD/.gradle" :app:assembleDebug :app:assembleRelease
+# Gradle downloads its plugins and libraries here, and a repository that does not answer fails the
+# build. Only that is tried again; any other failure stops at once.
+gradle_log=$BUILD/tmp/gradle-assemble.log
+refresh=()
+for try in 1 2 3; do
+  if ./gradlew --no-daemon --project-cache-dir "$BUILD/.gradle" ${refresh[@]+"${refresh[@]}"} \
+      :app:assembleDebug :app:assembleRelease 2>&1 | tee "$gradle_log"; then
+    break
+  fi
+  if [ "$try" = 3 ] || ! grep -qiE 'could not (resolve|get|head|download)' "$gradle_log"; then
+    exit 1
+  fi
+  echo "build-apk.sh: a download failed (try $try of 3); trying again in 30 s" >&2
+  sleep 30
+  refresh=(--refresh-dependencies)
+done
 cp "$BUILD/gradle/app/outputs/apk/debug/app-debug.apk" "$OUT/VPhone-Android-debug.apk"
 cp "$BUILD/gradle/app/outputs/apk/release/app-release.apk" "$OUT/VPhone-Android.apk"
 ls -l "$OUT"/VPhone-Android*.apk
