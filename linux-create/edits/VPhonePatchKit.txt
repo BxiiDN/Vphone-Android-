@@ -1,0 +1,5 @@
+# A slice keeps the whole buffer it was cut from, so each record's few original bytes pinned one copy of the
+# image: 5 GB for the 43 MB kernelcache, which Android ends on an 8 GB tablet. Copy the bytes instead.
+Binary/BinaryBuffer.swift	s/^( *)data\[offset \.\.< offset \+ count\]$/\1Data(data[offset ..< offset + count])/
+Patch/PatchRecord.swift	s/^( *)self\.originalBytes = originalBytes$/\1self.originalBytes = Data(originalBytes)/
+Patch/PatchRecord.swift	s/^( *)self\.patchedBytes = patchedBytes$/\1self.patchedBytes = Data(patchedBytes)/

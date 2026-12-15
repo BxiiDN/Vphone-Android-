@@ -7,7 +7,10 @@ src=$root/cpu-tree/vphone-cli; fw=$(mktemp -d); trap 'rm -rf "$fw"' EXIT
 [ -d "$src" ] || git clone -q --depth 1 --branch 2.14.2 https://github.com/Lakr233/vphone-cli.git "$src"
 cd "$root/linux-create"; mkdir -p Shims/libarchive/lib
 ln -sfn "$(pkg-config --variable=libdir libarchive)/libarchive.so.13" Shims/libarchive/lib/libarchive.so
-VPHONE_CLI=$src ./sync-sources.sh
+cp Package.swift Package.asli
+bangun() {
+cp Package.asli Package.swift
+VPHONE_CLI=$src ./sync-sources.sh >/dev/null
 mkdir -p Sources/ukur; cp "$root/android/ukur/main.swift" Sources/ukur/
 python3 - <<'PY'
 s = open("Package.swift").read()
@@ -26,7 +29,10 @@ s = s[:i] + '        .executableTarget(name: "ukur", dependencies: ["VPhonePatch
 open("Package.swift", "w").write(s)
 PY
 swift build -c release --product ukur 2>&1 | grep -vE '^\[[0-9]+/|warning:|note:|^ *[0-9]* *\||^$' | tail -60
-bin=$(swift build -c release --product ukur --show-bin-path)/ukur
+cp "$(swift build -c release --product ukur --show-bin-path)/ukur" "$fw/ukur-$1"
+}
+mv edits/VPhonePatchKit.txt "$fw/edit"; bangun lama
+mv "$fw/edit" edits/VPhonePatchKit.txt; bangun baru
 pip3 install -q --break-system-packages remotezip
 python3 - "$fw" <<'PY'
 import shutil, sys
@@ -38,4 +44,11 @@ with RemoteZip(u) as z:
     with z.open(n[0]) as a, open(sys.argv[1] + "/kernelcache", "wb") as b: shutil.copyfileobj(a, b)
 PY
 presets=$(dirname "$(grep -rl --include=*.plist '>standard<' "$src" | head -1)"); echo "preset: $presets"
-python3 "$root/android/ukur/ukur.py" "$bin" "$fw/kernelcache" "$presets"
+for v in lama baru; do
+  mkdir "$fw/$v"; cp "$fw/kernelcache" "$fw/$v/"
+  echo "######## $v"; python3 "$root/android/ukur/ukur.py" "$fw/ukur-$v" "$fw/$v/kernelcache" "$presets" > "$fw/$v.log"
+  sed -n '/== PUNCAK/,$p' "$fw/$v.log"; sha256sum < "$fw/$v/kernelcache"; stat -c %s "$fw/$v/kernelcache"
+done
+cmp "$fw/lama/kernelcache" "$fw/baru/kernelcache" && echo "HASIL IDENTIK"
+! cmp -s "$fw/kernelcache" "$fw/baru/kernelcache" && echo "dan berbeda dari kernel asli"
+diff <(sed 's/^[^|]*|//;/== PUNCAK/,$d' "$fw/lama.log") <(sed 's/^[^|]*|//;/== PUNCAK/,$d' "$fw/baru.log") && echo "LOG PATCH IDENTIK"
