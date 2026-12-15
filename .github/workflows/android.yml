@@ -187,6 +187,13 @@ jobs:
         run: android/ci/setup.sh space apt ndk
       - uses: actions/download-artifact@v4
         with: { pattern: out-*, path: /tmp/out }
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('android/**/*.gradle.kts', 'android/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: gradle-
       - name: Gabungkan hasil
         run: |
           mkdir -p android/build

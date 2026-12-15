@@ -121,6 +121,12 @@ for try in 1 2 3; do
     exit 1
   fi
   echo "build-apk.sh: a download failed (try $try of 3); trying again in 30 s" >&2
+  kotlin=$(sed -n 's/.*kotlin.plugin.compose") version "\([^"]*\)".*/\1/p' "$ANDROID_DIR/build.gradle.kts")
+  marker=org/jetbrains/kotlin/plugin/compose/org.jetbrains.kotlin.plugin.compose.gradle.plugin/$kotlin/org.jetbrains.kotlin.plugin.compose.gradle.plugin-$kotlin.pom
+  for repo in https://repo.maven.apache.org/maven2 https://plugins.gradle.org/m2 \
+      https://maven-central.storage-download.googleapis.com/maven2; do
+    echo "  $repo: HTTP $(curl -sL -m 20 -o /dev/null -w '%{http_code}' "$repo/$marker" || true)" >&2
+  done
   sleep 30
   refresh=(--refresh-dependencies)
 done
