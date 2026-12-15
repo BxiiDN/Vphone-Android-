@@ -8,7 +8,8 @@ iOS di sini adalah iOS asli di dalam mesin virtual `vresearch101`: CPU-nya diemu
 perintah Metal dari iOS diterjemahkan ke Vulkan lalu digambar GPU Adreno. Ini bukan launcher, tema,
 atau streaming.
 
-> **Status: eksperimental.** iOS **belum terbukti boot di Xiaomi Pad 6**. Engine yang sama sudah
+> **Status: eksperimental.** iOS **belum terbukti boot di Xiaomi Pad 6**. Yang sudah terbukti di tablet itu:
+> aplikasi berjalan tanpa root dan Adreno 650 menggambar lewat Turnip ([diagnostik 16 Desember 2026](laporan/2026-12-16-diagnostik-pad-6.md)). Engine yang sama sudah
 > menjalankan iOS di PC Linux dan ditargetkan upstream untuk ponsel Snapdragon 8 Gen 3 dan 8 Elite
 > Gen 5. Status tiap bagian ada di [laporan terbaru](laporan/).
 
