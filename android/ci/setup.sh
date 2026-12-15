@@ -9,9 +9,19 @@ for part in "$@"; do
     apt)
       sudo apt-get update -q
       sudo apt-get install -qy ninja-build glslang-tools spirv-tools bison flex autoconf automake libtool pkg-config \
-        libplist-dev python3-venv python3-pip rsync patch xz-utils zstd gettext texinfo
+        python3-venv python3-pip rsync patch xz-utils zstd gettext texinfo
       # Mesa dan glib butuh meson yang lebih baru daripada milik Ubuntu 24.04.
       sudo pip3 install --break-system-packages --ignore-installed 'meson>=1.7' mako pyyaml packaging ;;
+    libplist)
+      # usbmuxd versi host butuh libplist 2.7; Ubuntu 24.04 membawa 2.3. Sumber dan SHA-256 sama dengan
+      # yang dipakai android/scripts/build-vusb.sh.
+      d=$(mktemp -d)
+      curl -fsSL --retry 3 -o "$d/p.tar.bz2" https://github.com/libimobiledevice/libplist/releases/download/2.7.0/libplist-2.7.0.tar.bz2
+      echo "7ac42301e896b1ebe3c654634780c82baa7cb70df8554e683ff89f7c2643eb8b  $d/p.tar.bz2" | sha256sum -c -
+      tar -xjf "$d/p.tar.bz2" -C "$d" --strip-components=1
+      (cd "$d" && ./configure --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu --without-cython --without-tools >/dev/null && make -j"$(nproc)" >/dev/null && sudo make install >/dev/null)
+      sudo ldconfig
+      pkg-config --modversion libplist-2.0 ;;
     ndk)
       sdk=$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager
       yes | "$sdk" --licenses >/dev/null || true

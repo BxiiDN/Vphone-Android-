@@ -180,7 +180,8 @@ mod tests {
 
     #[test]
     fn samples_over_the_monitor_after_skipping_events() {
-        let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../build/test-fixtures/sock");
+        // A socket's path is at most 107 bytes: a checkout's can be longer.
+        let dir: PathBuf = std::env::temp_dir().join(format!("vphone-sock-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let path = dir.join("qmp-regs");
         let _ = std::fs::remove_file(&path);
@@ -213,7 +214,8 @@ mod tests {
 
     #[test]
     fn a_dump_is_asked_of_the_vcpu_whose_memory_it_is() {
-        let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../build/test-fixtures/sock");
+        // A socket's path is at most 107 bytes: a checkout's can be longer.
+        let dir: PathBuf = std::env::temp_dir().join(format!("vphone-sock-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let path = dir.join("qmp-words");
         let _ = std::fs::remove_file(&path);
@@ -239,7 +241,8 @@ mod tests {
 
     #[test]
     fn negotiates_then_quits() {
-        let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../build/test-fixtures/sock");
+        // A socket's path is at most 107 bytes: a checkout's can be longer.
+        let dir: PathBuf = std::env::temp_dir().join(format!("vphone-sock-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let path = dir.join("qmp");
         let _ = std::fs::remove_file(&path);

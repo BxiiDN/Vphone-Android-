@@ -60,8 +60,17 @@ CROSSEOF
 fetch() { # url sha256 file
   local url=$1 sha=$2 file=$SRC/${1##*/}
   if [ ! -f "$file" ]; then
-    curl -fsSL --retry 3 -m 600 -o "$file.part" "$url"
-    mv "$file.part" "$file"
+    # kernel.org serves the same tree from several names, and one of them may miss a file; whichever
+    # answers, the SHA-256 below decides.
+    local urls=("$url") path
+    case "$url" in https://mirrors.edge.kernel.org/pub/*)
+      path=${url#https://mirrors.edge.kernel.org/pub/}
+      urls=("https://cdn.kernel.org/pub/$path" "https://www.kernel.org/pub/$path" "$url") ;;
+    esac
+    for url in "${urls[@]}"; do
+      curl -fsSL --retry 3 -m 600 -o "$file.part" "$url" && mv "$file.part" "$file" && break
+      echo "tidak terunduh dari $url" >&2
+    done
   fi
   echo "$sha  $file" | sha256sum -c --quiet -
 }

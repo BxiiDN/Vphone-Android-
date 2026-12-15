@@ -1,3 +1,5 @@
+> Dokumen asli dari port Android upstream (0.7.2), disimpan apa adanya sebagai rujukan. Nilai bawaan untuk perangkat 8 GB, nama berkas APK, dan ID aplikasi sudah berbeda di sini: lihat [ARSITEKTUR](ARSITEKTUR.md).
+
 # vphone for Android
 
 An unrooted, arm64 debug app that boots existing vphone VM bundles on a phone: QEMU (TCG) and

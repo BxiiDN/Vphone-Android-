@@ -156,7 +156,7 @@ jobs:
       - *sdk
       - name: Alat
         if: steps.cache.outputs.cache-hit != 'true'
-        run: android/ci/setup.sh space apt ndk swift
+        run: android/ci/setup.sh space apt libplist ndk swift
       - name: Bangun
         if: steps.cache.outputs.cache-hit != 'true'
         env:
