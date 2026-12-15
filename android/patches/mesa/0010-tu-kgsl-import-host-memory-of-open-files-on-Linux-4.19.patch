@@ -1,0 +1,404 @@
+From cb964f1d7b93f393eeaa5c17e52f1f14a5c4e25e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 16 Dec 2026 07:53:50 +0800
+Subject: [PATCH] tu/kgsl: import host memory the process has open files of on
+ Linux 4.19
+
+KGSL of msm-4.19 looks through the calling task's open files for the one
+mapped at a user pointer, takes a match for a dma-buf, and fails the import
+with -EINVAL when it is a memfd or a file on disk. A VMM keeps the files of
+its guest's RAM open, so none of it imports.
+
+Ask again from a thread that left the shared file table and closed all in its
+copy but the KGSL descriptor: the search finds nothing there and the pages are
+pinned with get_user_pages(), as later kernels do at once. Kernels that take
+the pointer never start the thread.
+---
+ src/freedreno/vulkan/tu_device.h       |   7 +
+ src/freedreno/vulkan/tu_kgsl_userptr.h | 212 +++++++++++++++++++++++++
+ src/freedreno/vulkan/tu_knl_kgsl.cc    | 104 +++++++++++-
+ 3 files changed, 322 insertions(+), 1 deletion(-)
+ create mode 100644 src/freedreno/vulkan/tu_kgsl_userptr.h
+
+diff --git a/src/freedreno/vulkan/tu_device.h b/src/freedreno/vulkan/tu_device.h
+index f02bd5b..1e6b7a4 100644
+--- a/src/freedreno/vulkan/tu_device.h
++++ b/src/freedreno/vulkan/tu_device.h
+@@ -369,6 +369,13 @@ struct tu_device
+     */
+    struct kgsl_cs_cache *cs_cache;
+ 
++   /* kgsl: makes the imports of host pointers this kernel refuses on a thread
++    * that shares the process's open files (tu_kgsl_userptr.h). NULL until the
++    * first such refusal, after which every import goes there.
++    */
++   struct tu_files_thread *userptr_thread;
++   mtx_t userptr_mutex;
++
+    /* VkEvent BO suballocator.  Synchronized by event_mutex.
+     */
+    struct tu_suballocator event_suballoc;
+diff --git a/src/freedreno/vulkan/tu_kgsl_userptr.h b/src/freedreno/vulkan/tu_kgsl_userptr.h
+new file mode 100644
+index 0000000..def4c18
+--- /dev/null
++++ b/src/freedreno/vulkan/tu_kgsl_userptr.h
+@@ -0,0 +1,212 @@
++/*
++ * Copyright © 2026 VPhone-Android contributors
++ * SPDX-License-Identifier: MIT
++ *
++ * A thread with a file table of its own, for imports of host pointers that an
++ * older KGSL refuses because of the files the process has open.
++ *
++ * Given a user address in a mapping of a file, KGSL of msm-4.19 looks through
++ * the caller's open files for the one mapped there (kgsl.c:
++ * kgsl_setup_dmabuf_useraddr(), iterate_fd(current->files, ...)). If it finds
++ * one it takes it for a dma-buf, and the import fails with the -EINVAL of
++ * dma_buf_get() when it is a memfd or a file on disk. Only where no open file
++ * matches does it pin the pages with get_user_pages(), as later kernels always
++ * do. A VMM keeps the files of its guest's RAM open, so none of it imports.
++ *
++ * The search is of the calling task's file table and the pages are those of
++ * its mm. A thread that left the shared table (unshare(CLONE_FILES), which
++ * needs no privilege) and closed all in its copy but the KGSL descriptor has
++ * the same mappings and nothing for the search to find.
++ */
++
++#ifndef TU_KGSL_USERPTR_H
++#define TU_KGSL_USERPTR_H
++
++#include <errno.h>
++#include <fcntl.h>
++#include <pthread.h>
++#include <sched.h>
++#include <signal.h>
++#include <stdbool.h>
++#include <stdint.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/resource.h>
++#include <sys/syscall.h>
++#include <unistd.h>
++
++typedef int (*tu_files_thread_fn)(int fd, void *data);
++
++struct tu_files_thread {
++   pthread_mutex_t lock;
++   pthread_cond_t wake; /* to the thread: a call, or the end */
++   pthread_cond_t done; /* to the caller: started, or answered */
++   pthread_t thread;
++   int fd;
++
++   bool started;
++   int start_error;
++   bool quit;
++
++   tu_files_thread_fn fn;
++   void *data;
++   bool answered;
++   int ret;
++   int error;
++};
++
++/* Close every descriptor of this thread's own table but `keep`. The raw system
++ * call, as bionic's close() checks owners (fdsan) that are the whole process's
++ * and stay right for the table the other threads share.
++ */
++static inline int
++tu_files_thread_close_others(int keep)
++{
++   struct entry {
++      uint64_t ino;
++      int64_t off;
++      unsigned short len;
++      unsigned char type;
++      char name[];
++   };
++   union {
++      uint64_t align;
++      char bytes[4096];
++   } buf;
++
++   int dir = (int) syscall(__NR_openat, AT_FDCWD, "/proc/thread-self/fd",
++                           O_RDONLY | O_DIRECTORY | O_CLOEXEC, 0);
++   if (dir < 0)
++      return errno;
++
++   /* The kernel lists by descriptor number, so closing the ones it has listed
++    * skips none.
++    */
++   long got;
++   while ((got = syscall(__NR_getdents64, dir, buf.bytes, sizeof(buf))) > 0) {
++      for (long at = 0; at < got;) {
++         const struct entry *e = (const struct entry *) (buf.bytes + at);
++         at += e->len;
++         if (e->name[0] < '0' || e->name[0] > '9')
++            continue;
++         const int fd = atoi(e->name);
++         if (fd != keep && fd != dir)
++            syscall(__NR_close, fd);
++      }
++   }
++   const int error = got < 0 ? errno : 0;
++   syscall(__NR_close, dir);
++   return error;
++}
++
++static inline void *
++tu_files_thread_main(void *arg)
++{
++   struct tu_files_thread *t = (struct tu_files_thread *) arg;
++
++   /* Never close anything while the table is still everyone's. */
++   int error = unshare(CLONE_FILES) ? errno : 0;
++   if (!error)
++      error = tu_files_thread_close_others(t->fd);
++
++   pthread_mutex_lock(&t->lock);
++   t->started = true;
++   t->start_error = error;
++   pthread_cond_signal(&t->done);
++
++   while (!error) {
++      while (!t->fn && !t->quit)
++         pthread_cond_wait(&t->wake, &t->lock);
++      if (t->quit)
++         break;
++
++      tu_files_thread_fn fn = t->fn;
++      t->ret = fn(t->fd, t->data);
++      t->error = t->ret ? errno : 0;
++      t->fn = NULL;
++      t->answered = true;
++      pthread_cond_signal(&t->done);
++   }
++   pthread_mutex_unlock(&t->lock);
++   return NULL;
++}
++
++/* The thread, its table holding `fd` alone; NULL with errno on failure. */
++static inline struct tu_files_thread *
++tu_files_thread_create(int fd)
++{
++   struct tu_files_thread *t =
++      (struct tu_files_thread *) calloc(1, sizeof(*t));
++   if (!t)
++      return NULL;
++   t->fd = fd;
++   pthread_mutex_init(&t->lock, NULL);
++   pthread_cond_init(&t->wake, NULL);
++   pthread_cond_init(&t->done, NULL);
++
++   /* A handler of the application's must not run on it: its descriptors mean
++    * nothing there.
++    */
++   sigset_t all, old;
++   sigfillset(&all);
++   pthread_sigmask(SIG_SETMASK, &all, &old);
++   int error = pthread_create(&t->thread, NULL, tu_files_thread_main, t);
++   pthread_sigmask(SIG_SETMASK, &old, NULL);
++
++   if (!error) {
++      pthread_mutex_lock(&t->lock);
++      while (!t->started)
++         pthread_cond_wait(&t->done, &t->lock);
++      error = t->start_error;
++      pthread_mutex_unlock(&t->lock);
++      if (!error)
++         return t;
++      pthread_join(t->thread, NULL);
++   }
++
++   pthread_cond_destroy(&t->done);
++   pthread_cond_destroy(&t->wake);
++   pthread_mutex_destroy(&t->lock);
++   free(t);
++   errno = error;
++   return NULL;
++}
++
++/* fn(fd, data) on the thread: its result, and its errno where not 0. The
++ * caller holds off other calls.
++ */
++static inline int
++tu_files_thread_call(struct tu_files_thread *t, tu_files_thread_fn fn,
++                     void *data)
++{
++   pthread_mutex_lock(&t->lock);
++   t->data = data;
++   t->answered = false;
++   t->fn = fn;
++   pthread_cond_signal(&t->wake);
++   while (!t->answered)
++      pthread_cond_wait(&t->done, &t->lock);
++   const int ret = t->ret, error = t->error;
++   pthread_mutex_unlock(&t->lock);
++   if (ret)
++      errno = error;
++   return ret;
++}
++
++static inline void
++tu_files_thread_destroy(struct tu_files_thread *t)
++{
++   if (!t)
++      return;
++   pthread_mutex_lock(&t->lock);
++   t->quit = true;
++   pthread_cond_signal(&t->wake);
++   pthread_mutex_unlock(&t->lock);
++   pthread_join(t->thread, NULL);
++   pthread_cond_destroy(&t->done);
++   pthread_cond_destroy(&t->wake);
++   pthread_mutex_destroy(&t->lock);
++   free(t);
++}
++
++#endif /* TU_KGSL_USERPTR_H */
+diff --git a/src/freedreno/vulkan/tu_knl_kgsl.cc b/src/freedreno/vulkan/tu_knl_kgsl.cc
+index becdc06..b1b2471 100644
+--- a/src/freedreno/vulkan/tu_knl_kgsl.cc
++++ b/src/freedreno/vulkan/tu_knl_kgsl.cc
+@@ -28,6 +28,7 @@
+ #include "tu_cs.h"
+ #include "tu_device.h"
+ #include "tu_dynamic_rendering.h"
++#include "tu_kgsl_userptr.h"
+ #include "tu_knl.h"
+ #include "tu_queue.h"
+ #include "tu_rmv.h"
+@@ -680,6 +681,102 @@ kgsl_bo_init_dmabuf(struct tu_device *dev,
+    return VK_SUCCESS;
+ }
+ 
++static int
++kgsl_import_ioctl(int fd, void *data)
++{
++   return safe_ioctl(fd, IOCTL_KGSL_GPUOBJ_IMPORT, data);
++}
++
++/* Say why host memory did not import, the first few times: the caller may
++ * only learn that it did not. Names the mapping at the pointer.
++ */
++static void
++kgsl_report_userptr(const void *host_ptr, uint64_t size, int err,
++                    int err_direct, bool through_thread)
++{
++   static int reports;
++   if (p_atomic_inc_return(&reports) > 4)
++      return;
++
++   char line[512] = "no mapping\n";
++   FILE *maps = fopen("/proc/self/maps", "re");
++   if (maps) {
++      char next[512];
++      while (fgets(next, sizeof(next), maps)) {
++         uintptr_t start, end;
++         if (sscanf(next, "%" SCNxPTR "-%" SCNxPTR, &start, &end) == 2 &&
++             (uintptr_t) host_ptr >= start && (uintptr_t) host_ptr < end) {
++            memcpy(line, next, sizeof(line));
++            break;
++         }
++      }
++      fclose(maps);
++   }
++   fprintf(stderr,
++           "turnip: kgsl refused host memory %p, 0x%" PRIx64 " bytes: %s "
++           "(directly: %s; own file table: %s); mapped there: %s",
++           host_ptr, size, strerror(err), strerror(err_direct),
++           through_thread ? "tried" : "not tried", line);
++}
++
++/* IOCTL_KGSL_GPUOBJ_IMPORT of a host pointer. A kernel that refuses it for a
++ * file the process has open is asked again from a thread with no files open
++ * (tu_kgsl_userptr.h), and from then on only from there.
++ */
++static int
++kgsl_import_userptr(struct tu_device *dev, struct kgsl_gpuobj_import *req,
++                    const void *host_ptr)
++{
++   const int fd = dev->physical_device->local_fd;
++   const struct kgsl_gpuobj_import asked = *req;
++   int direct = 0;
++
++   if (!p_atomic_read(&dev->userptr_thread)) {
++      if (!kgsl_import_ioctl(fd, req))
++         return 0;
++      direct = errno;
++      /* What dma_buf_get() answers for a file that is no dma-buf, or for one
++       * closed since it was found.
++       */
++      if (direct != EINVAL && direct != EBADF) {
++         kgsl_report_userptr(host_ptr, asked.priv_len, direct, direct, false);
++         errno = direct;
++         return -1;
++      }
++   }
++
++   mtx_lock(&dev->userptr_mutex);
++   struct tu_files_thread *thread = dev->userptr_thread;
++   const bool first = !thread;
++   if (first)
++      thread = tu_files_thread_create(fd);
++
++   int ret = -1, err = direct;
++   if (thread) {
++      *req = asked;
++      ret = tu_files_thread_call(thread, kgsl_import_ioctl, req);
++      err = ret ? errno : 0;
++      if (first) {
++         if (ret) {
++            tu_files_thread_destroy(thread);
++         } else {
++            p_atomic_set(&dev->userptr_thread, thread);
++            fprintf(stderr, "turnip: kgsl imports host memory through a "
++                            "thread with its own file table (directly: %s)\n",
++                    strerror(direct));
++         }
++      }
++   }
++   mtx_unlock(&dev->userptr_mutex);
++
++   if (ret) {
++      kgsl_report_userptr(host_ptr, asked.priv_len, err, direct,
++                          thread != NULL);
++      errno = err;
++   }
++   return ret;
++}
++
+ /* Import application memory by its address, VK_EXT_external_memory_host.
+  *
+  * KGSL takes the pages with get_user_pages(), FOLL_WRITE unless the object is
+@@ -717,7 +814,7 @@ kgsl_bo_init_userptr(struct tu_device *dev,
+       .type = KGSL_USER_MEM_TYPE_ADDR,
+    };
+ 
+-   if (safe_ioctl(fd, IOCTL_KGSL_GPUOBJ_IMPORT, &req)) {
++   if (kgsl_import_userptr(dev, &req, host_ptr)) {
+       const int err = errno;
+       /* -ENOMEM: no GPU address, or no pagetables for the range. Anything
+        * else is about the pointer: -EFAULT from GUP (a hole, a page that
+@@ -2148,6 +2245,7 @@ static VkResult
+ kgsl_device_init(struct tu_device *dev)
+ {
+    dev->fd = dev->physical_device->local_fd;
++   mtx_init(&dev->userptr_mutex, mtx_plain);
+ 
+    if (dev->physical_device->info->props.broken_cs_free_quirk) {
+       struct kgsl_cs_cache *cache =
+@@ -2168,6 +2266,10 @@ kgsl_device_finish(struct tu_device *dev)
+ {
+    struct kgsl_cs_cache *cache = dev->cs_cache;
+ 
++   tu_files_thread_destroy(dev->userptr_thread);
++   dev->userptr_thread = NULL;
++   mtx_destroy(&dev->userptr_mutex);
++
+    if (!cache)
+       return;
+ 
+-- 
+2.43.0
+

@@ -1,5 +1,13 @@
 # Catatan perubahan
 
+## 0.8.4
+
+- **GPU memakai RAM guest di kernel 4.19** (Xiaomi Pad 6). Boot pertama berhenti saat iOS mengirim gambar
+  pertamanya: driver kernel menolak RAM yang berkasnya masih dibuka QEMU. Turnip kini mengimpornya lewat
+  thread dengan tabel berkas sendiri. Kernel lain tidak berubah. Belum diuji di Pad 6.
+- Diagnostik menguji hal yang sama dalam hitungan detik: *RAM guest dipakai langsung oleh GPU*.
+- Bila kernel masih menolak, log kini memuat alasannya.
+
 ## 0.8.3
 
 - **Patch firmware tidak lagi menghabiskan RAM.** Puncaknya turun dari 5.014 MiB menjadi 210 MiB untuk

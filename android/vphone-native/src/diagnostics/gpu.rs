@@ -131,11 +131,21 @@ unsafe fn on_instance(instance: &ash::Instance) -> Result<Vec<Check>, String> {
         .ok_or("tidak ada antrean grafis")? as u32;
     let priority = [1.0];
     let queues = [vk::DeviceQueueCreateInfo::default().queue_family_index(family).queue_priorities(&priority)];
+    let imports = has(c"VK_EXT_external_memory_host");
+    let names = [c"VK_EXT_external_memory_host".as_ptr()];
     let device = instance
-        .create_device(gpu, &vk::DeviceCreateInfo::default().queue_create_infos(&queues), None)
+        .create_device(
+            gpu,
+            &vk::DeviceCreateInfo::default().queue_create_infos(&queues).enabled_extension_names(&names[..usize::from(imports)]),
+            None,
+        )
         .map_err(vk_err("vkCreateDevice"))?;
     let mut made = Made::new(&device, memory);
     let drawn = made.draw(family, p.limits.timestamp_period);
+    let shared = match imports {
+        true => made.share_guest_ram(instance, family),
+        false => Err("driver tidak punya VK_EXT_external_memory_host".to_string()),
+    };
     let _ = device.device_wait_idle();
     made.destroy();
     device.destroy_device(None);
@@ -143,6 +153,15 @@ unsafe fn on_instance(instance: &ash::Instance) -> Result<Vec<Check>, String> {
         Ok(checks) => out.extend(checks),
         Err(why) => out.push(check("gpu-render", "Rendering GPU", Outcome::Gagal, why)),
     }
+    out.push(match shared {
+        Ok(detail) => check("gpu-guest-ram", "RAM guest dipakai langsung oleh GPU", Outcome::Lulus, detail),
+        Err(why) => check(
+            "gpu-guest-ram",
+            "RAM guest dipakai langsung oleh GPU",
+            Outcome::Gagal,
+            format!("{why}\nTanpa ini layar iOS tidak dapat digambar"),
+        ),
+    });
     Ok(out)
 }
 
@@ -266,6 +285,90 @@ impl<'a> Made<'a> {
         let framebuffer = self.device.create_framebuffer(&info, None).map_err(vk_err("vkCreateFramebuffer"))?;
         self.defer(move |d| d.destroy_framebuffer(framebuffer, None));
         Ok(Target { image, framebuffer, side })
+    }
+
+    /// Has the GPU read and write memory laid out as the VM's: a shared mapping of a file the
+    /// process keeps open, its halves in the other order, as the engine maps a guest's scattered
+    /// pages. KGSL of Linux 4.19 refuses such an import to a task that has the file open
+    /// (`android/patches/mesa/0010`).
+    unsafe fn share_guest_ram(&mut self, instance: &ash::Instance, family: u32) -> Result<String, String> {
+        const HALF: usize = 1 << 20;
+        let d = self.device;
+        let ram = GuestRam::new(HALF)?;
+        let (view, file) = (ram.view, ram.file_order);
+        // What half `half` holds: a different number in each word of both.
+        let word = |half: u32, i: usize| (i as u32).wrapping_mul(0x9e37_79b9) ^ half;
+        for i in 0..HALF / 4 {
+            view.cast::<u32>().add(i).write(word(1, i));
+        }
+
+        let host = ash::ext::external_memory_host::Device::new(instance, d);
+        let kind = vk::ExternalMemoryHandleTypeFlags::HOST_ALLOCATION_EXT;
+        let mut types = vk::MemoryHostPointerPropertiesEXT::default();
+        (host.fp().get_memory_host_pointer_properties_ext)(d.handle(), kind, view.cast_const().cast(), &mut types)
+            .result()
+            .map_err(vk_err("vkGetMemoryHostPointerPropertiesEXT"))?;
+        let mut external = vk::ExternalMemoryBufferCreateInfo::default().handle_types(kind);
+        let usage = vk::BufferUsageFlags::TRANSFER_SRC | vk::BufferUsageFlags::TRANSFER_DST;
+        let info = vk::BufferCreateInfo::default().size(2 * HALF as u64).usage(usage).push_next(&mut external);
+        let guest = d.create_buffer(&info, None).map_err(vk_err("vkCreateBuffer"))?;
+        self.defer(move |d| d.destroy_buffer(guest, None));
+        let need = d.get_buffer_memory_requirements(guest);
+        let coherent = vk::MemoryPropertyFlags::HOST_VISIBLE | vk::MemoryPropertyFlags::HOST_COHERENT;
+        let index = self.memory_type(need.memory_type_bits & types.memory_type_bits, coherent)?;
+        let mut pointer = vk::ImportMemoryHostPointerInfoEXT::default().handle_type(kind).host_pointer(view.cast());
+        let info = vk::MemoryAllocateInfo::default()
+            .allocation_size(2 * HALF as u64)
+            .memory_type_index(index)
+            .push_next(&mut pointer);
+        let started = std::time::Instant::now();
+        let memory = d.allocate_memory(&info, None).map_err(|e| format!("GPU menolak RAM guest: {e:?}"))?;
+        let took = started.elapsed();
+        // The mapping goes once the import of it has.
+        self.defer(move |d| {
+            d.free_memory(memory, None);
+            drop(ram);
+        });
+        d.bind_buffer_memory(guest, memory, 0).map_err(vk_err("vkBindBufferMemory"))?;
+
+        // The guest's first half to a buffer of the GPU's own, and other numbers to its second.
+        let (seen, seen_at) = self.buffer(HALF as u64)?;
+        let (drawn, drawn_at) = self.buffer(HALF as u64)?;
+        for i in 0..HALF / 4 {
+            drawn_at.cast::<u32>().add(i).write(word(2, i));
+        }
+        let commands = d
+            .create_command_pool(&vk::CommandPoolCreateInfo::default().queue_family_index(family), None)
+            .map_err(vk_err("vkCreateCommandPool"))?;
+        self.defer(move |d| d.destroy_command_pool(commands, None));
+        let cmd = d
+            .allocate_command_buffers(&vk::CommandBufferAllocateInfo::default().command_pool(commands).command_buffer_count(1))
+            .map_err(vk_err("vkAllocateCommandBuffers"))?[0];
+        let once = vk::CommandBufferBeginInfo::default().flags(vk::CommandBufferUsageFlags::ONE_TIME_SUBMIT);
+        d.begin_command_buffer(cmd, &once).map_err(vk_err("vkBeginCommandBuffer"))?;
+        let half = HALF as u64;
+        d.cmd_copy_buffer(cmd, guest, seen, &[vk::BufferCopy { src_offset: 0, dst_offset: 0, size: half }]);
+        d.cmd_copy_buffer(cmd, drawn, guest, &[vk::BufferCopy { src_offset: 0, dst_offset: half, size: half }]);
+        let to_cpu = [vk::MemoryBarrier::default()
+            .src_access_mask(vk::AccessFlags::TRANSFER_WRITE)
+            .dst_access_mask(vk::AccessFlags::HOST_READ)];
+        let (from, to) = (vk::PipelineStageFlags::TRANSFER, vk::PipelineStageFlags::HOST);
+        d.cmd_pipeline_barrier(cmd, from, to, vk::DependencyFlags::empty(), &to_cpu, &[], &[]);
+        d.end_command_buffer(cmd).map_err(vk_err("vkEndCommandBuffer"))?;
+        let fence = d.create_fence(&vk::FenceCreateInfo::default(), None).map_err(vk_err("vkCreateFence"))?;
+        self.defer(move |d| d.destroy_fence(fence, None));
+        let cmds = [cmd];
+        let queue = d.get_device_queue(family, 0);
+        d.queue_submit(queue, &[vk::SubmitInfo::default().command_buffers(&cmds)], fence).map_err(vk_err("vkQueueSubmit"))?;
+        d.wait_for_fences(&[fence], true, 60_000_000_000).map_err(vk_err("menunggu GPU"))?;
+
+        // What the GPU wrote to the view's second half is the file's first, as the guest sees it.
+        let wrong = |at: *const u8, half: u32| (0..HALF / 4).filter(|i| at.cast::<u32>().add(*i).read_volatile() != word(half, *i)).count();
+        let (read, written) = (wrong(seen_at, 1), wrong(file, 2));
+        if read + written > 0 {
+            return Err(format!("isi tidak sama: {read} kata salah dibaca GPU, {written} kata salah ditulis GPU"));
+        }
+        Ok(format!("2 MiB diimpor dalam {:.1} ms; GPU membaca dan menulis isinya dengan benar", took.as_secs_f64() * 1e3))
     }
 
     unsafe fn draw(&mut self, family: u32, ns_per_tick: f32) -> Result<Vec<Check>, String> {
@@ -490,6 +593,50 @@ impl<'a> Made<'a> {
     }
 }
 
+/// Two halves of shared memory behind a file that stays open, mapped in order and swapped.
+struct GuestRam {
+    _file: std::fs::File,
+    half: usize,
+    file_order: *mut u8,
+    view: *mut u8,
+}
+
+impl GuestRam {
+    fn new(half: usize) -> Result<GuestRam, String> {
+        use std::os::fd::{AsRawFd, FromRawFd};
+        let err = |what: &str| format!("{what}: {}", std::io::Error::last_os_error());
+        // SAFETY: a new descriptor, owned by the file; the maps are of it, and the fixed ones
+        // replace halves of the mapping made just before.
+        unsafe {
+            let fd = libc::memfd_create(c"vphone-diag-ram".as_ptr(), libc::MFD_CLOEXEC);
+            if fd < 0 {
+                return Err(err("memfd_create"));
+            }
+            let file = std::fs::File::from_raw_fd(fd);
+            file.set_len(2 * half as u64).map_err(|e| format!("ukuran memfd: {e}"))?;
+            let map = |at: *mut libc::c_void, len: usize, flags: i32, offset: usize| {
+                let p = libc::mmap(at, len, libc::PROT_READ | libc::PROT_WRITE, libc::MAP_SHARED | flags, file.as_raw_fd(), offset as libc::off_t);
+                if p == libc::MAP_FAILED { Err(err("mmap")) } else { Ok(p.cast::<u8>()) }
+            };
+            let file_order = map(std::ptr::null_mut(), 2 * half, 0, 0)?;
+            let view = map(std::ptr::null_mut(), 2 * half, 0, 0)?;
+            map(view.cast(), half, libc::MAP_FIXED, half)?;
+            map(view.add(half).cast(), half, libc::MAP_FIXED, 0)?;
+            Ok(GuestRam { _file: file, half, file_order, view })
+        }
+    }
+}
+
+impl Drop for GuestRam {
+    fn drop(&mut self) {
+        // SAFETY: both mappings are this value's, and nothing uses them any more.
+        unsafe {
+            libc::munmap(self.file_order.cast(), 2 * self.half);
+            libc::munmap(self.view.cast(), 2 * self.half);
+        }
+    }
+}
+
 const COLOR: vk::ImageSubresourceRange = vk::ImageSubresourceRange {
     aspect_mask: vk::ImageAspectFlags::COLOR,
     base_mip_level: 0,
@@ -542,5 +689,7 @@ mod tests {
         }
         let render = checks.iter().find(|c| c.id == "gpu-render").expect("a picture");
         assert_eq!(render.outcome, Outcome::Lulus, "{}", render.detail);
+        let shared = checks.iter().find(|c| c.id == "gpu-guest-ram").expect("the import check");
+        assert_eq!(shared.outcome, Outcome::Lulus, "{}", shared.detail);
     }
 }

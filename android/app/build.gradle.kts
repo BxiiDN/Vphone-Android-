@@ -11,8 +11,8 @@ android {
         applicationId = "com.bxiidn.vphone"
         minSdk = 35
         targetSdk = 37
-        versionCode = 103
-        versionName = "0.8.3"
+        versionCode = 104
+        versionName = "0.8.4"
         ndk {
             abiFilters += "arm64-v8a"
         }

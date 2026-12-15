@@ -31,6 +31,7 @@ stock device through libadrenotools via the system Vulkan loader's HAL hook (`HM
 | `0007-u_gralloc-fallback-detect-UBWC-on-SnapAlloc-buffer-ha` | Mesa MR !44464 by its author (Hugo223), open, unchanged: the MR's `.patch` of 2026-09-23 | Reads the UBWC flag from SnapAlloc's buffer handle (Snapdragon 8 Elite generation: no `'gmsm'` magic, the flags one int later), trusted only where the handle has SnapAlloc's shape and its aligned width is the buffer's stride. See below. |
 | `0008-u_gralloc-Add-an-IMapper-5-backend-that-needs-no-lib` | WinNative-Emu/Drivers `patches/aimapper/u_gralloc_aimapper.c` and `patches/add_aimapper_gralloc.py` at `7bfb3c433c` (by Leb-Sun, MIT; Droid-Deck's DD-Turnip and Banners-Turnip carry the same file); one change here | A gralloc backend over the vendor's IMapper 5 that needs only `dlopen`, so it exists under `-Dandroid-stub=true`. See below. |
 | `0009-vulkan-android-Lay-a-swapchain-s-images-out-as-grall` | This repository; the usage bit's placement from WinNative-Emu/Drivers `patches/add_ubwc_swapchain_usage.py` | A swapchain image gralloc says nothing of is LINEAR, `TU_ANDROID_SWAPCHAIN_LAYOUT`, and the line that says what was chosen. See below. |
+| `0010-tu-kgsl-import-host-memory-of-open-files-on-Linux-4.19` | This repository (VPhone-Android) | Imports host memory on KGSL of msm-4.19 (Adreno 650, Xiaomi Pad 6), see below. |
 
 ## The swapchain's layout on Android
 
@@ -124,6 +125,20 @@ Driver behaviour:
   never unmaps: the mapping is the application's. `vkMapMemory` returns the pointer.
 - An image created for `HOST_ALLOCATION` no longer reports `requiresDedicatedAllocation`, which host
   memory could never honour.
+
+### Linux 4.19
+
+KGSL of msm-4.19 (`kgsl.c`: `kgsl_setup_dmabuf_useraddr`, read in Xiaomi's `pipa-t-oss` and LineageOS's
+sm8250 tree at 4.19.325) first looks for a dma-buf at the pointer: where the mapping there has a file, it
+searches the calling task's open files for it (`iterate_fd(current->files, ...)`) and gives a match to
+`dma_buf_get()`, whose `-EINVAL` for a memfd or a file on disk is the import's answer. Only a mapping whose
+file nobody in the table has open reaches `get_user_pages`. QEMU and reims-vgpu keep the guest's RAM open.
+
+Patch 0010 asks again, after `-EINVAL` or `-EBADF`, from a thread that called `unshare(CLONE_FILES)` and
+closed everything in its own table but the KGSL descriptor. It has the process's mappings and no files to
+match. From the first import that succeeds there, every import goes there; kernels that take the pointer
+never start it. `android/scripts/test-turnip-userptr.sh` runs the thread against that rule on the build
+machine. A refusal is written to stderr with its error and the mapping at the pointer.
 
 ## Features added for metal2vulkan
 

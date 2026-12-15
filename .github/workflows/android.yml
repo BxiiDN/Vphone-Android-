@@ -59,6 +59,8 @@ jobs:
           rustup toolchain install stable --profile minimal && rustup default stable
           cd android/vphone-native
           ../ci/step.sh unit-test cargo test -- --nocapture
+      - name: Tes thread impor Turnip
+        run: android/ci/step.sh turnip-userptr android/scripts/test-turnip-userptr.sh
       - &logs
         name: Simpan log
         if: always()
