@@ -1,0 +1,10 @@
+$ android/scripts/apply-patches.sh
+qemu: 86e6a93a1678f28988ad3512c4369da6cf8d56e8
+reims-vgpu: 310da076ade2ef2a008b287b5bb001e59637878c
+metal2vulkan: 82797567b123ed53710000a5dff0aa2d9b90e16b
+qemu: qemu.patch
+qemu: 0001-guest-clock-divisor.patch
+reims-vgpu: reims-vgpu.patch
+reims-vgpu: 0001-misaligned-atomics-without-lse2.patch
+metal2vulkan: metal2vulkan.patch
+== engine-1-patches: kode 0, 61 detik

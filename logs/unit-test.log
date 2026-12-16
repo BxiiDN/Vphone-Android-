@@ -1,0 +1,400 @@
+   Compiling des v0.8.1
+   Compiling rc2 v0.8.1
+   Compiling p384 v0.14.0
+   Compiling p256 v0.14.0
+   Compiling p521 v0.14.0
+   Compiling clap_derive v4.6.7
+   Compiling pkcs1 v0.7.5
+   Compiling num-bigint v0.4.8
+   Compiling fdeflate v0.3.7
+   Compiling lzma-rust2 v0.21.0
+   Compiling sha1 v0.11.0
+   Compiling kem v0.3.0
+   Compiling module-lattice v0.2.4
+   Compiling minicbor-derive v0.15.3
+   Compiling filetime v0.2.29
+   Compiling yasna v0.5.2
+   Compiling zstd-safe v7.4.0
+   Compiling unsafe-libyaml v0.2.11
+   Compiling plain v0.2.3
+   Compiling utf-8 v0.7.6
+   Compiling shell-words v1.1.1
+   Compiling lzvn-core v0.1.3
+   Compiling bytesize v1.3.3
+   Compiling bitflags v1.3.2
+   Compiling png v0.17.16
+   Compiling zip_structs v0.2.1
+   Compiling cmpfs v0.1.0
+   Compiling serde_yaml v0.9.34+deprecated
+   Compiling dialoguer v0.11.0
+   Compiling tungstenite v0.24.0
+   Compiling goblin v0.9.3
+   Compiling ssh-key v0.7.0-rc.11
+   Compiling p12 v0.6.3
+   Compiling udif v0.4.2
+   Compiling ml-kem v0.3.4
+   Compiling rasn v0.20.2
+   Compiling clap v4.6.7
+   Compiling rsa v0.9.10
+   Compiling apfs-write v0.0.0 (/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/apfs-deps/apfs-explorer/crates/apfs-write)
+   Compiling num-bigint v0.5.1
+   Compiling x509 v0.2.0
+   Compiling spake2 v0.4.0
+   Compiling generic-array v1.4.5
+   Compiling apple-bundles v0.21.0
+   Compiling dashmap v6.2.1
+   Compiling p256 v0.13.2
+   Compiling russh-cryptovec v0.62.0
+   Compiling env_logger v0.11.11
+   Compiling apple-flat-package v0.20.0
+   Compiling dirs v5.0.1
+   Compiling caseless v0.2.2
+   Compiling xattr v1.7.0
+   Compiling webpki-roots v0.26.11
+   Compiling russh-util v0.52.0
+   Compiling enum_dispatch v0.3.13
+   Compiling blake3 v1.8.7
+   Compiling delegate v0.13.5
+   Compiling serde_bytes v0.11.19
+   Compiling byteorder-lite v0.1.0
+   Compiling bytemuck v1.25.2
+   Compiling difference v2.0.0
+   Compiling hex-literal v1.1.0
+   Compiling md5 v0.8.1
+   Compiling ash v0.38.0+1.3.281
+   Compiling glob v0.3.4
+   Compiling russh v0.65.1
+   Compiling image v0.25.5
+   Compiling russh-sftp v3.0.1
+   Compiling apple-codesign v0.29.0
+   Compiling ureq v2.12.1
+   Compiling vphone-apfs v0.1.0 (/home/runner/work/Vphone-Android-/Vphone-Android-/android/create/apfs)
+   Compiling tar v0.4.46
+   Compiling ureq-proto v0.7.1
+   Compiling constant_time_eq v0.4.2
+   Compiling utf8-zero v0.8.1
+   Compiling vusb-common v0.1.0 (/home/runner/work/Vphone-Android-/Vphone-Android-/android/create/vusb/common)
+   Compiling vusb-portfwd v0.1.0 (/home/runner/work/Vphone-Android-/Vphone-Android-/android/create/vusb/portfwd)
+   Compiling ureq v3.5.1
+   Compiling vphone-create-steps v0.1.0 (/home/runner/work/Vphone-Android-/Vphone-Android-/android/create/installer)
+   Compiling zstd v0.13.4
+   Compiling vphone-native v0.1.0 (/home/runner/work/Vphone-Android-/Vphone-Android-/android/vphone-native)
+warning: variable does not need to be mutable
+   --> src/create/vm/diag.rs:537:24
+    |
+537 |     pub fn with_stacks(mut self) -> Sampler {
+    |                        ----^^^^
+    |                        |
+    |                        help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable `tick` is assigned to, but never used
+   --> src/create/vm/diag.rs:614:13
+    |
+614 |         let mut tick = 0u32;
+    |             ^^^^^^^^
+    |
+    = note: consider using `_tick` instead
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `tick` is never read
+   --> src/create/vm/diag.rs:617:13
+    |
+617 |             tick += 1;
+    |             ^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `reapply_window` is never used
+    --> src/runtime.rs:1085:15
+     |
+1085 | pub(crate) fn reapply_window() {
+     |               ^^^^^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `vphone-native` (lib) generated 4 warnings (run `cargo fix --lib -p vphone-native` to apply 1 suggestion)
+warning: `vphone-native` (lib test) generated 4 warnings (4 duplicates)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 29s
+     Running unittests src/lib.rs (target/debug/build/vphone-native/f8212ae7f0c88d21/out/vphone_native-f8212ae7f0c88d21)
+
+running 225 tests
+test adpf::tests::the_clock_summary_is_a_mean_and_a_share ... ok
+test adpf::tests::cpu_lists_read_as_the_kernels_do ... ok
+test adpf::tests::a_busy_vcpu_is_always_late_and_an_idle_one_never ... ok
+test adpf::tests::a_library_that_is_not_there_is_a_reason ... ok
+test adpf::tests::the_line_says_plainly_which_way_it_went ... ok
+test adpf::tests::the_gpu_devices_threads_are_known_by_their_names ... ok
+test adpf::tests::the_clusters_and_the_heat_are_said_as_the_phone_gives_them ... ok
+test adpf::tests::the_placement_line_names_the_cpus_and_their_clocks ... ok
+test adpf::tests::the_priority_line_says_what_took ... ok
+test audio::tests::the_last_sounds_counters_are_the_line_of_its_end ... ok
+test audio::tests::the_check_reads_the_log_or_says_why_there_is_none ... ok
+test audio::tests::the_latency_is_told_when_it_moves_by_enough ... ok
+test bootargs::tests::the_quiet_arguments_are_added_after_what_is_there_and_taken_out_again ... ok
+test audio::tests::the_report_is_of_the_last_load ... ok
+test bootargs::tests::the_serial_rate_is_said_in_bytes_or_kilobytes ... ok
+test bundle::tests::lists_vms_and_skips_unfinished_imports ... ok
+test bundle::tests::merges_libraries_and_hides_creations_in_progress ... ok
+test bundle::tests::reports_what_is_missing ... ok
+test bundle::tests::reads_a_minimal_bundle ... ok
+test config::tests::a_file_without_the_screen_setting_shows_the_screen ... ok
+test config::tests::an_8_gb_tablet_gets_settings_it_can_hold ... ok
+test bundle::tests::takes_rom_names_from_the_plist ... ok
+test config::tests::an_older_file_gets_the_defaults_that_changed ... ok
+test config::tests::defaults_follow_the_phone ... ok
+test config::tests::gpu_switches_default_and_name_the_drivers_flags ... ok
+test config::tests::root_boost_is_asked_for ... ok
+test config::tests::sound_is_on_unless_a_file_says_otherwise ... ok
+test config::tests::swapchain_layout_defaults_to_auto_and_names_the_drivers_values ... ok
+test config::tests::the_guest_tuning_defaults_and_can_be_turned_off ... ok
+test config::tests::the_services_setting_defaults_by_the_devices_size ... ok
+test config::tests::validation_and_ram_form ... ok
+test config::tests::the_network_is_on_unless_a_file_says_otherwise ... ok
+test create::compat::tests::an_exact_ipsw_name_beats_a_version_match ... ok
+test create::compat::tests::scale_floor ... ok
+test create::compat::tests::the_default_pairing_resolves_to_apples_urls ... ok
+test create::compat::tests::unmakeable_pairings_are_not_offered ... ok
+test create::download::tests::apple_cdn_range ... ignored
+test create::compat::tests::every_selectable_pairing_has_urls ... ok
+test create::download::tests::rejects_a_corrupt_download_then_retries_clean ... ok
+test bootargs::tests::the_vms_nvram_follows_the_setting ... ok
+test adpf::tests::without_vcpu_threads_it_reports_off_once ... ok
+test create::download::tests::downloads_and_verifies ... ok
+test create::engine::tests::a_step_with_nothing_to_do_does_not_replace_a_real_measurement ... ok
+test create::engine::tests::an_estimate_is_only_made_of_measured_steps ... ok
+vphone-create: [qemu] Invalid read at addr 0x10
+vphone-create: [mux] Connected to v2.0 client
+test create::engine::tests::qemu_and_usbmuxd_logs_reach_the_step_log_and_the_diagnostics ... ok
+test create::engine::tests::the_first_boots_phases_are_timed_and_estimated_from_this_phones_own_runs ... ok
+test create::engine::tests::vcpu_samples_are_summed_into_one_note ... ok
+test create::exec::tests::a_finished_restore_ends_after_its_grace ... ok
+test create::download::tests::survives_a_dropped_connection ... ok
+test create::exec::tests::a_finished_restore_ends_as_soon_as_the_device_has_gone ... ok
+test create::download::tests::resumes_after_cancellation_from_the_checkpoint ... ok
+test create::exec::tests::anonymous_memory_counts_what_was_swapped_out ... ok
+test create::exec::tests::a_helper_killed_by_a_signal_reports_128_plus_it ... ok
+test create::exec::tests::freeze_stops_helpers_and_continue_resumes_them ... ignored
+test create::exec::tests::a_finished_restore_is_seen_before_the_vm_watch_cancels ... ok
+test create::exec::tests::logs_output_and_returns_the_code ... ok
+test create::exec::tests::cancel_stops_the_whole_group ... ok
+test create::logview::tests::a_boot_that_reboots_shows_its_stages_again_but_not_every_repeat ... ok
+test create::logview::tests::a_counter_that_is_not_bytes_is_not_shown_as_bytes ... ok
+test create::exec::tests::times_out ... ok
+test create::logview::tests::a_line_is_cleaned_for_reading ... ok
+test create::logview::tests::a_line_too_long_to_keep_is_still_one_line ... ok
+test create::logview::tests::a_live_vm_is_shown_as_it_reports_itself ... ok
+test create::logview::tests::a_log_made_after_the_stamper_started_is_timed_from_its_first_byte ... ok
+test create::logview::tests::a_new_stage_folds_the_last_one_away_and_says_so ... ok
+test create::logview::tests::a_replaced_log_is_read_again_from_the_start ... ok
+test create::logview::tests::a_second_attempt_restarts_the_restores_stages_and_is_named ... ok
+test create::logview::tests::copying_takes_a_stage_or_the_current_view ... ok
+test create::logview::tests::during_the_image_write_the_facts_are_about_the_image_write ... ok
+test create::logview::tests::errors_are_found_and_counted_on_their_stage ... ok
+test create::logview::tests::filters_and_search_pick_the_right_lines ... ok
+test create::logview::tests::progress_facts_state_the_stage_and_warn_of_silence ... ok
+test create::logview::tests::real_lines_become_named_stages_in_order ... ok
+test create::logview::tests::sends_are_parsed_with_either_form ... ok
+test create::logview::tests::sources_and_errors_are_told_apart ... ok
+test create::logview::tests::step_rows_say_what_happened_not_how_long_it_might_take ... ok
+test create::logview::tests::the_stamper_times_new_lines_and_not_old_ones ... ok
+test create::logview::tests::the_vm_panel_never_invents_numbers ... ok
+test create::logview::tests::times_come_from_the_stamps ... ok
+test create::logview::tests::view_follows_a_growing_log_and_counts_stay_consistent ... ok
+test create::logview::tests::vm_output_from_an_earlier_attempt_does_not_count_for_this_one ... ok
+test create::mirror::tests::a_real_restore_moves_forward_through_every_stage ... ok
+test create::mirror::tests::follows_new_complete_lines_only ... ok
+test create::mirror::tests::names_the_long_verify_stage ... ok
+test create::mirror::tests::only_a_recent_window_sets_the_rate ... ok
+test create::mirror::tests::qemu_trace_is_told_from_what_matters ... ok
+test create::mirror::tests::reads_the_image_restore_s_percentage ... ok
+test create::mirror::tests::reads_the_usb_link_s_progress ... ok
+test create::mirror::tests::the_guests_word_on_its_fast_mtree_path_is_read ... ok
+test create::mirror::tests::the_rate_is_measured_and_a_repeat_or_a_restart_is_handled ... ok
+test create::mirror::tests::what_the_guest_asks_for_during_the_write_is_not_a_stage ... ok
+test create::state::tests::status_round_trips_atomically ... ok
+test create::state::tests::steps_survive_and_unmark ... ok
+vphone-create: ▶ x (1/1)
+vphone-create: step x cancelled
+test create::steps::tests::a_cancelled_step_is_not_recorded_and_the_status_says_pending ... ok
+vphone-create: ▶ prepare (1/2)
+vphone-create: ▶ patch (2/2)
+vphone-create: step patch failed
+vphone-create: half patched
+vphone-create:   • prepare  (already done)
+vphone-create:   an earlier fw patch did not finish: preparing the firmware again first
+vphone-create: ▶ prepare (1/2)
+vphone-create: ▶ patch (2/2)
+test create::steps::tests::a_failed_patch_prepares_again_before_the_next_patch ... ok
+vphone-create: ▶ a (1/3)
+vphone-create: ▶ b (2/3)
+vphone-create: step b failed
+vphone-create: boom
+vphone-create:   • a  (already done)
+vphone-create: ▶ b (2/3)
+vphone-create: ▶ c (3/3)
+test create::steps::tests::a_failure_stops_there_and_a_resume_runs_only_the_rest ... ok
+vphone-create: ▶ prepare (1/2)
+vphone-create: ▶ patch (2/2)
+test create::download::tests::waits_for_storage ... ok
+test create::logview::tests::a_huge_log_is_indexed_and_read_from_the_middle ... ok
+test create::exec::tests::the_device_going_away_means_nothing_before_the_restore_finished ... ok
+vphone-create: fw patch was ended by Android (status 137), usually because memory ran short. Close the other apps, keep this one on the screen and retry; nothing is downloaded again.
+vphone-create:   trying patch again by itself (1 of 2)
+test create::steps::tests::a_qemu_death_just_before_the_tool_exits_says_how_qemu_ended ... ok
+test create::steps::tests::a_tool_that_fails_with_the_vm_up_says_it_is_still_running ... ok
+vphone-create:   an earlier fw patch did not finish: preparing the firmware again first
+vphone-create: ▶ prepare (1/2)
+test create::steps::tests::a_vm_gone_before_the_restore_finished_is_a_failure ... ok
+test create::steps::tests::a_vm_stopping_after_a_finished_restore_is_not_a_failure ... ok
+vphone-create: ▶ x (1/1)
+test create::steps::tests::only_the_last_attempt_in_a_restore_log_counts ... ok
+vphone-create: ▶ patch (2/2)
+test create::steps::tests::a_tool_that_finished_and_exited_non_zero_is_not_a_failure ... ok
+test create::storage::tests::a_boot_that_starts_during_the_delete_puts_the_folder_back ... ok
+test create::storage::tests::a_folder_on_the_way_being_a_symlink_is_refused ... ok
+test create::storage::tests::a_hard_link_is_counted_once_and_a_symlink_counts_as_itself ... ok
+test create::storage::tests::a_job_reports_progress_and_a_result ... ok
+vphone-create: fw patch was ended by Android (status 137), usually because memory ran short. Close the other apps, keep this one on the screen and retry; nothing is downloaded again.
+vphone-create:   trying x again by itself (1 of 2)
+test create::storage::tests::a_live_creations_helpers_are_not_offered ... ok
+vphone-create: ▶ x (1/1)
+test create::steps::tests::a_patch_android_ended_runs_again_by_itself_on_a_fresh_tree ... ok
+test create::storage::tests::a_locked_vm_is_refused_and_a_free_one_deleted ... ok
+test create::storage::tests::a_partly_failed_delete_leaves_its_rest_as_a_leftover ... ok
+test create::storage::tests::a_plan_measures_what_goes_and_names_it ... ok
+test create::storage::tests::a_reset_starts_over_and_keeps_the_firmware ... ok
+test create::storage::tests::a_reset_is_refused_while_another_creation_is_pending_or_without_a_plan ... ok
+test create::storage::tests::a_stopped_creations_tool_files_are_kept_until_it_is_gone ... ok
+test create::storage::tests::a_running_normal_vm_is_refused ... ok
+test create::storage::tests::clearing_logs_keeps_the_disk_and_progress ... ok
+test create::storage::tests::firmware_a_live_creation_plans_is_kept_and_others_can_go ... ok
+test create::storage::tests::firmware_is_listed_flagged_and_removed_with_its_bookkeeping ... ok
+test create::storage::tests::leftovers_are_found_and_cleared ... ok
+test create::storage::tests::leftovers_in_use_by_a_live_creation_are_left_alone ... ok
+vphone-create: fw patch was ended by Android (status 137), usually because memory ran short. Close the other apps, keep this one on the screen and retry; nothing is downloaded again.
+vphone-create:   trying x again by itself (2 of 2)
+vphone-create: ▶ x (1/1)
+test create::storage::tests::only_the_apps_own_helpers_are_stopped ... ok
+test create::storage::tests::partial_failure_reports_what_was_and_was_not_removed ... ok
+test create::storage::tests::reset_everything_returns_to_first_run ... ok
+test create::storage::tests::sparse_files_count_for_allocated_blocks ... ok
+test create::storage::tests::states_are_read_from_the_vm ... ok
+test create::storage::tests::symlinks_and_traversal_are_refused ... ok
+vphone-create: step x failed
+vphone-create: fw patch was ended by Android (status 137), usually because memory ran short. Close the other apps, keep this one on the screen and retry; nothing is downloaded again.
+test create::steps::tests::it_gives_up_after_a_few_kills_and_says_what_to_do ... ok
+test create::tests::a_second_creation_is_refused_until_the_first_is_gone ... ok
+test create::tests::a_stale_running_status_reads_as_interrupted_and_pending_survives ... ok
+test create::tests::deleting_a_running_creation_defers_to_the_service ... ok
+test create::tests::names_are_checked ... ok
+test create::tests::pausing_shows_in_the_status_and_a_stop_clears_it ... ok
+test create::tests::preflight_reports_time_and_refuses_a_bad_pairing ... ok
+test create::vm::diag::tests::a_crash_header_needs_only_its_buffer_and_keeps_the_format_shown ... ok
+test create::vm::diag::tests::a_full_buffer_cuts_the_text_short ... ok
+test create::vm::diag::tests::crashes::a_fault_is_recorded_and_ends_the_process_by_its_own_signal ... ok
+test create::vm::diag::tests::crashes::a_second_fault_during_the_walk_still_leaves_the_header ... ok
+test create::vm::diag::tests::crashes::crash_child ... ignored, run by the tests below, in a process of its own
+test create::vm::diag::tests::finds_a_thread_s_writable_stack_by_its_bionic_name ... ok
+test create::vm::diag::tests::names_a_frame_by_library_and_file_offset ... ok
+test create::vm::diag::tests::reads_a_thread_s_state_and_cpu_past_a_name_with_spaces ... ok
+test create::vm::diag::tests::stacks_are_read_of_the_busiest_threads_and_of_the_ones_asked_for_by_name ... ok
+test create::vm::diag::tests::startup_says_what_confines_the_process ... ok
+test create::vm::diag::tests::the_memory_line_counts_mappings_against_their_limit_and_the_gpus_memory ... ok
+test create::vm::display::tests::a_failure_keeps_its_reason ... ok
+test create::vm::display::tests::the_screen_is_on_by_default_and_the_switch_wins_over_a_failure ... ok
+test create::vm::panic::tests::a_panic_is_told_once_it_is_whole_and_by_its_reason ... ok
+test create::vm::panic::tests::another_boot_starts_over ... ok
+test create::vm::panic::tests::one_that_stops_printing_is_told_after_a_while_and_a_long_one_keeps_its_reason ... ok
+test create::vm::tests::a_creation_boot_with_a_display_attaches_the_gpu_as_gfx_1_window_1 ... ok
+test create::vm::tests::a_drive_files_commas_are_undoubled ... ok
+test create::vm::tests::a_spec_is_used_once ... ok
+test create::vm::tests::an_image_that_cannot_be_synced_fails_the_stop ... ok
+test create::vm::tests::dfu_arguments_port_dfu_up ... ok
+test create::vm::tests::first_boot_is_headless_with_gpu ... ok
+test create::vm::tests::setup_drives_are_unsafe_and_listed_for_sync_and_normal_boots_are_untouched ... ok
+vphone-create: synced /home/runner/work/Vphone-Android-/Vphone-Android-/android/vphone-native/../build/test-fixtures/vm-sync-ok/Disk.img in 1.124158ms
+test create::vm::tests::stopping_an_ended_setup_boot_syncs_its_images ... ok
+test create::vm::tests::the_ssh_ramdisk_boot_attaches_the_transfer_disk_only_when_its_file_is_there ... ok
+test create::vm::tests::the_stderr_tail_keeps_the_line_that_names_the_cause ... ok
+test create::vm::vitals::tests::a_moving_guest_is_not_stalled_and_a_frozen_one_is ... ok
+test create::vm::vitals::tests::a_new_boot_and_a_pause_start_the_clocks_over ... ok
+test create::vm::vitals::tests::computes_cpu_percent ... ok
+test create::vm::vitals::tests::names_the_usb_stage ... ok
+test create::vm::vitals::tests::output_alone_holds_off_a_stall ... ok
+test create::vm::vitals::tests::reads_the_process_s_counters ... ok
+test create::vm::vitals::tests::says_so_when_the_monitor_never_answered ... ok
+test diagnostics::gpu::tests::a_wrong_pixel_is_found_and_the_edge_is_free ... ok
+test create::storage::tests::begin_is_refused_during_a_cleanup ... ok
+test create::tests::a_running_status_is_live_only_while_its_process_holds_the_lock ... ok
+test create::storage::tests::a_creation_cannot_start_during_a_cleanup ... ok
+test diagnostics::tests::generated_code_runs_here ... ok
+test diagnostics::tests::the_report_says_what_it_does_not_prove ... ok
+test diagnostics::tests::the_snapdragon_870s_clusters ... ok
+test import::tests::names_and_paths_are_made_safe ... ok
+test import::tests::cancel_stops_the_copy ... ok
+test launcher::tests::a_vm_with_its_screen_off_draws_nowhere ... ok
+test launcher::tests::doubles_commas_in_paths ... ok
+test launcher::tests::guest_ram_in_storage_is_a_shared_unnamed_file ... ok
+test launcher::tests::matches_the_shell_launcher ... ok
+test launcher::tests::sound_is_one_output_stream_on_aaudio_after_every_other_device ... ok
+test launcher::tests::the_gpu_switches_reach_the_driver_and_the_gpu_device ... ok
+test launcher::tests::the_network_is_qemus_nat_with_the_apps_dns_file_or_the_card_alone ... ok
+test launcher::tests::the_refresh_rate_is_the_guests_display_mode ... ok
+test load::tests::a_start_is_compared_with_the_last_one_that_ran_with_other_settings ... ok
+test meminfo::tests::parses_and_counts_half_of_the_swap ... ok
+test net::tests::a_change_of_network_is_a_new_file_and_the_same_servers_are_not_rewritten ... ok
+test net::tests::only_an_address_the_mac_host_pinned_goes_back_to_dhcp ... ok
+test net::tests::the_file_names_the_networks_ipv4_servers_then_the_fallbacks ... ok
+test net::tests::the_guests_link_is_read_from_its_addresses ... ok
+test net::tests::the_line_says_what_works_and_what_does_not ... ok
+test preflight::tests::memory_thresholds ... ok
+test qmp::tests::a_dump_is_asked_of_the_vcpu_whose_memory_it_is ... ok
+test qmp::tests::live_qmp_sample ... ignored
+test qmp::tests::negotiates_then_quits ... ok
+test qmp::tests::reads_the_registers_cpu_sample_reads ... ok
+test qmp::tests::reads_the_words_of_the_monitors_dump ... ok
+test qmp::tests::samples_over_the_monitor_after_skipping_events ... ok
+test rootboost::tests::the_script_is_plain_sh ... ok
+test runtime::tests::guest_summary_counts_user_space_and_stillness ... ok
+test runtime::tests::letterboxes_the_narrower_axis ... ok
+test runtime::tests::the_loader_keeps_its_own_name ... ok
+test runtime::tests::touch_maps_and_clamps ... ok
+test services::tests::a_lower_level_turns_back_on_exactly_what_this_app_disabled ... ok
+test services::tests::a_vm_nobody_changed_is_left_alone ... ok
+test services::tests::the_labels_are_sorted_by_what_launchd_says_of_them ... ok
+test services::tests::the_record_survives_a_restart_and_a_missing_one_is_unchanged ... ok
+test services::tests::trimming_applies_the_profile_then_the_extra_labels ... ok
+test share::tests::a_cancelled_export_stops ... ok
+test share::tests::a_damaged_or_cut_file_is_refused_and_leaves_nothing ... ok
+test diagnostics::tests::memory_and_disk_checks_pass_here ... ok
+test share::tests::archive_names_are_plain_file_names ... ok
+test share::tests::a_vm_round_trips_with_its_holes_and_without_logs_or_settings ... ok
+test touch::tests::a_fast_touchscreen_reaches_the_guest_once_a_refresh ... ok
+test touch::tests::presses_and_releases_are_never_held_and_a_release_drops_the_held_move ... ok
+test touch::tests::the_finger_s_last_place_always_arrives ... ok
+test touch::tests::the_interval_follows_the_refresh_rate_and_tags_skip_zero ... ok
+test vphoned::tests::health ... ok
+test vphoned::tests::rpc_error_message_comes_back ... ok
+test vphoned::tests::unlock_reads_locked_false ... ok
+test share::tests::too_little_space_is_said_before_anything_is_written ... ok
+test import::tests::zero_blocks_stay_holes_and_data_survives ... ok
+Check { id: "gpu", title: "GPU dan driver Vulkan", outcome: Gagal, detail: "llvmpipe (LLVM 20.1.2, 256 bits), Vulkan 1.4.318\nDriver: llvmpipe Mesa 25.2.8-0ubuntu0.24.04.5 (LLVM 20.1.2)\nIni GPU perangkat lunak, bukan Adreno" }
+Check { id: "gpu-features", title: "Fitur Vulkan untuk engine", outcome: Lulus, detail: "Ada: timelineSemaphore, bufferDeviceAddress, descriptorIndexing, vulkanMemoryModel, VK_EXT_robustness2, VK_EXT_external_memory_host (RAM guest langsung ke GPU), storageBuffer8BitAccess, urutan rasterisasi (pembacaan framebuffer Metal), VK_EXT_fragment_shader_interlock" }
+Check { id: "gpu-memory", title: "Memori GPU", outcome: Info, detail: "Heap terbesar 15701 MiB (berbagi dengan RAM)" }
+Check { id: "gpu-render", title: "Rendering GPU", outcome: Lulus, detail: "Segitiga bertekstur 256x256 digambar GPU, 65536 piksel sesuai\nShader dikompilasi dalam 0.4 ms" }
+Check { id: "gpu-speed", title: "Kecepatan GPU", outcome: Info, detail: "9.62 gigapiksel/s bertekstur (87.2 ms menurut jam GPU)" }
+Check { id: "gpu-guest-ram", title: "RAM guest dipakai langsung oleh GPU", outcome: Lulus, detail: "2 MiB diimpor dalam 0.0 ms; GPU membaca dan menulis isinya dengan benar" }
+test diagnostics::gpu::tests::the_triangle_is_drawn_right_by_a_real_driver ... ok
+
+test result: ok. 221 passed; 0 failed; 4 ignored; 0 measured; 0 filtered out; finished in 13.44s
+
+   Doc-tests vphone_native
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+== unit-test: kode 0, 104 detik

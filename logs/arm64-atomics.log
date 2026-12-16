@@ -1,0 +1,101 @@
+$ env CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_RUSTFLAGS=-C target-feature=+lse,+rcpc cargo test -p reims-vgpu-core --lib guest::ptr
+warning: unused workspace dependency `proptest`
+   --> Cargo.toml:102:1
+    |
+102 | proptest = "1.7"
+    | ^^^^^^^^
+    |
+    = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `proptest`
+warning: workspace (manifest) generated 1 warning
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded proc-macro2 v1.0.107
+  Downloaded quote v1.0.47
+  Downloaded cfg-if v1.0.5
+  Downloaded scopeguard v1.2.0
+  Downloaded parking_lot_core v0.9.12
+  Downloaded smallvec v1.16.2
+  Downloaded bitflags v2.13.2
+  Downloaded lock_api v0.4.14
+  Downloaded parking_lot v0.12.5
+  Downloaded unicode-ident v1.0.26
+  Downloaded log v0.4.34
+  Downloaded syn v2.0.119
+  Downloaded zerocopy-derive v0.8.58
+  Downloaded zerocopy v0.8.58
+  Downloaded libc v0.2.189
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.26
+   Compiling quote v1.0.47
+   Compiling libc v0.2.189
+   Compiling parking_lot_core v0.9.12
+   Compiling cfg-if v1.0.5
+   Compiling zerocopy v0.8.58
+   Compiling scopeguard v1.2.0
+   Compiling smallvec v1.16.2
+   Compiling lock_api v0.4.14
+   Compiling log v0.4.34
+   Compiling bitflags v2.13.2
+   Compiling syn v2.0.119
+   Compiling parking_lot v0.12.5
+   Compiling zerocopy-derive v0.8.58
+   Compiling reims-vgpu-core v0.1.0 (/home/runner/work/Vphone-Android-/Vphone-Android-/reims-vgpu/crates/reims-vgpu-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 28.83s
+     Running unittests src/lib.rs (target/debug/build/reims-vgpu-core/2c3c2e702bd7151a/out/reims_vgpu_core-2c3c2e702bd7151a)
+
+running 20 tests
+test guest::ptr::raw::granule::tests::a_word_at_every_offset_of_a_granule_is_read_and_replaced_alone ... ok
+reims-vgpu: fatal: guest.device_info.unknown_key
+reims-vgpu: fatal: guest.device_info.unknown_key
+reims-vgpu: fatal: test.NullDeref.test.guest_access
+reims-vgpu: fatal: test.NullDeref.test.guest_access
+reims-vgpu: fatal: test.NullDeref.test.guest_access
+reims-vgpu: fatal: test.NullDeref.test.guest_access
+reims-vgpu: fatal: test.NullDeref.test.guest_access
+test guest::ptr::tests::atomics_aligned ... ok
+test guest::ptr::tests::a_typed_death_is_the_one_reported ... ok
+test guest::ptr::tests::atomics_misaligned ... ok
+test guest::ptr::tests::empty_copies_never_fault ... ok
+test guest::ptr::tests::bulk_copies_every_alignment ... ok
+test guest::ptr::tests::bytes_round_trip ... ok
+reims-vgpu: fatal: test.NullDeref.test.near_null
+reims-vgpu: fatal: test.NullDeref.test.near_null
+reims-vgpu: fatal: test.NullDeref.test.near_null
+test guest::ptr::tests::near_null_dies_until_zero_region_end ... ok
+reims-vgpu: fatal: test.NullDeref.test.guest_access
+reims-vgpu: fatal: test.NullDeref.test.guest_access
+reims-vgpu: fatal: test.NullDeref.test.guest_access
+reims-vgpu: fatal: test.NullDeref.test.guest_access
+reims-vgpu: fatal: test.NullDeref.test.guest_access
+reims-vgpu: fatal: test.NullDeref.test.guest_access
+reims-vgpu: fatal: test.NullDeref.test.guest_access
+reims-vgpu: fatal: test.NullDeref.test.guest_access
+reims-vgpu: fatal: test.NullDeref.test.guest_access
+reims-vgpu: fatal: test.NullDeref.test.guest_access
+reims-vgpu: fatal: test.NullDeref.test.guest_access
+reims-vgpu: fatal: test.NullDeref.test.guest_access
+reims-vgpu: fatal: test.NullDeref.test.guest_access
+reims-vgpu: fatal: test.NullDeref.test.guest_access
+reims-vgpu: fatal: test.NullDeref.test.guest_access
+reims-vgpu: fatal: test.NullDeref.test.guest_access
+reims-vgpu: fatal: test.NullDeref.test.guest_access
+reims-vgpu: fatal: test.NullDeref.test.guest_access
+test guest::ptr::tests::null_base_dies_at_site ... ok
+test guest::ptr::tests::pairs_and_zero_16_every_alignment ... ok
+test guest::ptr::tests::pointer_arithmetic_wraps_and_null_is_null ... ok
+test guest::ptr::tests::seqcst_atomics_aligned ... ok
+test guest::ptr::tests::u16_aligned_and_unaligned ... ok
+test guest::ptr::tests::u32_aligned_and_unaligned ... ok
+test guest::ptr::tests::u64_aligned_and_unaligned ... ok
+test guest::ptr::tests::pairs_and_zero_16_are_single_copy_atomic_in_a_granule ... ok
+reims-vgpu: fatal: test.NullDeref.test.guest_access
+reims-vgpu: fatal: test.NullDeref.test.guest_access
+test guest::ptr::tests::wrapping_access_dies ... ok
+test guest::ptr::tests::unaligned_u64_in_granule_never_tears ... ok
+test guest::ptr::raw::granule::tests::no_bit_is_lost_between_threads_setting_bits_of_two_overlapping_words ... ok
+test guest::ptr::tests::fetch_or_never_resurrects_a_concurrent_guest_clear ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 2375 filtered out; finished in 0.12s
+
+== arm64-atomics: kode 0, 29 detik

@@ -1,0 +1,54 @@
+package: name='com.bxiidn.vphone' versionCode='105' versionName='0.8.5' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+minSdkVersion:'35'
+targetSdkVersion:'37'
+uses-permission: name='android.permission.FOREGROUND_SERVICE'
+uses-permission: name='android.permission.FOREGROUND_SERVICE_SPECIAL_USE'
+uses-permission: name='android.permission.POST_NOTIFICATIONS'
+uses-permission: name='android.permission.WAKE_LOCK'
+uses-permission: name='android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
+uses-permission: name='android.permission.RECEIVE_BOOT_COMPLETED'
+uses-permission: name='android.permission.REQUEST_INSTALL_PACKAGES'
+uses-permission: name='com.bxiidn.vphone.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+native-code: 'arm64-v8a'
+V2 Signer: certificate DN: CN=VPhone-Android, O=BxiiDN
+V2 Signer: certificate SHA-256 digest: bed6ff534f36b8d032e6790b388610d002f5650af06920d1e6fdf571f011da1f
+V2 Signer: certificate SHA-1 digest: 32f0577a4392579e5a3b9c0717336b9e7db92a7f
+V2 Signer: certificate MD5 digest: 97777f1f00990494b333541d4740e15d
+V2 Signer: certificate DN: CN=VPhone-Android, O=BxiiDN
+V2 Signer: certificate SHA-256 digest: bed6ff534f36b8d032e6790b388610d002f5650af06920d1e6fdf571f011da1f
+V2 Signer: certificate SHA-1 digest: 32f0577a4392579e5a3b9c0717336b9e7db92a7f
+V2 Signer: certificate MD5 digest: 97777f1f00990494b333541d4740e15d
+    10680  1981-01-01 01:01   lib/arm64-v8a/libBlocksRuntime.so
+  6121608  1981-01-01 01:01   lib/arm64-v8a/libFoundation.so
+  6223072  1981-01-01 01:01   lib/arm64-v8a/libFoundationEssentials.so
+  1686312  1981-01-01 01:01   lib/arm64-v8a/libFoundationInternationalization.so
+  3471224  1981-01-01 01:01   lib/arm64-v8a/libFoundationNetworking.so
+ 40042536  1981-01-01 01:01   lib/arm64-v8a/lib_FoundationICU.so
+   903056  1981-01-01 01:01   lib/arm64-v8a/libadrenotools.so
+    10096  1981-01-01 01:01   lib/arm64-v8a/libandroidx.graphics.path.so
+  1292904  1981-01-01 01:01   lib/arm64-v8a/libc++_shared.so
+   370344  1981-01-01 01:01   lib/arm64-v8a/libdispatch.so
+   535528  1981-01-01 01:01   lib/arm64-v8a/libhook_impl.so
+     8432  1981-01-01 01:01   lib/arm64-v8a/libmain_hook.so
+ 72709168  1981-01-01 01:01   lib/arm64-v8a/libqemu-vphone.so
+    47968  1981-01-01 01:01   lib/arm64-v8a/libswiftAndroid.so
+  6922248  1981-01-01 01:01   lib/arm64-v8a/libswiftCore.so
+   183784  1981-01-01 01:01   lib/arm64-v8a/libswiftDispatch.so
+   123720  1981-01-01 01:01   lib/arm64-v8a/libswiftObservation.so
+    61752  1981-01-01 01:01   lib/arm64-v8a/libswiftSynchronization.so
+     7624  1981-01-01 01:01   lib/arm64-v8a/libswift_Builtin_float.so
+   694648  1981-01-01 01:01   lib/arm64-v8a/libswift_Concurrency.so
+   945960  1981-01-01 01:01   lib/arm64-v8a/libswift_RegexParser.so
+   688456  1981-01-01 01:01   lib/arm64-v8a/libswift_StringProcessing.so
+     7040  1981-01-01 01:01   lib/arm64-v8a/libswift_math.so
+   390600  1981-01-01 01:01   lib/arm64-v8a/libusb-1.0.so
+   162856  1981-01-01 01:01   lib/arm64-v8a/libusbmuxd_vphone.so
+  1721040  1981-01-01 01:01   lib/arm64-v8a/libvphone_apfs.so
+ 54479144  1981-01-01 01:01   lib/arm64-v8a/libvphone_cli.so
+ 25070584  1981-01-01 01:01   lib/arm64-v8a/libvphone_native.so
+   349088  1981-01-01 01:01   lib/arm64-v8a/libvphone_portfwd.so
+   494416  1981-01-01 01:01   lib/arm64-v8a/libvphone_vm.so
+  9001536  1981-01-01 01:01   lib/arm64-v8a/libvulkan_freedreno.so
+   467984  1981-01-01 01:01   lib/arm64-v8a/libvusbd.so

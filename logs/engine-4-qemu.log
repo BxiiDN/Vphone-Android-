@@ -1,0 +1,400 @@
+[1853/1953] Compiling C object libsystem_arm.a.p/hw_arm_apple-silicon_a13.c.o
+[1854/1953] Compiling C object libsystem_arm.a.p/hw_arm_apple-silicon_a9.c.o
+[1855/1953] Compiling C object libsystem_arm.a.p/hw_arm_apple-silicon_a13_gxf.c.o
+[1856/1953] Compiling C object libsystem_arm.a.p/hw_arm_apple-silicon_boot.c.o
+In file included from ../../../qemu/hw/arm/apple-silicon/boot.c:32:
+/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/out/deps/include/lzfse.h:56:43: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   56 | LZFSE_API size_t lzfse_encode_scratch_size();
+      |                                           ^
+      |                                            void
+/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/out/deps/include/lzfse.h:94:43: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   94 | LZFSE_API size_t lzfse_decode_scratch_size();
+      |                                           ^
+      |                                            void
+../../../qemu/hw/arm/apple-silicon/boot.c:738:14: warning: variable 'expected_file_size' set but not used [-Wunused-but-set-variable]
+  738 |     uint32_t expected_file_size;
+      |              ^
+3 warnings generated.
+[1857/1953] Compiling C object libsystem_arm.a.p/hw_arm_apple-silicon_dt.c.o
+[1858/1953] Compiling C object libsystem_arm.a.p/hw_arm_apple-silicon_mem.c.o
+[1859/1953] Compiling C object libsystem_arm.a.p/hw_arm_apple-silicon_sep-sim.c.o
+../../../qemu/hw/arm/apple-silicon/sep-sim.c:395:14: warning: unused variable 'error_desc' [-Wunused-variable]
+  395 |         char error_desc[ASN1_MAX_ERROR_DESCRIPTION_SIZE];
+      |              ^~~~~~~~~~
+../../../qemu/hw/arm/apple-silicon/sep-sim.c:644:9: warning: unused variable 'ret' [-Wunused-variable]
+  644 |     int ret =
+      |         ^~~
+../../../qemu/hw/arm/apple-silicon/sep-sim.c:1083:23: warning: variable 's' set but not used [-Wunused-but-set-variable]
+ 1083 |     AppleSEPSimState *s;
+      |                       ^
+3 warnings generated.
+[1860/1953] Compiling C object libsystem_arm.a.p/hw_arm_apple-silicon_mt-spi.c.o
+../../../qemu/hw/arm/apple-silicon/mt-spi.c:359:24: warning: unused function 'apple_mt_spi_buf_read_dword' [-Wunused-function]
+  359 | static inline uint32_t apple_mt_spi_buf_read_dword(const AppleMTSPIBuffer *buf,
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+../../../qemu/hw/arm/apple-silicon/mt-spi.c:525:17: warning: unused function 'apple_mt_spi_ll_read_payload_word' [-Wunused-function]
+  525 | static uint16_t apple_mt_spi_ll_read_payload_word(AppleMTSPIBuffer *buf,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2 warnings generated.
+[1861/1953] Compiling C object libsystem_arm.a.p/hw_arm_apple-silicon_gfx_asc_fw.c.o
+[1862/1953] Compiling C object libsystem_arm.a.p/hw_arm_apple-silicon_patcher.c.o
+[1863/1953] Compiling C object libsystem_arm.a.p/hw_arm_apple-silicon_kernel_patches.c.o
+[1864/1953] Compiling C object libsystem_arm.a.p/hw_arm_apple-silicon_lm-backlight.c.o
+[1865/1953] Compiling C object libsystem_arm.a.p/hw_arm_apple-silicon_sep.c.o
+../../../qemu/hw/arm/apple-silicon/sep.c:1580:18: warning: unused variable 'old_enabled' [-Wunused-variable]
+ 1580 |         uint32_t old_enabled = (s->config & TRNG_CONTROL_ENABLED) != 0;
+      |                  ^~~~~~~~~~~
+../../../qemu/hw/arm/apple-silicon/sep.c:1539:14: warning: unused variable 'enabled' [-Wunused-variable]
+ 1539 |     uint32_t enabled;
+      |              ^~~~~~~
+../../../qemu/hw/arm/apple-silicon/sep.c:1664:20: warning: unused variable 'sep' [-Wunused-variable]
+ 1664 |     AppleSEPState *sep = s->sep;
+      |                    ^~~
+../../../qemu/hw/arm/apple-silicon/sep.c:1986:5: warning: unused label 'jump_default' [-Wunused-label]
+ 1986 |     jump_default:
+      |     ^~~~~~~~~~~~~
+../../../qemu/hw/arm/apple-silicon/sep.c:1999:13: warning: unused variable 'key_fkey_offset_0x14_index' [-Wunused-variable]
+ 1999 |     uint8_t key_fkey_offset_0x14_index = 0;
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~
+../../../qemu/hw/arm/apple-silicon/sep.c:2000:13: warning: unused variable 'key_fkey_offset_0x14_index_limit' [-Wunused-variable]
+ 2000 |     uint8_t key_fkey_offset_0x14_index_limit = 0;
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../../../qemu/hw/arm/apple-silicon/sep.c:2857:14: warning: unused variable 'orig_data' [-Wunused-variable]
+ 2857 |     uint64_t orig_data = data;
+      |              ^~~~~~~~~
+../../../qemu/hw/arm/apple-silicon/sep.c:2932:5: warning: unused label 'jump_default' [-Wunused-label]
+ 2932 |     jump_default:
+      |     ^~~~~~~~~~~~~
+../../../qemu/hw/arm/apple-silicon/sep.c:3007:5: warning: unused label 'jump_default' [-Wunused-label]
+ 3007 |     jump_default:
+      |     ^~~~~~~~~~~~~
+../../../qemu/hw/arm/apple-silicon/sep.c:3048:12: warning: unused variable 'key_len' [-Wunused-variable]
+ 3048 |     size_t key_len = qcrypto_cipher_get_key_len(cipher_alg);
+      |            ^~~~~~~
+../../../qemu/hw/arm/apple-silicon/sep.c:3049:10: warning: unused variable 'zero_iv_two_blocks_encryption' [-Wunused-variable]
+ 3049 |     bool zero_iv_two_blocks_encryption = false;
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../../../qemu/hw/arm/apple-silicon/sep.c:3063:1: warning: unused label 'jump_return' [-Wunused-label]
+ 3063 | jump_return:
+      | ^~~~~~~~~~~~
+../../../qemu/hw/arm/apple-silicon/sep.c:3139:5: warning: unused label 'jump_default' [-Wunused-label]
+ 3139 |     jump_default:
+      |     ^~~~~~~~~~~~~
+../../../qemu/hw/arm/apple-silicon/sep.c:3183:5: warning: unused label 'jump_default' [-Wunused-label]
+ 3183 |     jump_default:
+      |     ^~~~~~~~~~~~~
+../../../qemu/hw/arm/apple-silicon/sep.c:3345:5: warning: unused label 'jump_default' [-Wunused-label]
+ 3345 |     jump_default:
+      |     ^~~~~~~~~~~~~
+../../../qemu/hw/arm/apple-silicon/sep.c:3401:5: warning: unused label 'jump_default' [-Wunused-label]
+ 3401 |     jump_default:
+      |     ^~~~~~~~~~~~~
+../../../qemu/hw/arm/apple-silicon/sep.c:3437:5: warning: unused label 'jump_default' [-Wunused-label]
+ 3437 |     jump_default:
+      |     ^~~~~~~~~~~~~
+../../../qemu/hw/arm/apple-silicon/sep.c:3460:5: warning: unused label 'jump_default' [-Wunused-label]
+ 3460 |     jump_default:
+      |     ^~~~~~~~~~~~~
+../../../qemu/hw/arm/apple-silicon/sep.c:3519:5: warning: unused label 'jump_default' [-Wunused-label]
+ 3519 |     jump_default:
+      |     ^~~~~~~~~~~~~
+../../../qemu/hw/arm/apple-silicon/sep.c:3573:5: warning: unused label 'jump_default' [-Wunused-label]
+ 3573 |     jump_default:
+      |     ^~~~~~~~~~~~~
+../../../qemu/hw/arm/apple-silicon/sep.c:3804:26: warning: unused variable 'shmbuf_base' [-Wunused-variable]
+ 3804 |                 uint64_t shmbuf_base = (uint64_t)sep_msg.data << 12;
+      |                          ^~~~~~~~~~~
+../../../qemu/hw/arm/apple-silicon/sep.c:4083:20: warning: unused variable 'sep' [-Wunused-variable]
+ 4083 |     AppleSEPState *sep = container_of(s, AppleSEPState, parent_obj);
+      |                    ^~~
+../../../qemu/hw/arm/apple-silicon/sep.c:4288:18: warning: unused variable 'child' [-Wunused-variable]
+ 4288 |     AppleDTNode *child = apple_dt_get_node(node, "iop-sep-nub");
+      |                  ^~~~~
+../../../qemu/hw/arm/apple-silicon/sep.c:5260:9: warning: unused variable 'err1' [-Wunused-variable]
+ 5260 |     int err1 =
+      |         ^~~~
+../../../qemu/hw/arm/apple-silicon/sep.c:5313:9: warning: unused variable 'err1' [-Wunused-variable]
+ 5313 |     int err1 = aes_ccm_crypt(ssc_state, kbkdf_index, &response[0x00],
+      |         ^~~~
+../../../qemu/hw/arm/apple-silicon/sep.c:5367:9: warning: unused variable 'err1' [-Wunused-variable]
+ 5367 |     int err1 =
+      |         ^~~~
+../../../qemu/hw/arm/apple-silicon/sep.c:5436:9: warning: unused variable 'err1' [-Wunused-variable]
+ 5436 |     int err1 = aes_ccm_crypt(ssc_state, kbkdf_index_key, &response[0x00],
+      |         ^~~~
+../../../qemu/hw/arm/apple-silicon/sep.c:4962:13: warning: unused function 'hkdf_sha256' [-Wunused-function]
+ 4962 | static void hkdf_sha256(int salt_len, uint8_t *salt, int info_len,
+      |             ^~~~~~~~~~~
+28 warnings generated.
+[1866/1953] Compiling C object libsystem_arm.a.p/hw_intc_arm_gicv3_cpuif_common.c.o
+[1867/1953] Compiling C object libsystem_arm.a.p/hw_arm_apple-silicon_s8000.c.o
+../../../qemu/hw/arm/apple-silicon/s8000.c:166:18: warning: variable 'dev' set but not used [-Wunused-but-set-variable]
+  166 |     DeviceState *dev;
+      |                  ^
+../../../qemu/hw/arm/apple-silicon/s8000.c:534:14: warning: unused variable 'sep_bit30_current_value' [-Wunused-variable]
+  534 |     uint32_t sep_bit30_current_value = 0;
+      |              ^~~~~~~~~~~~~~~~~~~~~~~
+../../../qemu/hw/arm/apple-silicon/s8000.c:535:10: warning: unused variable 'fuses_locked' [-Wunused-variable]
+  535 |     bool fuses_locked = true;
+      |          ^~~~~~~~~~~~
+../../../qemu/hw/arm/apple-silicon/s8000.c:805:15: warning: variable 'reg' set but not used [-Wunused-but-set-variable]
+  805 |     uint64_t *reg;
+      |               ^
+../../../qemu/hw/arm/apple-silicon/s8000.c:856:14: warning: unused variable 'i' [-Wunused-variable]
+  856 |     uint32_t i;
+      |              ^
+../../../qemu/hw/arm/apple-silicon/s8000.c:863:20: warning: variable 'apcie_host' set but not used [-Wunused-but-set-variable]
+  863 |     ApplePCIEHost *apcie_host;
+      |                    ^
+6 warnings generated.
+[1868/1953] Compiling C object libqemu-aarch64-softmmu.a.p/meson-generated_.._aarch64-softmmu-gdbstub-xml.c.o
+[1869/1953] Compiling C object libsystem_arm.a.p/hw_arm_apple-silicon_t8030.c.o
+../../../qemu/hw/arm/apple-silicon/t8030.c:1408:18: warning: variable 'iop_nub' set but not used [-Wunused-but-set-variable]
+ 1408 |     AppleDTNode *iop_nub;
+      |                  ^
+../../../qemu/hw/arm/apple-silicon/t8030.c:1470:9: warning: unused variable 'i' [-Wunused-variable]
+ 1470 |     int i;
+      |         ^
+../../../qemu/hw/arm/apple-silicon/t8030.c:1471:15: warning: unused variable 'ints' [-Wunused-variable]
+ 1471 |     uint32_t *ints;
+      |               ^~~~
+../../../qemu/hw/arm/apple-silicon/t8030.c:1472:18: warning: unused variable 'prop' [-Wunused-variable]
+ 1472 |     AppleDTProp *prop;
+      |                  ^~~~
+../../../qemu/hw/arm/apple-silicon/t8030.c:1473:15: warning: unused variable 'reg' [-Wunused-variable]
+ 1473 |     uint64_t *reg;
+      |               ^~~
+../../../qemu/hw/arm/apple-silicon/t8030.c:1476:20: warning: variable 'apcie_host' set but not used [-Wunused-but-set-variable]
+ 1476 |     ApplePCIEHost *apcie_host;
+      |                    ^
+../../../qemu/hw/arm/apple-silicon/t8030.c:1477:18: warning: unused variable 'gpio' [-Wunused-variable]
+ 1477 |     DeviceState *gpio = NULL;
+      |                  ^~~~
+../../../qemu/hw/arm/apple-silicon/t8030.c:1478:9: warning: unused variable 'coredump_pin' [-Wunused-variable]
+ 1478 |     int coredump_pin, reset_det_pin;
+      |         ^~~~~~~~~~~~
+../../../qemu/hw/arm/apple-silicon/t8030.c:1478:23: warning: unused variable 'reset_det_pin' [-Wunused-variable]
+ 1478 |     int coredump_pin, reset_det_pin;
+      |                       ^~~~~~~~~~~~~
+../../../qemu/hw/arm/apple-silicon/t8030.c:1969:18: warning: variable 'iop_nub' set but not used [-Wunused-but-set-variable]
+ 1969 |     AppleDTNode *iop_nub;
+      |                  ^
+../../../qemu/hw/arm/apple-silicon/t8030.c:2641:29: warning: unused variable 't8030' [-Wunused-variable]
+ 2641 |     AppleT8030MachineState *t8030 = rf->t8030;
+      |                             ^~~~~
+../../../qemu/hw/arm/apple-silicon/t8030.c:3192:18: warning: variable 'iop_nub' set but not used [-Wunused-but-set-variable]
+ 3192 |     AppleDTNode *iop_nub;
+      |                  ^
+../../../qemu/hw/arm/apple-silicon/t8030.c:3196:19: warning: unused variable 'sbd' [-Wunused-variable]
+ 3196 |     SysBusDevice *sbd;
+      |                   ^~~
+../../../qemu/hw/arm/apple-silicon/t8030.c:1468:13: warning: unused function 't8030_create_baseband' [-Wunused-function]
+ 1468 | static void t8030_create_baseband(AppleT8030MachineState *t8030)
+      |             ^~~~~~~~~~~~~~~~~~~~~
+../../../qemu/hw/arm/apple-silicon/t8030.c:1878:13: warning: unused function 't8030_create_baseband_spmi' [-Wunused-function]
+ 1878 | static void t8030_create_baseband_spmi(AppleT8030MachineState *t8030,
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~
+../../../qemu/hw/arm/apple-silicon/t8030.c:3089:13: warning: unused function 't8030_create_sep_sim' [-Wunused-function]
+ 3089 | static void t8030_create_sep_sim(AppleT8030MachineState *t8030)
+      |             ^~~~~~~~~~~~~~~~~~~~
+16 warnings generated.
+[1870/1953] Compiling C object libsystem_arm.a.p/hw_intc_armv7m_nvic.c.o
+../../../qemu/hw/intc/armv7m_nvic.c:774:15: warning: unused variable 'running' [-Wunused-variable]
+  774 |     const int running = nvic_exec_prio(s);
+      |               ^~~~~~~
+1 warning generated.
+[1871/1953] Compiling C object libsystem_arm.a.p/hw_intc_arm_gicv3_cpuif.c.o
+[1872/1953] Compiling C object libqemu-aarch64-softmmu.a.p/target_arm_arm-qmp-cmds.c.o
+[1873/1953] Compiling C object libqemu-aarch64-softmmu.a.p/target_arm_tcg_psci.c.o
+[1874/1953] Compiling C object libqemu-aarch64-softmmu.a.p/target_arm_tcg_cpu-v7m.c.o
+[1875/1953] Compiling C object libqemu-aarch64-softmmu.a.p/hw_arm_virt-acpi-build.c.o
+[1876/1953] Compiling C object libqemu-aarch64-softmmu.a.p/hw_arm_sbsa-ref.c.o
+[1877/1953] Compiling C object libqemu-aarch64-softmmu.a.p/hw_arm_bcm2836.c.o
+[1878/1953] Compiling C object libqemu-aarch64-softmmu.a.p/hw_arm_virt.c.o
+../../../qemu/hw/arm/virt.c:721:13: warning: variable 'pcihp_region_index' set but not used [-Wunused-but-set-variable]
+  721 |         int pcihp_region_index;
+      |             ^
+../../../qemu/hw/arm/virt.c:2912:19: warning: unused variable 'mc' [-Wunused-variable]
+ 2912 |     MachineClass *mc = MACHINE_GET_CLASS(vms);
+      |                   ^~
+2 warnings generated.
+[1879/1953] Compiling C object libqemu-aarch64-softmmu.a.p/hw_arm_raspi.c.o
+[1880/1953] Compiling C object libqemu-aarch64-softmmu.a.p/hw_arm_aspeed_soc_common.c.o
+[1881/1953] Compiling C object libqemu-aarch64-softmmu.a.p/hw_arm_aspeed.c.o
+[1882/1953] Compiling C object libqemu-aarch64-softmmu.a.p/hw_arm_aspeed_ast2400.c.o
+[1883/1953] Compiling C object libqemu-aarch64-softmmu.a.p/hw_arm_aspeed_ast2600.c.o
+[1884/1953] Compiling C object libqemu-aarch64-softmmu.a.p/hw_arm_aspeed_eeprom.c.o
+[1885/1953] Compiling C object libqemu-aarch64-softmmu.a.p/hw_arm_aspeed_ast27x0-ssp.c.o
+[1886/1953] Compiling C object libqemu-aarch64-softmmu.a.p/hw_arm_aspeed_ast27x0-tsp.c.o
+[1887/1953] Compiling C object libqemu-aarch64-softmmu.a.p/hw_arm_aspeed_ast10x0.c.o
+[1888/1953] Compiling C object libqemu-aarch64-softmmu.a.p/target_arm_gdbstub.c.o
+[1889/1953] Compiling C object libqemu-aarch64-softmmu.a.p/hw_arm_fby35.c.o
+[1890/1953] Compiling C object libqemu-aarch64-softmmu.a.p/target_arm_cpu64.c.o
+[1891/1953] Compiling C object libqemu-aarch64-softmmu.a.p/target_arm_gdbstub64.c.o
+[1892/1953] Compiling C object libqemu-aarch64-softmmu.a.p/target_arm_tcg_cpu32.c.o
+[1893/1953] Compiling C object libqemu-aarch64-softmmu.a.p/target_arm_tcg_translate-m-nocp.c.o
+[1894/1953] Compiling C object libqemu-aarch64-softmmu.a.p/target_arm_tcg_gengvec.c.o
+[1895/1953] Compiling C object libqemu-aarch64-softmmu.a.p/target_arm_tcg_translate-vfp.c.o
+[1896/1953] Compiling C object libqemu-aarch64-softmmu.a.p/target_arm_tcg_translate-mve.c.o
+[1897/1953] Compiling C object libqemu-aarch64-softmmu.a.p/target_arm_tcg_translate.c.o
+../../../qemu/target/arm/tcg/translate.c:5471:14: warning: unused variable 'ok' [-Wunused-variable]
+ 5471 |         bool ok = vfp_access_check(s);
+      |              ^~
+1 warning generated.
+[1898/1953] Compiling C object libqemu-aarch64-softmmu.a.p/target_arm_tcg_m_helper.c.o
+[1899/1953] Compiling C object libqemu-aarch64-softmmu.a.p/target_arm_tcg_translate-neon.c.o
+[1900/1953] Compiling C object libqemu-aarch64-softmmu.a.p/target_arm_tcg_op_helper.c.o
+[1901/1953] Compiling C object libqemu-aarch64-softmmu.a.p/target_arm_tcg_cpu64.c.o
+[1902/1953] Compiling C object libqemu-aarch64-softmmu.a.p/target_arm_tcg_gengvec64.c.o
+[1903/1953] Compiling C object libqemu-aarch64-softmmu.a.p/target_arm_tcg_vec_helper.c.o
+[1904/1953] Compiling C object libqemu-aarch64-softmmu.a.p/target_arm_tcg_mve_helper.c.o
+[1905/1953] Compiling C object libqemu-aarch64-softmmu.a.p/target_arm_tcg_helper-a64.c.o
+../../../qemu/target/arm/tcg/helper-a64.c:1832:9: warning: unused variable 'flags' [-Wunused-variable]
+ 1832 |     int flags = probe_access_full(env, addr, 0, MMU_INST_FETCH, mmu_idx,
+      |         ^~~~~
+1 warning generated.
+[1906/1953] Compiling C object libqemu-aarch64-softmmu.a.p/target_arm_tcg_translate-a64.c.o
+[1907/1953] Compiling C object libqemu-aarch64-softmmu.a.p/target_arm_tcg_translate-sme.c.o
+[1908/1953] Compiling C object libqemu-aarch64-softmmu.a.p/target_arm_tcg_mte_helper.c.o
+[1909/1953] Compiling C object libqemu-aarch64-softmmu.a.p/target_arm_tcg_pauth_helper.c.o
+[1910/1953] Compiling C object libqemu-aarch64-softmmu.a.p/target_arm_tcg_WKdmCompress.c.o
+[1911/1953] Compiling C object libqemu-aarch64-softmmu.a.p/target_arm_tcg_translate-sve.c.o
+[1912/1953] Compiling C object libqemu-aarch64-softmmu.a.p/target_arm_tcg_WKdmDecompress.c.o
+[1913/1953] Compiling C object libqemu-aarch64-softmmu.a.p/hw_i386_kvm_xen-stubs.c.o
+[1914/1953] Compiling C object libqemu-aarch64-softmmu.a.p/hw_block_virtio-blk.c.o
+[1915/1953] Compiling C object libqemu-aarch64-softmmu.a.p/hw_char_virtio-serial-bus.c.o
+[1916/1953] Compiling C object libqemu-aarch64-softmmu.a.p/hw_cpu_a15mpcore.c.o
+[1917/1953] Compiling C object libqemu-aarch64-softmmu.a.p/hw_intc_apple_aic.c.o
+[1918/1953] Compiling C object libqemu-aarch64-softmmu.a.p/hw_misc_allwinner-cpucfg.c.o
+[1919/1953] Compiling C object libqemu-aarch64-softmmu.a.p/hw_nvram_fw_cfg-acpi.c.o
+[1920/1953] Compiling C object libqemu-aarch64-softmmu.a.p/hw_net_virtio-net.c.o
+../../../qemu/hw/net/virtio-net.c:693:23: warning: variable 'net' set but not used [-Wunused-but-set-variable]
+  693 |     struct vhost_net *net;
+      |                       ^
+../../../qemu/hw/net/virtio-net.c:715:23: warning: variable 'net' set but not used [-Wunused-but-set-variable]
+  715 |     struct vhost_net *net;
+      |                       ^
+../../../qemu/hw/net/virtio-net.c:733:9: warning: variable 'r' set but not used [-Wunused-but-set-variable]
+  733 |     int r;
+      |         ^
+../../../qemu/hw/net/virtio-net.c:3967:16: warning: unused variable 'n' [-Wunused-variable]
+ 3967 |     VirtIONet *n = opaque;
+      |                ^
+4 warnings generated.
+[1921/1953] Compiling C object libqemu-aarch64-softmmu.a.p/hw_scsi_virtio-scsi.c.o
+In file included from ../../../qemu/hw/scsi/virtio-scsi.c:29:
+/home/runner/work/Vphone-Android-/Vphone-Android-/qemu/include/scsi/constants.h:171:9: warning: 'CHECK_CONDITION' macro redefined [-Wmacro-redefined]
+  171 | #define CHECK_CONDITION      0x02
+      |         ^
+/usr/local/lib/android/sdk/ndk/27.3.13750724/toolchains/llvm/prebuilt/linux-x86_64/bin/../sysroot/usr/include/scsi/sg.h:60:9: note: previous definition is here
+   60 | #define CHECK_CONDITION 0x01
+      |         ^
+In file included from ../../../qemu/hw/scsi/virtio-scsi.c:29:
+/home/runner/work/Vphone-Android-/Vphone-Android-/qemu/include/scsi/constants.h:172:9: warning: 'CONDITION_GOOD' macro redefined [-Wmacro-redefined]
+  172 | #define CONDITION_GOOD       0x04
+      |         ^
+/usr/local/lib/android/sdk/ndk/27.3.13750724/toolchains/llvm/prebuilt/linux-x86_64/bin/../sysroot/usr/include/scsi/sg.h:61:9: note: previous definition is here
+   61 | #define CONDITION_GOOD 0x02
+      |         ^
+In file included from ../../../qemu/hw/scsi/virtio-scsi.c:29:
+/home/runner/work/Vphone-Android-/Vphone-Android-/qemu/include/scsi/constants.h:173:9: warning: 'BUSY' macro redefined [-Wmacro-redefined]
+  173 | #define BUSY                 0x08
+      |         ^
+/usr/local/lib/android/sdk/ndk/27.3.13750724/toolchains/llvm/prebuilt/linux-x86_64/bin/../sysroot/usr/include/scsi/sg.h:62:9: note: previous definition is here
+   62 | #define BUSY 0x04
+      |         ^
+In file included from ../../../qemu/hw/scsi/virtio-scsi.c:29:
+/home/runner/work/Vphone-Android-/Vphone-Android-/qemu/include/scsi/constants.h:174:9: warning: 'INTERMEDIATE_GOOD' macro redefined [-Wmacro-redefined]
+  174 | #define INTERMEDIATE_GOOD    0x10
+      |         ^
+/usr/local/lib/android/sdk/ndk/27.3.13750724/toolchains/llvm/prebuilt/linux-x86_64/bin/../sysroot/usr/include/scsi/sg.h:63:9: note: previous definition is here
+   63 | #define INTERMEDIATE_GOOD 0x08
+      |         ^
+In file included from ../../../qemu/hw/scsi/virtio-scsi.c:29:
+/home/runner/work/Vphone-Android-/Vphone-Android-/qemu/include/scsi/constants.h:175:9: warning: 'INTERMEDIATE_C_GOOD' macro redefined [-Wmacro-redefined]
+  175 | #define INTERMEDIATE_C_GOOD  0x14
+      |         ^
+/usr/local/lib/android/sdk/ndk/27.3.13750724/toolchains/llvm/prebuilt/linux-x86_64/bin/../sysroot/usr/include/scsi/sg.h:64:9: note: previous definition is here
+   64 | #define INTERMEDIATE_C_GOOD 0x0a
+      |         ^
+In file included from ../../../qemu/hw/scsi/virtio-scsi.c:29:
+/home/runner/work/Vphone-Android-/Vphone-Android-/qemu/include/scsi/constants.h:176:9: warning: 'RESERVATION_CONFLICT' macro redefined [-Wmacro-redefined]
+  176 | #define RESERVATION_CONFLICT 0x18
+      |         ^
+/usr/local/lib/android/sdk/ndk/27.3.13750724/toolchains/llvm/prebuilt/linux-x86_64/bin/../sysroot/usr/include/scsi/sg.h:65:9: note: previous definition is here
+   65 | #define RESERVATION_CONFLICT 0x0c
+      |         ^
+In file included from ../../../qemu/hw/scsi/virtio-scsi.c:29:
+/home/runner/work/Vphone-Android-/Vphone-Android-/qemu/include/scsi/constants.h:177:9: warning: 'COMMAND_TERMINATED' macro redefined [-Wmacro-redefined]
+  177 | #define COMMAND_TERMINATED   0x22
+      |         ^
+/usr/local/lib/android/sdk/ndk/27.3.13750724/toolchains/llvm/prebuilt/linux-x86_64/bin/../sysroot/usr/include/scsi/sg.h:66:9: note: previous definition is here
+   66 | #define COMMAND_TERMINATED 0x11
+      |         ^
+In file included from ../../../qemu/hw/scsi/virtio-scsi.c:29:
+/home/runner/work/Vphone-Android-/Vphone-Android-/qemu/include/scsi/constants.h:179:9: warning: 'ACA_ACTIVE' macro redefined [-Wmacro-redefined]
+  179 | #define ACA_ACTIVE           0x30
+      |         ^
+/usr/local/lib/android/sdk/ndk/27.3.13750724/toolchains/llvm/prebuilt/linux-x86_64/bin/../sysroot/usr/include/scsi/sg.h:68:9: note: previous definition is here
+   68 | #define ACA_ACTIVE 0x18
+      |         ^
+In file included from ../../../qemu/hw/scsi/virtio-scsi.c:29:
+/home/runner/work/Vphone-Android-/Vphone-Android-/qemu/include/scsi/constants.h:180:9: warning: 'TASK_ABORTED' macro redefined [-Wmacro-redefined]
+  180 | #define TASK_ABORTED         0x40
+      |         ^
+/usr/local/lib/android/sdk/ndk/27.3.13750724/toolchains/llvm/prebuilt/linux-x86_64/bin/../sysroot/usr/include/scsi/sg.h:69:9: note: previous definition is here
+   69 | #define TASK_ABORTED 0x20
+      |         ^
+../../../qemu/hw/scsi/virtio-scsi.c:259:23: warning: unused variable 'vs' [-Wunused-variable]
+  259 |     VirtIOSCSICommon *vs = VIRTIO_SCSI_COMMON(req->dev);
+      |                       ^~
+10 warnings generated.
+[1922/1953] Compiling C object libqemu-aarch64-softmmu.a.p/hw_vfio_container-base.c.o
+[1923/1953] Compiling C object libqemu-aarch64-softmmu.a.p/target_arm_tcg_sme_helper.c.o
+[1924/1953] Compiling C object libqemu-aarch64-softmmu.a.p/hw_vfio_listener.c.o
+../../../qemu/hw/vfio/listener.c:257:9: warning: unused variable 'target_page_size' [-Wunused-variable]
+  257 |     int target_page_size = qemu_target_page_size();
+      |         ^~~~~~~~~~~~~~~~
+1 warning generated.
+[1925/1953] Compiling C object libqemu-aarch64-softmmu.a.p/hw_vfio_helpers.c.o
+[1926/1953] Compiling C object libqemu-aarch64-softmmu.a.p/hw_vfio_container.c.o
+[1927/1953] Compiling C object libqemu-aarch64-softmmu.a.p/hw_vfio_pci-quirks.c.o
+[1928/1953] Compiling C object libqemu-aarch64-softmmu.a.p/hw_vfio_platform.c.o
+[1929/1953] Compiling C object libqemu-aarch64-softmmu.a.p/hw_vfio_pci.c.o
+[1930/1953] Compiling C object libqemu-aarch64-softmmu.a.p/hw_virtio_virtio-qmp.c.o
+[1931/1953] Compiling C object libqemu-aarch64-softmmu.a.p/hw_virtio_virtio-balloon.c.o
+[1932/1953] Compiling C object libqemu-aarch64-softmmu.a.p/hw_virtio_virtio.c.o
+../../../qemu/hw/virtio/virtio.c:2414:21: warning: unused variable 'k' [-Wunused-variable]
+ 2414 |     VirtioBusClass *k = VIRTIO_BUS_GET_CLASS(qbus);
+      |                     ^
+../../../qemu/hw/virtio/virtio.c:4118:12: warning: variable 'r' set but not used [-Wunused-but-set-variable]
+ 4118 |     int n, r;
+      |            ^
+2 warnings generated.
+[1933/1953] Compiling C object libqemu-aarch64-softmmu.a.p/hw_virtio_virtio-mem.c.o
+[1934/1953] Compiling C object libqemu-aarch64-softmmu.a.p/system_arch_init.c.o
+[1935/1953] Compiling C object libqemu-aarch64-softmmu.a.p/dump_win_dump.c.o
+[1936/1953] Compiling C object libqemu-aarch64-softmmu.a.p/system_globals-target.c.o
+[1937/1953] Compiling C object libqemu-aarch64-softmmu.a.p/page-vary-target.c.o
+[1938/1953] Compiling C object libqemu-aarch64-softmmu.a.p/hw_vmapple_vresearch101.c.o
+[1939/1953] Compiling C object libqemu-aarch64-softmmu.a.p/target-info-stub.c.o
+[1940/1953] Compiling C object libqemu-aarch64-softmmu.a.p/monitor_hmp-cmds-target.c.o
+[1941/1953] Compiling C object libqemu-aarch64-softmmu.a.p/semihosting_guestfd.c.o
+[1942/1953] Compiling C object libqemu-aarch64-softmmu.a.p/monitor_hmp-target.c.o
+[1943/1953] Compiling C object libqemu-aarch64-softmmu.a.p/accel_accel-target.c.o
+[1944/1953] Compiling C object libqemu-aarch64-softmmu.a.p/semihosting_syscalls.c.o
+[1945/1953] Compiling C object libqemu-aarch64-softmmu.a.p/semihosting_arm-compat-semi.c.o
+[1946/1953] Compiling C object libqemu-aarch64-softmmu.a.p/accel_stubs_xen-stub.c.o
+[1947/1953] Compiling C object libqemu-aarch64-softmmu.a.p/accel_stubs_hvf-stub.c.o
+[1948/1953] Compiling C object libqemu-aarch64-softmmu.a.p/accel_stubs_nvmm-stub.c.o
+[1949/1953] Compiling C object libqemu-aarch64-softmmu.a.p/accel_stubs_whpx-stub.c.o
+[1950/1953] Compiling C object libqemu-aarch64-softmmu.a.p/accel_stubs_kvm-stub.c.o
+[1951/1953] Compiling C object libqemu-vphone.so.p/system_main.c.o
+../../../qemu/system/main.c:48:14: warning: unused function 'qemu_default_main' [-Wunused-function]
+   48 | static void *qemu_default_main(void *opaque)
+      |              ^~~~~~~~~~~~~~~~~
+1 warning generated.
+[1952/1953] Compiling C object libqemu-aarch64-softmmu.a.p/target_arm_tcg_sve_helper.c.o
+[1953/1953] Linking target libqemu-vphone.so
+== /home/runner/work/Vphone-Android-/Vphone-Android-/android/build/out/lib/libqemu-vphone.so (with debug info: out/symbols/)
+== engine-4-qemu: kode 0, 178 detik

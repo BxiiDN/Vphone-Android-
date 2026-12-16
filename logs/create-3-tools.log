@@ -1,0 +1,400 @@
+[1m/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/out/create-deps/include/curl/typecheck-gcc.h:50:13: [0m[0;1;36mnote: [0mexpanded from macro 'curl_easy_setopt'[0m
+   50 |             Wcurl_easy_setopt_err_long();                               \[0m
+      | [0;1;32m            ^
+[0m[1m/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/create/tree/Sources/MobileRestoreCore/Transfer/download.c:141:2: [0m[0;1;35mwarning: [0m[1mcall to 'Wcurl_easy_setopt_err_long' declared with 'warning' attribute: curl_easy_setopt expects a long argument [-Wattribute-warning][0m
+  141 |         curl_easy_setopt(handle, CURLOPT_FOLLOWLOCATION, [0;32m1[0m);[0m
+      | [0;1;32m        ^
+[0mIn file included from /home/runner/work/Vphone-Android-/Vphone-Android-/android/build/create/tree/Sources/MobileRestoreCore/Transfer/download.c:25:
+In file included from /home/runner/work/Vphone-Android-/Vphone-Android-/android/build/out/create-deps/include/curl/curl.h:3355:
+[1m/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/out/create-deps/include/curl/typecheck-gcc.h:50:13: [0m[0;1;36mnote: [0mexpanded from macro 'curl_easy_setopt'[0m
+   50 |             Wcurl_easy_setopt_err_long();                               \[0m
+      | [0;1;32m            ^
+[0m8 warnings generated.
+[292 / 911] VLDarwin
+[1m/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/create/tree/Shims/LinuxSys/linuxsys.c:1:9: [0m[0;1;35mwarning: [0m[1m'_GNU_SOURCE' macro redefined [-Wmacro-redefined][0m
+    1 | #define _GNU_SOURCE[0m
+      | [0;1;32m        ^
+[0mIn file included from <built-in>:430:
+[1m<command line>:3:9: [0m[0;1;36mnote: [0mprevious definition is here[0m
+    3 | #define _GNU_SOURCE [0;32m1[0m
+      | [0;1;32m        ^
+[0m1 warning generated.
+[297 / 911] LinuxSys
+[300 / 911]
+[306 / 915] Capstone
+[310 / 917] MobileRecoveryCore
+[318 / 917] CoreCapstone
+[319 / 917] CoreCapstone
+[321 / 917] CoreCapstone
+[322 / 917] CoreCapstone
+[323 / 917] CoreCapstone
+[333 / 917] CoreCapstone
+[336 / 917] CoreCapstone
+[338 / 917] CoreCapstone
+[339 / 917] CoreCapstone
+[340 / 917] CoreCapstone
+[343 / 917] CoreCapstone
+[344 / 917] CoreCapstone
+[345 / 917] CoreCapstone
+[348 / 917] CoreCapstone
+[349 / 917] CoreCapstone
+[351 / 917] CoreCapstone
+[353 / 917] CoreCapstone
+[354 / 917] CoreCapstone
+[356 / 917] CoreCapstone
+[357 / 917] CoreCapstone
+[358 / 917] CoreCapstone
+[359 / 917] CoreCapstone
+[361 / 917] CoreCapstone
+[363 / 917] CoreCapstone
+[366 / 917] CoreCapstone
+[369 / 917] SwiftASN1
+[376 / 917] CoreCapstone
+[377 / 917] CoreCapstone
+[380 / 917] CoreCapstone
+[381 / 917] CoreCapstone
+[382 / 917] CoreCapstone
+[383 / 917] CoreCapstone
+[386 / 917] CoreCapstone
+[387 / 917] CoreCapstone
+[388 / 917] CoreCapstone
+[390 / 917] CoreCapstone
+[394 / 917] CoreCapstone
+[396 / 917] CoreCapstone
+[398 / 917] CoreCapstone
+[401 / 917] CoreCapstone
+[403 / 917] CoreCapstone
+[404 / 917] CoreCapstone
+[406 / 917] CoreCapstone
+[407 / 917] CoreCapstone
+[408 / 917] CoreCapstone
+[410 / 917] CoreCapstone
+[413 / 917] CoreCapstone
+[416 / 917] CoreCapstone
+[417 / 917] CoreCapstone
+[421 / 917] CoreCapstone
+[426 / 917] CoreCapstone
+[427 / 917] CoreCapstone
+[428 / 917] CoreCapstone
+[429 / 917] CoreCapstone
+[431 / 917] CoreCapstone
+[432 / 917] CoreCapstone
+[433 / 917] CoreCapstone
+[435 / 917] CoreCapstone
+[436 / 917] CoreCapstone
+[436 / 917] SwiftASN1
+[439 / 917] Img4OpenSSL
+[443 / 919] CCryptoBoringSSL
+[444 / 919] CCryptoBoringSSL
+[444 / 919] BinaryParseSupport
+[447 / 919] BinaryParseSupport
+[451 / 919] CCryptoBoringSSL
+[453 / 919] CCryptoBoringSSL
+[454 / 919] CCryptoBoringSSL
+[456 / 919] CCryptoBoringSSL
+[457 / 919] CCryptoBoringSSL
+[458 / 919] CoreCapstone
+[459 / 919] CoreCapstone
+[461 / 919] CCryptoBoringSSL
+[466 / 919] CCryptoBoringSSL
+[468 / 919] CCryptoBoringSSL
+[470 / 919] CCryptoBoringSSL
+[471 / 919] CCryptoBoringSSL
+[472 / 919] CCryptoBoringSSL
+[474 / 919] CCryptoBoringSSL
+[475 / 919] CCryptoBoringSSL
+[478 / 919] CCryptoBoringSSL
+[479 / 919] CCryptoBoringSSL
+[482 / 919] CCryptoBoringSSL
+[483 / 919] CCryptoBoringSSL
+[488 / 919] CCryptoBoringSSL
+[492 / 919] CCryptoBoringSSL
+[497 / 919] CCryptoBoringSSL
+[500 / 919] CCryptoBoringSSL
+[503 / 919] CCryptoBoringSSL
+[504 / 919] CCryptoBoringSSL
+[507 / 919] CCryptoBoringSSL
+[511 / 919] CCryptoBoringSSL
+[514 / 919] CCryptoBoringSSL
+[516 / 919] CCryptoBoringSSL
+[520 / 919] CCryptoBoringSSL
+[524 / 919] CCryptoBoringSSL
+[525 / 919] CCryptoBoringSSL
+[527 / 919] CCryptoBoringSSL
+[528 / 919] CCryptoBoringSSL
+[530 / 919] CCryptoBoringSSL
+[533 / 919] CCryptoBoringSSL
+[535 / 919] CCryptoBoringSSL
+[536 / 919] CCryptoBoringSSL
+[537 / 919] CCryptoBoringSSL
+[540 / 919] CCryptoBoringSSL
+[541 / 919] CCryptoBoringSSL
+[542 / 919] CCryptoBoringSSL
+[543 / 919] CCryptoBoringSSL
+[544 / 919] CCryptoBoringSSL
+[549 / 919] CCryptoBoringSSL
+[557 / 919] CCryptoBoringSSL
+[559 / 919] CCryptoBoringSSL
+[565 / 919] CCryptoBoringSSL
+[574 / 919] CCryptoBoringSSL
+[578 / 919] CCryptoBoringSSL
+[581 / 919] CCryptoBoringSSL
+[585 / 919] CCryptoBoringSSL
+[587 / 919] CCryptoBoringSSL
+[590 / 919] CCryptoBoringSSL
+[592 / 919] CCryptoBoringSSL
+[595 / 919] CCryptoBoringSSL
+[596 / 919] CCryptoBoringSSL
+[598 / 919] CCryptoBoringSSL
+[599 / 919] CCryptoBoringSSL
+[602 / 919] CCryptoBoringSSL
+[603 / 919] CCryptoBoringSSL
+[605 / 919] CCryptoBoringSSL
+[607 / 919] CCryptoBoringSSL
+[609 / 919] CCryptoBoringSSL
+[610 / 919] CCryptoBoringSSL
+[611 / 919] CCryptoBoringSSL
+[612 / 919] CCryptoBoringSSL
+[614 / 919] CCryptoBoringSSL
+[617 / 919] CCryptoBoringSSL
+[618 / 919] CCryptoBoringSSL
+[619 / 919] CCryptoBoringSSL
+[623 / 919] CCryptoBoringSSL
+[624 / 919] CCryptoBoringSSL
+[626 / 919] CCryptoBoringSSL
+[629 / 919] CCryptoBoringSSL
+[632 / 919] CCryptoBoringSSL
+[637 / 919] CCryptoBoringSSL
+[639 / 919] CCryptoBoringSSL
+[640 / 919] CCryptoBoringSSL
+[642 / 919] CCryptoBoringSSL
+[648 / 919] CCryptoBoringSSL
+[649 / 919] CCryptoBoringSSL
+[651 / 919] CCryptoBoringSSL
+[652 / 919] CCryptoBoringSSL
+[654 / 919] CCryptoBoringSSL
+[656 / 919] CCryptoBoringSSL
+[658 / 919] CCryptoBoringSSL
+[662 / 919] CCryptoBoringSSL
+[670 / 919] CCryptoBoringSSL
+[676 / 919] CCryptoBoringSSL
+[683 / 919] CCryptoBoringSSL
+[685 / 919] CCryptoBoringSSL
+[686 / 919] CCryptoBoringSSL
+[689 / 919] CCryptoBoringSSL
+[691 / 919] CCryptoBoringSSL
+[692 / 919] CCryptoBoringSSL
+[693 / 919] CCryptoBoringSSL
+[694 / 919] CCryptoBoringSSL
+[696 / 919] CCryptoBoringSSL
+[699 / 919] CCryptoBoringSSL
+[700 / 919] CCryptoBoringSSL
+[701 / 919] CCryptoBoringSSL
+[702 / 919] CCryptoBoringSSL
+[705 / 919] CCryptoBoringSSL
+[706 / 919] CCryptoBoringSSL
+[708 / 919] CCryptoBoringSSL
+[710 / 919] CCryptoBoringSSL
+[711 / 919] CCryptoBoringSSL
+[712 / 919] CCryptoBoringSSL
+[715 / 919] CCryptoBoringSSL
+[718 / 919] CCryptoBoringSSL
+[720 / 919] CCryptoBoringSSL
+[722 / 919] CCryptoBoringSSL
+[724 / 919] CCryptoBoringSSL
+[727 / 919] CCryptoBoringSSL
+[731 / 919] CCryptoBoringSSL
+[733 / 919] CCryptoBoringSSL
+[737 / 919] CCryptoBoringSSL
+[741 / 919] CCryptoBoringSSL
+[745 / 919] CCryptoBoringSSL
+[749 / 919] CCryptoBoringSSL
+[751 / 919] CCryptoBoringSSL
+[754 / 919] CCryptoBoringSSL
+[758 / 919] CCryptoBoringSSL
+[761 / 919] CCryptoBoringSSL
+[763 / 919] CCryptoBoringSSL
+[766 / 919] CCryptoBoringSSL
+[767 / 919] CCryptoBoringSSL
+[769 / 919] CCryptoBoringSSL
+[771 / 919] CCryptoBoringSSL
+[774 / 919] CCryptoBoringSSL
+[776 / 919] CCryptoBoringSSL
+[783 / 919] CCryptoBoringSSL
+[790 / 919] CCryptoBoringSSL
+[795 / 919] CCryptoBoringSSL
+[796 / 919] CCryptoBoringSSL
+[799 / 919] CCryptoBoringSSL
+[802 / 919] CCryptoBoringSSL
+[803 / 919] CCryptoBoringSSL
+[804 / 919] CCryptoBoringSSL
+[805 / 919] CCryptoBoringSSL
+[806 / 919] CCryptoBoringSSL
+[808 / 919] CCryptoBoringSSL
+[810 / 919] CCryptoBoringSSL
+[812 / 919] CCryptoBoringSSL
+[813 / 919] SwiftASN1-product
+[818 / 921] Crypto
+[821 / 923] FileIOBinary
+[825 / 927] ArchiveKit
+[835 / 927] ArgumentParserToolInfo
+[846 / 930] AppleArchive
+[847 / 931] ArgumentParserToolInfo
+[854 / 931] CCryptoBoringSSL
+[856 / 931] CCryptoBoringSSLShims
+[857 / 931] Crypto
+[875 / 937] MachOKit
+[878 / 939] VPhoneSign
+[884 / 940]
+[886 / 941]
+[893 / 943]
+[900 / 943] _CryptoExtras
+[908 / 945] VPhonePatchKit
+[913 / 945] MachOKit
+/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/create/tree/Sources/VPhoneCoreKit/Bundle/VPhoneBundleOperations.swift:67:16: [1;33mwarning: [1;39mresult of call to 'createFile(atPath:contents:attributes:)' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+ [0;36m65 |[0;0m             // in the guest rather than 137.
+ [0;36m66 |[0;0m             let disk = dir.appendingPathComponent("Disk.img")
+ [0;36m67 |[0;0m             fm.createFile(atPath: disk.path, contents: nil)
+    [0;36m|[0;0m                `- [1;33mwarning: [1;39mresult of call to 'createFile(atPath:contents:attributes:)' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+ [0;36m68 |[0;0m             let handle = try FileHandle(forWritingTo: disk)
+ [0;36m69 |[0;0m             do {
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+[918 / 945] VPhoneCoreKit
+[929 / 949] VPhoneRestore
+/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/create/tree/Sources/VPhoneArchiveKit/Archive/VPhoneArchiveWriter.swift:263:29: [1;33mwarning: [1;39mresult of call to 'createFile(atPath:contents:attributes:)' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m261 |[0;0m         }
+[0;36m262 |[0;0m 
+[0;36m263 |[0;0m         FileManager.default.createFile(atPath: output.path, contents: nil)
+    [0;36m|[0;0m                             `- [1;33mwarning: [1;39mresult of call to 'createFile(atPath:contents:attributes:)' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m264 |[0;0m         guard let handle = FileHandle(forWritingAtPath: output.path) else {
+[0;36m265 |[0;0m             throw VPhoneArchiveError.cannotOpen(path: output.path, reason: "cannot create")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+[934 / 949] VPhoneArchiveKit
+[942 / 951] FirmwarePatcher
+/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/create/tree/Sources/FirmwarePatcher/CryptexFilesystem/CryptexFilesystemPatcher.swift:244:20: [1;33mwarning: [1;39mresult of call to 'directory(_:create:mode:)' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m242 |[0;0m         let relative = appOS ? "System/Cryptexes/App" : "System/Cryptexes/OS"
+[0;36m243 |[0;0m         try target.removeItem(relative)
+[0;36m244 |[0;0m         try target.directory(relative, create: true)
+    [0;36m|[0;0m                    `- [1;33mwarning: [1;39mresult of call to 'directory(_:create:mode:)' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m245 |[0;0m         try copyImageContents(source: URL(filePath: osMount), destination: URL(filePath: targetMount).appending(path: relative))
+[0;36m246 |[0;0m     }
+
+/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/create/tree/Sources/FirmwarePatcher/CryptexFilesystem/CryptexFilesystemPatcherSealing.swift:100:29: [1;33mwarning: [1;39mresult of call to 'createFile(atPath:contents:attributes:)' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+ [0;36m98 |[0;0m         """
+ [0;36m99 |[0;0m         print("Modification time: \(remap ? modificationTime : "none")")
+[0;36m100 |[0;0m         FileManager.default.createFile(atPath: mtreeRemapPath.path, contents: remapContent.data(using: .utf8))
+    [0;36m|[0;0m                             `- [1;33mwarning: [1;39mresult of call to 'createFile(atPath:contents:attributes:)' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m101 |[0;0m 
+[0;36m102 |[0;0m         let sealvolume = try identifyApfsSealvolume()
+
+/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/create/tree/Sources/FirmwarePatcher/CryptexFilesystem/CryptexFilesystemPatcherSealing.swift:103:29: [1;33mwarning: [1;39mresult of call to 'createFile(atPath:contents:attributes:)' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m101 |[0;0m 
+[0;36m102 |[0;0m         let sealvolume = try identifyApfsSealvolume()
+[0;36m103 |[0;0m         FileManager.default.createFile(atPath: sealLogPath.path, contents: nil)
+    [0;36m|[0;0m                             `- [1;33mwarning: [1;39mresult of call to 'createFile(atPath:contents:attributes:)' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m104 |[0;0m         do {
+[0;36m105 |[0;0m             _ = try runProcess(sealvolume.path, [
+
+/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/create/tree/Sources/FirmwarePatcher/CryptexFilesystem/CryptexFilesystemPatcherSealing.swift:163:29: [1;33mwarning: [1;39mresult of call to 'createFile(atPath:contents:attributes:)' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m161 |[0;0m         let tmpDir = try createTmpDir()
+[0;36m162 |[0;0m         let mtreeFile = tmpDir.appending(path: "mtree.txt")
+[0;36m163 |[0;0m         FileManager.default.createFile(atPath: mtreeFile.path, contents: nil)
+    [0;36m|[0;0m                             `- [1;33mwarning: [1;39mresult of call to 'createFile(atPath:contents:attributes:)' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m164 |[0;0m         _ = try runProcess("/usr/sbin/mtree", [
+[0;36m165 |[0;0m             "-c",
+
+/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/create/tree/Sources/FirmwarePatcher/KernelCache/KernelCacheMixer.swift:571:16: [1;33mwarning: [1;39mresult of call to 'createFile(atPath:contents:attributes:)' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m569 |[0;0m         let fm = FileManager.default
+[0;36m570 |[0;0m         if !fm.fileExists(atPath: log.path) {
+[0;36m571 |[0;0m             fm.createFile(atPath: log.path, contents: nil)
+    [0;36m|[0;0m                `- [1;33mwarning: [1;39mresult of call to 'createFile(atPath:contents:attributes:)' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m572 |[0;0m         }
+[0;36m573 |[0;0m         let handle = try FileHandle(forWritingTo: log)
+
+/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/create/tree/Sources/FirmwarePatcher/KernelCache/KernelCollectionBuilder.swift:238:29: [1;33mwarning: [1;39mresult of call to 'createFile(atPath:contents:attributes:)' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m236 |[0;0m         defer { for handle in handles { try? handle.close() } }
+[0;36m237 |[0;0m         let errorFile = scratch.appending(path: "stderr")
+[0;36m238 |[0;0m         FileManager.default.createFile(atPath: errorFile.path, contents: nil)
+    [0;36m|[0;0m                             `- [1;33mwarning: [1;39mresult of call to 'createFile(atPath:contents:attributes:)' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m239 |[0;0m         if let log {
+[0;36m240 |[0;0m             if !FileManager.default.fileExists(atPath: log.path) {
+
+/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/create/tree/Sources/FirmwarePatcher/KernelCache/KernelCollectionBuilder.swift:241:37: [1;33mwarning: [1;39mresult of call to 'createFile(atPath:contents:attributes:)' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m239 |[0;0m         if let log {
+[0;36m240 |[0;0m             if !FileManager.default.fileExists(atPath: log.path) {
+[0;36m241 |[0;0m                 FileManager.default.createFile(atPath: log.path, contents: nil)
+    [0;36m|[0;0m                                     `- [1;33mwarning: [1;39mresult of call to 'createFile(atPath:contents:attributes:)' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m242 |[0;0m             }
+[0;36m243 |[0;0m             let handle = try FileHandle(forWritingTo: log)
+
+/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/create/tree/Sources/FirmwarePatcher/KernelCache/KernelCollectionBuilder.swift:253:37: [1;33mwarning: [1;39mresult of call to 'createFile(atPath:contents:attributes:)' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m251 |[0;0m             process.standardError = errors
+[0;36m252 |[0;0m             if let output {
+[0;36m253 |[0;0m                 FileManager.default.createFile(atPath: output.path, contents: nil)
+    [0;36m|[0;0m                                     `- [1;33mwarning: [1;39mresult of call to 'createFile(atPath:contents:attributes:)' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m254 |[0;0m                 let handle = try FileHandle(forWritingTo: output)
+[0;36m255 |[0;0m                 handles.append(handle)
+
+/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/create/tree/Sources/FirmwarePatcher/Pipeline/FirmwarePatchWorkspace.swift:51:13: [1;33mwarning: [1;39mresult of 'try?' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+ [0;36m49 |[0;0m             }
+ [0;36m50 |[0;0m         } catch {
+ [0;36m51 |[0;0m             [4;39mtry? parent.removeItem(root.lastPathComponent)[0;0m
+    [0;36m|[0;0m             `- [1;33mwarning: [1;39mresult of 'try?' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+ [0;36m52 |[0;0m             throw error
+ [0;36m53 |[0;0m         }
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/create/tree/Sources/VPhoneCommand/Firmware/VPhoneCustomFirmwareDyldSharedCacheVerbsCommand.swift:256:61: [1;33mwarning: [1;39mconverting non-Sendable function value to '@Sendable (String) throws -> UInt32' may introduce data races[0;0m
+[0;36m254 |[0;0m         name: .customLong("target-size"),
+[0;36m255 |[0;0m         help: "Payload size the base kernel's userclient accepts (hex or decimal)",
+[0;36m256 |[0;0m         transform: VPhoneCustomFirmwareDyldSharedCacheVerbs.parseCInteger,
+    [0;36m|[0;0m                                                             `- [1;33mwarning: [1;39mconverting non-Sendable function value to '@Sendable (String) throws -> UInt32' may introduce data races[0;0m
+[0;36m257 |[0;0m     )
+[0;36m258 |[0;0m     var targetSize: UInt32 = DyldSharedCacheIOMFBSwapEndPatcher.defaultTargetSize
+
+/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/create/tree/Sources/VPhoneCommand/Firmware/VPhoneCustomFirmwareInstaller.swift:2667:13: [1;33mwarning: [1;39mresult of call to 'attachCryptex(_:at:)' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m2665 |[0;0m         let mount = work.file("mnt-ota-apps")
+[0;36m2666 |[0;0m         _ = try work.directory.directory("mnt-ota-apps", create: true, mode: 0o700)
+[0;36m2667 |[0;0m         try attachCryptex(plain, at: mount)
+     [0;36m|[0;0m             `- [1;33mwarning: [1;39mresult of call to 'attachCryptex(_:at:)' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m2668 |[0;0m         var attached = true
+[0;36m2669 |[0;0m         defer { if attached { try? detachImage(at: mount) } }
+
+/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/create/tree/Sources/VPhoneCommand/Firmware/VPhoneCustomFirmwareInstaller.swift:148:9: [1;33mwarning: [1;39mcode after 'throw' will never be executed[0;0m
+ [0;36m146 |[0;0m         // would reach th[950 / 953] vphone-cli-product
+e machine's log only with the burst at exit. One line
+ [0;36m147 |[0;0m         // at a time, as in a terminal.
+ [0;36m148 |[0;0m         fflush(stdout)
+     [0;36m|[0;0m         `- [1;33mwarning: [1;39mcode after 'throw' will never be executed[0;0m
+ [0;36m149 |[0;0m         setvbuf(stdout, nil, _IOLBF, 0)
+ [0;36m150 |[0;0m         if mode == .kernelUpdate {
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+[953 / 953] vphone-cli-product
+Build complete! (228.11 secs)
+total 120536
+drwxr-xr-x 2 runner runner     4096 Dec 16 02:19 .
+drwxr-xr-x 5 runner runner     4096 Dec 16 02:19 ..
+-rw-r--r-- 1 runner runner    10680 Dec 16 02:19 libBlocksRuntime.so
+-rw-r--r-- 1 runner runner  6121608 Dec 16 02:19 libFoundation.so
+-rw-r--r-- 1 runner runner  6223072 Dec 16 02:19 libFoundationEssentials.so
+-rw-r--r-- 1 runner runner  1686312 Dec 16 02:19 libFoundationInternationalization.so
+-rw-r--r-- 1 runner runner  3471224 Dec 16 02:19 libFoundationNetworking.so
+-rw-r--r-- 1 runner runner 40042536 Dec 16 02:19 lib_FoundationICU.so
+-rwxr-xr-x 1 runner runner  1292904 Dec 16 02:19 libc++_shared.so
+-rw-r--r-- 1 runner runner   370344 Dec 16 02:19 libdispatch.so
+-rwxr-xr-x 1 runner runner    47968 Dec 16 02:19 libswiftAndroid.so
+-rwxr-xr-x 1 runner runner  6922248 Dec 16 02:19 libswiftCore.so
+-rw-r--r-- 1 runner runner   183784 Dec 16 02:19 libswiftDispatch.so
+-rwxr-xr-x 1 runner runner   123720 Dec 16 02:19 libswiftObservation.so
+-rwxr-xr-x 1 runner runner    61752 Dec 16 02:19 libswiftSynchronization.so
+-rwxr-xr-x 1 runner runner     7624 Dec 16 02:19 libswift_Builtin_float.so
+-rwxr-xr-x 1 runner runner   694648 Dec 16 02:19 libswift_Concurrency.so
+-rwxr-xr-x 1 runner runner   945960 Dec 16 02:19 libswift_RegexParser.so
+-rwxr-xr-x 1 runner runner   688456 Dec 16 02:19 libswift_StringProcessing.so
+-rwxr-xr-x 1 runner runner     7040 Dec 16 02:19 libswift_math.so
+-rwxr-xr-x 1 runner runner 54479144 Dec 16 02:19 libvphone_cli.so
+android firmware tools in /home/runner/work/Vphone-Android-/Vphone-Android-/android/build/out/create
+== create-3-tools: kode 0, 359 detik

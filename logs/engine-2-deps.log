@@ -1,0 +1,400 @@
+checking whether C compiler handles -Werror -Wunknown-warning-option... (cached) yes
+checking whether C compiler handles -Wsuggest-final-types... no
+checking whether C compiler handles -Werror -Wunknown-warning-option... (cached) yes
+checking whether C compiler handles -Wsync-nand... no
+checking whether C compiler handles -Werror -Wunknown-warning-option... (cached) yes
+checking whether C compiler handles -Wtrampolines... no
+checking whether C compiler handles -Werror -Wunknown-warning-option... (cached) yes
+checking whether C compiler handles -Wuninitialized... yes
+checking whether C compiler handles -Werror -Wunknown-warning-option... (cached) yes
+checking whether C compiler handles -Wunknown-pragmas... yes
+checking whether C compiler handles -Werror -Wunknown-warning-option... (cached) yes
+checking whether C compiler handles -Wunsafe-loop-optimizations... no
+checking whether C compiler handles -Werror -Wunknown-warning-option... (cached) yes
+checking whether C compiler handles -Wvariadic-macros... yes
+checking whether C compiler handles -Werror -Wunknown-warning-option... (cached) yes
+checking whether C compiler handles -Wvector-operation-performance... no
+checking whether C compiler handles -Werror -Wunknown-warning-option... (cached) yes
+checking whether C compiler handles -Wvla... yes
+checking whether C compiler handles -Werror -Wunknown-warning-option... (cached) yes
+checking whether C compiler handles -Wwrite-strings... yes
+checking whether C compiler handles -Werror -Wunknown-warning-option... (cached) yes
+checking whether C compiler handles -Warray-bounds=2... no
+checking whether C compiler handles -Werror -Wunknown-warning-option... (cached) yes
+checking whether C compiler handles -Wattribute-alias=2... no
+checking whether C compiler handles -Werror -Wunknown-warning-option... (cached) yes
+checking whether C compiler handles -Wbidi-chars=any,ucn... no
+checking whether C compiler handles -Werror -Wunknown-warning-option... (cached) yes
+checking whether C compiler handles -Wformat-overflow=2... no
+checking whether C compiler handles -Werror -Wunknown-warning-option... (cached) yes
+checking whether C compiler handles -Wformat=2... yes
+checking whether C compiler handles -Werror -Wunknown-warning-option... (cached) yes
+checking whether C compiler handles -Wformat-truncation=2... no
+checking whether C compiler handles -Werror -Wunknown-warning-option... (cached) yes
+checking whether C compiler handles -Wimplicit-fallthrough=5... no
+checking whether C compiler handles -Werror -Wunknown-warning-option... (cached) yes
+checking whether C compiler handles -Wshift-overflow=2... no
+checking whether C compiler handles -Werror -Wunknown-warning-option... (cached) yes
+checking whether C compiler handles -Wuse-after-free=3... no
+checking whether C compiler handles -Werror -Wunknown-warning-option... (cached) yes
+checking whether C compiler handles -Wunused-const-variable=2... no
+checking whether C compiler handles -Werror -Wunknown-warning-option... (cached) yes
+checking whether C compiler handles -Wvla-larger-than=4031... no
+checking whether C compiler handles -Werror -Wunknown-warning-option... (cached) yes
+checking whether C compiler handles -Wthread-safety... yes
+checking whether C compiler handles -Werror -Wunknown-warning-option... (cached) yes
+checking whether C compiler handles -Wno-analyzer-malloc-leak... no
+checking whether C compiler handles -Wno-type-limits... yes
+checking whether C compiler handles -Wformat-truncation=1... no
+checking whether C compiler handles -Wimplicit-fallthrough=2... no
+checking whether C compiler handles -Wno-unused-parameter... yes
+checking whether C compiler handles -fdiagnostics-show-option... yes
+checking whether C compiler handles -fdiagnostics-color=always... yes
+checking for library containing dlsym... none required
+checking that generated files are newer than configure... done
+configure: creating ./config.status
+config.status: creating Makefile
+config.status: creating doc/Makefile
+config.status: creating doc/reference/Makefile
+config.status: creating examples/Makefile
+config.status: creating fuzz/Makefile
+config.status: creating lib/Makefile
+config.status: creating lib/gl/Makefile
+config.status: creating lib/includes/libtasn1.h
+config.status: creating lib/libtasn1.pc
+config.status: creating src/Makefile
+config.status: creating src/gl/Makefile
+config.status: creating tests/Makefile
+config.status: creating config.h
+config.status: executing depfiles commands
+config.status: executing libtool commands
+configure: Summary of build options:
+
+  Version:           4.20.0
+  Libtool version    12:4:6
+  DLL version:       
+  Header version:    major 4 minor 20 patch 0 number 0x041400
+  Build/host system: x86_64-pc-linux-android / aarch64-unknown-linux-android
+  Install prefix:    /home/runner/work/Vphone-Android-/Vphone-Android-/android/build/out/deps
+  Compiler:          /usr/local/lib/android/sdk/ndk/27.3.13750724/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang
+  Warning flags:      -Wall -Wbad-function-cast -Wdate-time -Wdisabled-optimization -Wdouble-promotion -Wextra -Winit-self -Winline -Winvalid-pch -Wmissing-declarations -Wmissing-include-dirs -Wmissing-prototypes -Wmissing-variable-declarations -Wnested-externs -Wnull-dereference -Wold-style-definition -Wpacked -Wpointer-arith -Wshadow -Wstack-protector -Wstrict-overflow -Wstrict-prototypes -Wunin
+  CFLAGS:            -O2 -fPIC -g0 -D_FILE_OFFSET_BITS=64 -I/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/out/deps/include
+  LDFlags:           -L/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/out/deps/lib
+  Documentation:     no
+  Library types:     Shared=no, Static=yes
+  Valgrind:           
+  Version script:    no
+  Fuzzing build:     no 
+
+make  all-recursive
+make[1]: Entering directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1'
+Making all in lib
+make[2]: Entering directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/lib'
+Making all in gl
+make[3]: Entering directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/lib/gl'
+  GEN      limits.h
+  GEN      stddef.h
+  GEN      stdint.h
+  GEN      stdlib.h
+  GEN      sys/types.h
+  GEN      string.h
+  GEN      unistd.h
+make  all-recursive
+make[4]: Entering directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/lib/gl'
+make[5]: Entering directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/lib/gl'
+  CC       libgnu_la-c-ctype.lo
+  CC       libgnu_la-stdlib.lo
+  CC       libgnu_la-strverscmp.lo
+  CC       libgnu_la-unistd.lo
+  CCLD     libgnu.la
+make[5]: Leaving directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/lib/gl'
+make[4]: Leaving directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/lib/gl'
+make[3]: Leaving directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/lib/gl'
+make[3]: Entering directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/lib'
+  CC       ASN1.lo
+  CC       coding.lo
+  CC       decoding.lo
+  CC       element.lo
+[1mASN1.c:1589:5: [0m[0;1;35mwarning: [0m[1mno previous extern declaration for non-static variable '_asn1_yychar' [-Wmissing-variable-declarations][0m
+ 1589 | int yychar;[0m
+      | [0;1;32m    ^
+[0m[1mASN1.c:75:25: [0m[0;1;36mnote: [0mexpanded from macro 'yychar'[0m
+   75 | #define yychar          _asn1_yychar[0m
+      | [0;1;32m                        ^
+[0m[1mASN1.c:1589:1: [0m[0;1;36mnote: [0mdeclare 'static' if the variable is not intended to be used outside of this translation unit[0m
+ 1589 | int yychar;[0m
+      | [0;1;32m^
+[0m[1mASN1.c:1594:5: [0m[0;1;35mwarning: [0m[1mno previous extern declaration for non-static variable '_asn1_yynerrs' [-Wmissing-variable-declarations][0m
+ 1594 | int yynerrs;[0m
+      | [0;1;32m    ^
+[0m[1mASN1.c:73:25: [0m[0;1;36mnote: [0mexpanded from macro 'yynerrs'[0m
+   73 | #define yynerrs         _asn1_yynerrs[0m
+      | [0;1;32m                        ^
+[0m[1mASN1.c:1594:1: [0m[0;1;36mnote: [0mdeclare 'static' if the variable is not intended to be used outside of this translation unit[0m
+ 1594 | int yynerrs;[0m
+      | [0;1;32m^
+[0m  CC       errors.lo
+2 warnings generated.
+  CC       gstr.lo
+  CC       parser_aux.lo
+  CC       structure.lo
+  CC       version.lo
+[1mparser_aux.c:32:6: [0m[0;1;35mwarning: [0m[1mno previous extern declaration for non-static variable '_asn1_identifierMissing' [-Wmissing-variable-declarations][0m
+   32 | char _asn1_identifierMissing[ASN1_MAX_NAME_SIZE + 1];   /* identifier name not found */[0m
+      | [0;1;32m     ^
+[0m[1mparser_aux.c:32:1: [0m[0;1;36mnote: [0mdeclare 'static' if the variable is not intended to be used outside of this translation unit[0m
+   32 | char _asn1_identifierMissing[ASN1_MAX_NAME_SIZE + 1];   /* identifier name not found */[0m
+      | [0;1;32m^
+[0m1 warning generated.
+  CCLD     libtasn1.la
+make[3]: Leaving directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/lib'
+make[2]: Leaving directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/lib'
+Making all in src
+make[2]: Entering directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/src'
+Making all in gl
+make[3]: Entering directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/src/gl'
+  GEN      alloca.h
+  GEN      assert.h
+  GEN      fcntl.h
+  GEN      getopt.h
+  GEN      getopt-cdefs.h
+  GEN      inttypes.h
+  GEN      limits.h
+  GEN      stddef.h
+  GEN      stdint.h
+  GEN      stdio.h
+  GEN      stdlib.h
+  GEN      string.h
+  GEN      sys/stat.h
+  GEN      sys/time.h
+  GEN      sys/types.h
+  GEN      time.h
+  GEN      unistd.h
+  GEN      wchar.h
+make  all-recursive
+make[4]: Entering directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/src/gl'
+make[5]: Entering directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/src/gl'
+  CC       libsgl_la-cloexec.lo
+  CC       libsgl_la-dup2.lo
+  CC       libsgl_la-fcntl.lo
+  CC       libsgl_la-fd-hook.lo
+  CC       libsgl_la-free.lo
+  CC       libsgl_la-getdtablesize.lo
+  CC       libsgl_la-getopt.lo
+  CC       libsgl_la-getopt1.lo
+  CC       libsgl_la-gettime.lo
+  CC       libsgl_la-malloca.lo
+  CC       libsgl_la-progname.lo
+  CC       libsgl_la-read-file.lo
+  CC       libsgl_la-realloc.lo
+  CC       libsgl_la-stat-time.lo
+  CC       libsgl_la-stdlib.lo
+  CC       libsgl_la-timespec.lo
+  CC       libsgl_la-unistd.lo
+  CC       libsgl_la-version-etc.lo
+  CC       libsgl_la-version-etc-fsf.lo
+  CC       fopen.lo
+  CCLD     libsgl.la
+make[5]: Leaving directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/src/gl'
+make[4]: Leaving directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/src/gl'
+make[3]: Leaving directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/src/gl'
+make[3]: Entering directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/src'
+  CC       asn1Parser.o
+  CC       asn1Coding.o
+  CC       asn1Decoding.o
+  CC       benchmark.o
+  CCLD     asn1Parser
+  CCLD     asn1Decoding
+  CCLD     asn1Coding
+make[3]: Leaving directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/src'
+make[2]: Leaving directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/src'
+Making all in fuzz
+make[2]: Entering directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/fuzz'
+  CC       corpus2array.o
+  CCLD     corpus2array
+make[2]: Leaving directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/fuzz'
+Making all in tests
+make[2]: Entering directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/tests'
+make  all-am
+make[3]: Entering directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/tests'
+make[3]: Nothing to be done for 'all-am'.
+make[3]: Leaving directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/tests'
+make[2]: Leaving directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/tests'
+make[2]: Entering directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1'
+make[2]: Leaving directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1'
+make[1]: Leaving directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1'
+make  install-recursive
+make[1]: Entering directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1'
+Making install in lib
+make[2]: Entering directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/lib'
+Making install in gl
+make[3]: Entering directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/lib/gl'
+make  install-recursive
+make[4]: Entering directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/lib/gl'
+make[5]: Entering directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/lib/gl'
+make[6]: Entering directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/lib/gl'
+make[6]: Nothing to be done for 'install-exec-am'.
+make[6]: Leaving directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/lib/gl'
+make[5]: Leaving directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/lib/gl'
+make[4]: Leaving directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/lib/gl'
+make[3]: Leaving directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/lib/gl'
+make[3]: Entering directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/lib'
+make[4]: Entering directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/lib'
+ /usr/bin/mkdir -p '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/out/deps/lib'
+ /bin/bash ../libtool   --mode=install /usr/bin/install -c   libtasn1.la '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/out/deps/lib'
+libtool: install: /usr/bin/install -c .libs/libtasn1.lai /home/runner/work/Vphone-Android-/Vphone-Android-/android/build/out/deps/lib/libtasn1.la
+libtool: install: /usr/bin/install -c .libs/libtasn1.a /home/runner/work/Vphone-Android-/Vphone-Android-/android/build/out/deps/lib/libtasn1.a
+libtool: install: chmod 644 /home/runner/work/Vphone-Android-/Vphone-Android-/android/build/out/deps/lib/libtasn1.a
+libtool: install: /usr/local/lib/android/sdk/ndk/27.3.13750724/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-ranlib /home/runner/work/Vphone-Android-/Vphone-Android-/android/build/out/deps/lib/libtasn1.a
+ /usr/bin/mkdir -p '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/out/deps/include'
+ /usr/bin/install -c -m 644 includes/libtasn1.h '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/out/deps/include'
+ /usr/bin/mkdir -p '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/out/deps/lib/pkgconfig'
+ /usr/bin/install -c -m 644 libtasn1.pc '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/out/deps/lib/pkgconfig'
+make[4]: Leaving directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/lib'
+make[3]: Leaving directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/lib'
+make[2]: Leaving directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/lib'
+Making install in src
+make[2]: Entering directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/src'
+Making install in gl
+make[3]: Entering directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/src/gl'
+make  install-recursive
+make[4]: Entering directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/src/gl'
+make[5]: Entering directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/src/gl'
+make[6]: Entering directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/src/gl'
+make[6]: Nothing to be done for 'install-exec-am'.
+make[6]: Leaving directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/src/gl'
+make[5]: Leaving directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/src/gl'
+make[4]: Leaving directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/src/gl'
+make[3]: Leaving directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/src/gl'
+make[3]: Entering directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/src'
+make[4]: Entering directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/src'
+ /usr/bin/mkdir -p '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/out/deps/bin'
+  /bin/bash ../libtool   --mode=install /usr/bin/install -c asn1Parser asn1Coding asn1Decoding '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/out/deps/bin'
+libtool: install: /usr/bin/install -c asn1Parser /home/runner/work/Vphone-Android-/Vphone-Android-/android/build/out/deps/bin/asn1Parser
+libtool: install: /usr/bin/install -c asn1Coding /home/runner/work/Vphone-Android-/Vphone-Android-/android/build/out/deps/bin/asn1Coding
+libtool: install: /usr/bin/install -c asn1Decoding /home/runner/work/Vphone-Android-/Vphone-Android-/android/build/out/deps/bin/asn1Decoding
+make[4]: Nothing to be done for 'install-data-am'.
+make[4]: Leaving directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/src'
+make[3]: Leaving directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/src'
+make[2]: Leaving directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/src'
+Making install in fuzz
+make[2]: Entering directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/fuzz'
+make[3]: Entering directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/fuzz'
+make[3]: Nothing to be done for 'install-exec-am'.
+make[3]: Nothing to be done for 'install-data-am'.
+make[3]: Leaving directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/fuzz'
+make[2]: Leaving directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/fuzz'
+Making install in tests
+make[2]: Entering directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/tests'
+make  install-am
+make[3]: Entering directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/tests'
+make[4]: Entering directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/tests'
+make[4]: Nothing to be done for 'install-exec-am'.
+make[4]: Nothing to be done for 'install-data-am'.
+make[4]: Leaving directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/tests'
+make[3]: Leaving directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/tests'
+make[2]: Leaving directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1/tests'
+make[2]: Entering directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1'
+make[3]: Entering directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1'
+make[3]: Nothing to be done for 'install-exec-am'.
+make[3]: Nothing to be done for 'install-data-am'.
+make[3]: Leaving directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1'
+make[2]: Leaving directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1'
+make[1]: Leaving directory '/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libtasn1'
+== tasn1: done
+patching file src/slirp.c
+The Meson build system
+Version: 1.12.1
+Source dir: /home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libslirp
+Build dir: /home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libslirp/_build
+Build type: cross build
+Project name: libslirp
+Project version: 4.9.7
+C compiler for the host machine: /usr/local/lib/android/sdk/ndk/27.3.13750724/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang (clang 18.0.4 "Android (13691557, +pgo, +bolt, +lto, +mlgo, based on r522817d) clang version 18.0.4 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)")
+C linker for the host machine: /usr/local/lib/android/sdk/ndk/27.3.13750724/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang ld.lld 18.0.4
+C compiler for the build machine: cc (gcc 13.3.0 "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0")
+C linker for the build machine: cc ld.bfd 2.42
+Build machine cpu family: x86_64
+Build machine cpu: x86_64
+Host machine cpu family: aarch64
+Host machine cpu: armv8-a
+Target machine cpu family: aarch64
+Target machine cpu: armv8-a
+C++ compiler for the host machine: /usr/local/lib/android/sdk/ndk/27.3.13750724/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ (clang 18.0.4 "Android (13691557, +pgo, +bolt, +lto, +mlgo, based on r522817d) clang version 18.0.4 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)")
+C++ linker for the host machine: /usr/local/lib/android/sdk/ndk/27.3.13750724/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ ld.lld 18.0.4
+Found pkg-config: YES (/usr/bin/pkg-config) 1.8.1
+Run-time dependency glib-2.0 found: YES 2.84.4
+Compiler for C supports arguments -Wmissing-prototypes: YES 
+Compiler for C supports arguments -Wstrict-prototypes: YES 
+Compiler for C supports arguments -Wredundant-decls: YES 
+Compiler for C supports arguments -Wundef: YES 
+Compiler for C supports arguments -Wwrite-strings: YES 
+Check usable header "valgrind/valgrind.h" : NO 
+Compiler for C supports link arguments -Wl,--version-script,/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libslirp/src/libslirp.test.map: YES 
+Configuring libslirp-version.h using configuration
+Found pkg-config: YES (/usr/bin/pkg-config) 1.8.1
+Build targets in project: 6
+
+libslirp 4.9.7
+
+  User defined options
+    Cross files    : /home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/android-cross.ini
+    buildtype      : release
+    default_library: static
+    libdir         : lib
+    prefix         : /home/runner/work/Vphone-Android-/Vphone-Android-/android/build/out/deps
+    wrap_mode      : default
+
+Found ninja-1.13.2 at /usr/local/bin/ninja
+ninja: Entering directory `/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libslirp/_build'
+[1/42] Compiling C object libslirp.a.p/src_arp_table.c.o
+[2/42] Compiling C object libslirp.a.p/src_cksum.c.o
+[3/42] Compiling C object libslirp.a.p/src_dhcpv6.c.o
+[4/42] Compiling C object libslirp.a.p/src_bootp.c.o
+[5/42] Compiling C object libslirp.a.p/src_if.c.o
+[6/42] Compiling C object libslirp.a.p/src_dnssearch.c.o
+[7/42] Compiling C object libslirp.a.p/src_ip6_input.c.o
+[8/42] Compiling C object libslirp.a.p/src_ip6_icmp.c.o
+[9/42] Compiling C object libslirp.a.p/src_ip6_output.c.o
+[10/42] Compiling C object libslirp.a.p/src_ip_input.c.o
+[11/42] Compiling C object libslirp.a.p/src_ip_output.c.o
+[12/42] Compiling C object libslirp.a.p/src_ip_icmp.c.o
+[13/42] Compiling C object libslirp.a.p/src_mbuf.c.o
+[14/42] Compiling C object libslirp.a.p/src_ndp_table.c.o
+[15/42] Compiling C object libslirp.a.p/src_ncsi.c.o
+[16/42] Compiling C object libslirp.a.p/src_misc.c.o
+[17/42] Compiling C object libslirp.a.p/src_sbuf.c.o
+[18/42] Compiling C object libslirp.a.p/src_state.c.o
+[19/42] Compiling C object libslirp.a.p/src_stream.c.o
+[20/42] Compiling C object libslirp.a.p/src_socket.c.o
+[21/42] Compiling C object libslirp.a.p/src_slirp.c.o
+[22/42] Compiling C object libslirp.a.p/src_tcp_output.c.o
+[23/42] Compiling C object libslirp.a.p/src_tcp_input.c.o
+[24/42] Compiling C object libslirp.a.p/src_tcp_timer.c.o
+[25/42] Compiling C object libslirp.a.p/src_tftp.c.o
+[26/42] Compiling C object libslirp.a.p/src_tcp_subr.c.o
+[27/42] Compiling C object libslirp.a.p/src_version.c.o
+[28/42] Compiling C object libslirp.a.p/src_udp6.c.o
+[29/42] Compiling C object libslirp.a.p/src_udp.c.o
+[30/42] Compiling C object libslirp.a.p/src_util.c.o
+[31/42] Compiling C object pingtest.p/test_pingtest.c.o
+[32/42] Compiling C object guestfwdtest.p/test_guestfwdtest.c.o
+[33/42] Compiling C object ncsitest.p/test_ncsitest.c.o
+[34/42] Compiling C object libslirp.a.p/src_vmstate.c.o
+[35/42] Linking static target libslirp.a
+[36/42] Linking target pingtest
+[37/42] Linking target ncsitest
+[38/42] Compiling C object icmpttltest.p/test_icmpttltest.c.o
+[39/42] Linking target guestfwdtest
+[40/42] Compiling C object gatewaydnstest.p/test_gatewaydnstest.c.o
+[41/42] Linking target icmpttltest
+[42/42] Linking target gatewaydnstest
+ninja: Entering directory `/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libslirp/_build'
+[0/1] Installing files
+Installing libslirp.a to /home/runner/work/Vphone-Android-/Vphone-Android-/android/build/out/deps/lib
+Installing /home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libslirp/src/libslirp.h to /home/runner/work/Vphone-Android-/Vphone-Android-/android/build/out/deps/include/slirp
+Installing /home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libslirp/_build/libslirp-version.h to /home/runner/work/Vphone-Android-/Vphone-Android-/android/build/out/deps/include/slirp
+Installing /home/runner/work/Vphone-Android-/Vphone-Android-/android/build/deps-build/libslirp/_build/meson-private/slirp.pc to /home/runner/work/Vphone-Android-/Vphone-Android-/android/build/out/deps/lib/pkgconfig
+== libslirp-5f89fc7a6bd55eaa: done
+== all dependencies in /home/runner/work/Vphone-Android-/Vphone-Android-/android/build/out/deps
+== engine-2-deps: kode 0, 174 detik

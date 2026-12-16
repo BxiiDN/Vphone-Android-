@@ -1,0 +1,400 @@
+   Compiling rustversion v1.0.23
+   Compiling static_assertions v1.1.0
+   Compiling winnow v0.7.15
+   Compiling serde-xml-rs v0.6.0
+   Compiling toml_edit v0.22.27
+   Compiling twox-hash v1.6.3
+   Compiling bitvec v1.1.1
+   Compiling elliptic-curve v0.13.8
+   Compiling asn1-rs-derive v0.5.1
+   Compiling bzip2 v0.4.4
+   Compiling xz2 v0.1.7
+   Compiling rayon v1.12.0
+   Compiling cryptographic-message-syntax v0.27.0
+   Compiling regex v1.13.1
+   Compiling uuid v1.29.1
+   Compiling pear_codegen v0.2.9
+   Compiling itertools v0.13.0
+   Compiling konst_kernel v0.3.15
+   Compiling const_panic v0.2.17
+   Compiling snafu-derive v0.8.9
+   Compiling rusticata-macros v4.1.0
+   Compiling num-iter v0.1.46
+   Compiling blowfish v0.10.0
+   Compiling ed25519 v3.0.0
+   Compiling pkcs1 v0.8.0-rc.4
+   Compiling md-5 v0.10.6
+   Compiling crypto-primes v0.7.2
+   Compiling rustls-pemfile v2.2.0
+   Compiling poly1305 v0.9.1
+   Compiling blake2 v0.11.0
+   Compiling asn1-rs-impl v0.2.0
+   Compiling figment v0.10.19
+   Compiling clap_lex v1.1.1
+   Compiling is_executable v1.0.6
+   Compiling bumpalo v3.20.3
+   Compiling strsim v0.11.1
+   Compiling object v0.36.7
+   Compiling unicode-width v0.2.3
+   Compiling zip v2.6.1
+   Compiling data-encoding v2.11.1
+   Compiling openssl-probe v0.1.6
+   Compiling option-ext v0.2.0
+   Compiling jiff-core v0.1.4
+   Compiling libbz2-rs-sys v0.2.6
+   Compiling foldhash v0.1.5
+   Compiling scopeguard v1.2.0
+   Compiling arrayvec v0.7.8
+   Compiling inlinable_string v0.1.15
+   Compiling oid-registry v0.7.1
+   Compiling fastrand v2.5.0
+   Compiling minicbor v0.25.1
+   Compiling same-file v1.0.6
+   Compiling tempfile v3.27.0
+   Compiling walkdir v2.5.0
+   Compiling bzip2 v0.6.1
+   Compiling pear v0.2.9
+   Compiling lock_api v0.4.14
+   Compiling hashbrown v0.15.5
+   Compiling jiff v0.2.41
+   Compiling dirs-sys v0.4.1
+   Compiling rustls-native-certs v0.7.3
+   Compiling console v0.15.11
+   Compiling clap_builder v4.6.7
+   Compiling zopfli v0.8.4
+   Compiling cpio-archive v0.10.0
+   Compiling asn1-rs v0.6.2
+   Compiling argon2 v0.6.0
+   Compiling ssh-cipher v0.3.0
+   Compiling rsa v0.10.0-rc.18
+   Compiling apple-xar v0.20.0
+   Compiling snafu v0.8.9
+   Compiling ed25519-dalek v3.0.0
+   Compiling bcrypt-pbkdf v0.11.0
+   Compiling rasn-derive v0.20.2
+   Compiling konst v0.3.17
+   Compiling env_filter v2.0.0
+   Compiling bitvec-nom2 v0.2.1
+   Compiling toml v0.8.23
+   Compiling primeorder v0.13.6
+   Compiling ruzstd v0.7.3
+   Compiling sha3 v0.12.0
+   Compiling shake v0.1.0
+   Compiling hkdf v0.12.4
+   Compiling cookie-factory v0.3.3
+   Compiling apfs-core v0.0.0 (/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/apfs-deps/apfs-explorer/crates/apfs-core)
+   Compiling rand v0.10.3
+   Compiling cbc v0.1.2
+   Compiling des v0.8.1
+   Compiling rc2 v0.8.1
+   Compiling p384 v0.14.0
+   Compiling p256 v0.14.0
+   Compiling p521 v0.14.0
+   Compiling clap_derive v4.6.7
+   Compiling pkcs1 v0.7.5
+   Compiling num-bigint v0.4.8
+   Compiling fdeflate v0.3.7
+   Compiling lzma-rust2 v0.21.0
+   Compiling sha1 v0.11.0
+   Compiling kem v0.3.0
+   Compiling module-lattice v0.2.4
+   Compiling minicbor-derive v0.15.3
+   Compiling jni-sys-macros v0.4.1
+   Compiling filetime v0.2.29
+   Compiling plain v0.2.3
+   Compiling shell-words v1.1.1
+   Compiling jni-sys v0.3.1
+   Compiling yasna v0.5.2
+   Compiling zstd-safe v7.4.0
+   Compiling bytesize v1.3.3
+   Compiling unsafe-libyaml v0.2.11
+   Compiling bitflags v1.3.2
+   Compiling lzvn-core v0.1.3
+   Compiling utf-8 v0.7.6
+   Compiling cmpfs v0.1.0
+   Compiling serde_yaml v0.9.34+deprecated
+   Compiling tungstenite v0.24.0
+   Compiling png v0.17.16
+   Compiling zip_structs v0.2.1
+   Compiling p12 v0.6.3
+   Compiling enum_dispatch v0.3.13
+   Compiling dialoguer v0.11.0
+   Compiling goblin v0.9.3
+   Compiling jni-sys v0.4.1
+   Compiling udif v0.4.2
+   Compiling ml-kem v0.3.4
+   Compiling ssh-key v0.7.0-rc.11
+   Compiling rasn v0.20.2
+   Compiling clap v4.6.7
+   Compiling rsa v0.9.10
+   Compiling num-bigint v0.5.1
+   Compiling apfs-write v0.0.0 (/home/runner/work/Vphone-Android-/Vphone-Android-/android/build/apfs-deps/apfs-explorer/crates/apfs-write)
+   Compiling x509 v0.2.0
+   Compiling spake2 v0.4.0
+   Compiling generic-array v1.4.5
+   Compiling dashmap v6.2.1
+   Compiling apple-bundles v0.21.0
+   Compiling p256 v0.13.2
+   Compiling env_logger v0.11.11
+   Compiling russh-cryptovec v0.62.0
+   Compiling apple-flat-package v0.20.0
+   Compiling dirs v5.0.1
+   Compiling caseless v0.2.2
+   Compiling xattr v1.7.0
+   Compiling webpki-roots v0.26.11
+   Compiling russh-util v0.52.0
+   Compiling blake3 v1.8.7
+   Compiling serde_bytes v0.11.19
+   Compiling delegate v0.13.5
+   Compiling bytemuck v1.25.2
+   Compiling difference v2.0.0
+   Compiling hex-literal v1.1.0
+   Compiling md5 v0.8.1
+   Compiling glob v0.3.4
+   Compiling byteorder-lite v0.1.0
+   Compiling ash v0.38.0+1.3.281
+   Compiling image v0.25.5
+   Compiling apple-codesign v0.29.0
+   Compiling russh v0.65.1
+   Compiling russh-sftp v3.0.1
+   Compiling ureq v2.12.1
+   Compiling tar v0.4.46
+   Compiling vphone-apfs v0.1.0 (/home/runner/work/Vphone-Android-/Vphone-Android-/android/create/apfs)
+   Compiling ureq-proto v0.7.1
+   Compiling combine v4.6.9
+   Compiling constant_time_eq v0.4.2
+   Compiling vusb-common v0.1.0 (/home/runner/work/Vphone-Android-/Vphone-Android-/android/create/vusb/common)
+   Compiling cesu8 v1.1.0
+   Compiling utf8-zero v0.8.1
+   Compiling vusb-portfwd v0.1.0 (/home/runner/work/Vphone-Android-/Vphone-Android-/android/create/vusb/portfwd)
+   Compiling ureq v3.5.1
+   Compiling vphone-create-steps v0.1.0 (/home/runner/work/Vphone-Android-/Vphone-Android-/android/create/installer)
+   Compiling jni v0.21.1
+   Compiling zstd v0.13.4
+   Compiling vphone-native v0.1.0 (/home/runner/work/Vphone-Android-/Vphone-Android-/android/vphone-native)
+warning: unused import: `super::vm::VmProcess`
+ --> src/create/jni.rs:4:5
+  |
+4 | use super::vm::VmProcess;
+  |     ^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `GlobalRef` and `JClass`
+ --> src/create/jni.rs:6:20
+  |
+6 | use jni::objects::{GlobalRef, JClass, JObject, JString};
+  |                    ^^^^^^^^^  ^^^^^^
+
+warning: unused import: `JavaVM`
+ --> src/create/jni.rs:8:19
+  |
+8 | use jni::{JNIEnv, JavaVM};
+  |                   ^^^^^^
+
+warning: unused import: `OnceLock`
+  --> src/create/jni.rs:10:22
+   |
+10 | use std::sync::{Arc, OnceLock};
+   |                      ^^^^^^^^
+
+warning: function `reapply_window` is never used
+    --> src/runtime.rs:1085:15
+     |
+1085 | pub(crate) fn reapply_window() {
+     |               ^^^^^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `vphone-native` (lib) generated 5 warnings (run `cargo fix --lib -p vphone-native` to apply 4 suggestions)
+    Finished `release` profile [optimized + debuginfo] target(s) in 4m 34s
+   Compiling vphone-vm v0.1.0 (/home/runner/work/Vphone-Android-/Vphone-Android-/android/vphone-vm)
+    Finished `release` profile [optimized] target(s) in 0.15s
+
+Welcome to Gradle 9.8.2!
+
+Here are the highlights of this release:
+ - Java 27 support
+ - Maven mirror settings reuse
+ - Linked problem locations in build output
+
+For more details see https://docs.gradle.org/9.8.2/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generateDebugBuildConfig
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:processDebugNavigationResources
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:javaPreCompileDebug
+> Task :app:parseDebugLocalResources
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets
+> Task :app:generateDebugRFile
+> Task :app:generateDebugGlobalSynthetics
+> Task :app:desugarDebugFileDependencies
+> Task :app:checkDebugDuplicateClasses
+> Task :app:checkDebugAarMetadata
+> Task :app:compileDebugKotlin
+> Task :app:mergeExtDexDebug
+
+> Task :app:compileDebugKotlin
+w: file:///home/runner/work/Vphone-Android-/Vphone-Android-/android/app/src/main/kotlin/com/vphone/android/MainActivity.kt:155:9 'fun startActivityForResult(intent: Intent, requestCode: Int): Unit' is deprecated. This method has been deprecated in favor of using the Activity Result API
+      which brings increased type safety via an {@link ActivityResultContract} and the prebuilt
+      contracts for common intents available in
+      {@link androidx.activity.result.contract.ActivityResultContracts}, provides hooks for
+      testing, and allow receiving results in separate, testable classes independent from your
+      activity. Use
+      {@link #registerForActivityResult(ActivityResultContract, ActivityResultCallback)}
+      passing in a {@link StartActivityForResult} object for the {@link ActivityResultContract}.
+w: file:///home/runner/work/Vphone-Android-/Vphone-Android-/android/app/src/main/kotlin/com/vphone/android/MainActivity.kt:306:21 'fun startActivityForResult(intent: Intent, requestCode: Int): Unit' is deprecated. This method has been deprecated in favor of using the Activity Result API
+      which brings increased type safety via an {@link ActivityResultContract} and the prebuilt
+      contracts for common intents available in
+      {@link androidx.activity.result.contract.ActivityResultContracts}, provides hooks for
+      testing, and allow receiving results in separate, testable classes independent from your
+      activity. Use
+      {@link #registerForActivityResult(ActivityResultContract, ActivityResultCallback)}
+      passing in a {@link StartActivityForResult} object for the {@link ActivityResultContract}.
+w: file:///home/runner/work/Vphone-Android-/Vphone-Android-/android/app/src/main/kotlin/com/vphone/android/MainActivity.kt:740:9 'fun startActivityForResult(intent: Intent, requestCode: Int): Unit' is deprecated. This method has been deprecated in favor of using the Activity Result API
+      which brings increased type safety via an {@link ActivityResultContract} and the prebuilt
+      contracts for common intents available in
+      {@link androidx.activity.result.contract.ActivityResultContracts}, provides hooks for
+      testing, and allow receiving results in separate, testable classes independent from your
+      activity. Use
+      {@link #registerForActivityResult(ActivityResultContract, ActivityResultCallback)}
+      passing in a {@link StartActivityForResult} object for the {@link ActivityResultContract}.
+w: file:///home/runner/work/Vphone-Android-/Vphone-Android-/android/app/src/main/kotlin/com/vphone/android/MainActivity.kt:745:15 'fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?): Unit' is deprecated. This method has been deprecated in favor of using the Activity Result API
+      which brings increased type safety via an {@link ActivityResultContract} and the prebuilt
+      contracts for common intents available in
+      {@link androidx.activity.result.contract.ActivityResultContracts}, provides hooks for
+      testing, and allow receiving results in separate, testable classes independent from your
+      activity. Use
+      {@link #registerForActivityResult(ActivityResultContract, ActivityResultCallback)}
+      with the appropriate {@link ActivityResultContract} and handling the result in the
+      {@link ActivityResultCallback#onActivityResult(Object) callback}.
+w: file:///home/runner/work/Vphone-Android-/Vphone-Android-/android/app/src/main/kotlin/com/vphone/android/UsbVmSource.kt:63:42 Elvis operator (?:) always returns the left operand of non-nullable type 'String'.
+w: file:///home/runner/work/Vphone-Android-/Vphone-Android-/android/app/src/main/kotlin/com/vphone/android/ui/SettingsScreen.kt:136:29 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = ..., steps: Int = ..., onValueChangeFinished: (() -> Unit)? = ..., colors: SliderColors = ..., interactionSourc
+
+> Task :app:compileDebugJavaWithJavac
+> Task :app:compressDebugJavaRes
+> Task :app:mapDebugSourceSetPaths
+> Task :app:mergeLibDexDebug
+> Task :app:mergeDebugJavaResource
+> Task :app:compileDebugNavigationResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:mergeDebugResources
+> Task :app:mergeDebugJniLibFolders
+> Task :app:processDebugManifestForPackage
+> Task :app:mergeDebugNativeLibs
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:processDebugResources
+> Task :app:stripDebugDebugSymbols
+> Task :app:mergeReleaseJniLibFolders
+> Task :app:dexBuilderDebug
+> Task :app:generateReleaseBuildConfig
+> Task :app:checkReleaseDuplicateClasses
+> Task :app:generateReleaseResources
+> Task :app:mergeProjectDexDebug
+> Task :app:packageReleaseResources
+> Task :app:processReleaseNavigationResources
+> Task :app:javaPreCompileRelease
+> Task :app:checkReleaseAarMetadata
+> Task :app:parseReleaseLocalResources
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:compileReleaseNavigationResources
+> Task :app:generateReleaseRFile
+> Task :app:mergeReleaseNativeLibs
+> Task :app:mergeReleaseResources
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease
+> Task :app:processReleaseMainManifest
+> Task :app:processReleaseManifest
+> Task :app:processReleaseManifestForPackage
+> Task :app:processReleaseResources
+> Task :app:desugarReleaseFileDependencies
+> Task :app:mergeReleaseStartupProfile
+> Task :app:stripReleaseDebugSymbols
+
+> Task :app:compileReleaseKotlin
+w: file:///home/runner/work/Vphone-Android-/Vphone-Android-/android/app/src/main/kotlin/com/vphone/android/MainActivity.kt:155:9 'fun startActivityForResult(intent: Intent, requestCode: Int): Unit' is deprecated. This method has been deprecated in favor of using the Activity Result API
+      which brings increased type safety via an {@link ActivityResultContract} and the prebuilt
+      contracts for common intents available in
+      {@link androidx.activity.result.contract.ActivityResultContracts}, provides hooks for
+      testing, and allow receiving results in separate, testable classes independent from your
+      activity. Use
+      {@link #registerForActivityResult(ActivityResultContract, ActivityResultCallback)}
+      passing in a {@link StartActivityForResult} object for the {@link ActivityResultContract}.
+w: file:///home/runner/work/Vphone-Android-/Vphone-Android-/android/app/src/main/kotlin/com/vphone/android/MainActivity.kt:306:21 'fun startActivityForResult(intent: Intent, requestCode: Int): Unit' is deprecated. This method has been deprecated in favor of using the Activity Result API
+      which brings increased type safety via an {@link ActivityResultContract} and the prebuilt
+      contracts for common intents available in
+      {@link androidx.activity.result.contract.ActivityResultContracts}, provides hooks for
+      testing, and allow receiving results in separate, testable classes independent from your
+      activity. Use
+      {@link #registerForActivityResult(ActivityResultContract, ActivityResultCallback)}
+      passing in a {@link StartActivityForResult} object for the {@link ActivityResultContract}.
+w: file:///home/runner/work/Vphone-Android-/Vphone-Android-/android/app/src/main/kotlin/com/vphone/android/MainActivity.kt:740:9 'fun startActivityForResult(intent: Intent, requestCode: Int): Unit' is deprecated. This method has been deprecated in favor of using the Activity Result API
+      which brings increased type safety via an {@link ActivityResultContract} and the prebuilt
+      contracts for common intents available in
+      {@link androidx.activity.result.contract.ActivityResultContracts}, provides hooks for
+      testing, and allow receiving results in separate, testable classes independent from your
+      activity. Use
+      {@link #registerForActivityResult(ActivityResultContract, ActivityResultCallback)}
+      passing in a {@link StartActivityForResult} object for the {@link ActivityResultContract}.
+w: file:///home/runner/work/Vphone-Android-/Vphone-Android-/android/app/src/main/kotlin/com/vphone/android/MainActivity.kt:745:15 'fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?): Unit' is deprecated. This method has been deprecated in favor of using the Activity Result API
+      which brings increased type safety via an {@link ActivityResultContract} and the prebuilt
+      contracts for common intents available in
+      {@link androidx.activity.result.contract.ActivityResultContracts}, provides hooks for
+      testing, and allow receiving results in separate, testable classes independent from your
+      activity. Use
+      {@link #registerForActivityResult(ActivityResultContract, ActivityResultCallback)}
+      with the appropriate {@link ActivityResultContract} and handling the result in the
+      {@link ActivityResultCallback#onActivityResult(Object) callback}.
+w: file:///home/runner/work/Vphone-Android-/Vphone-Android-/android/app/src/main/kotlin/com/vphone/android/UsbVmSource.kt:63:42 Elvis operator (?:) always returns the left operand of non-nullable type 'String'.
+w: file:///home/runner/work/Vphone-Android-/Vphone-Android-/android/app/src/main/kotlin/com/vphone/android/ui/SettingsScreen.kt:136:29 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = ..., steps: Int = ..., onValueChangeFinished: (() -> Unit)? = ..., colors: SliderColors = ..., interactionSourc
+
+> Task :app:packageDebug
+> Task :app:extractReleaseNativeSymbolTables
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:mergeExtDexRelease
+> Task :app:compileReleaseJavaWithJavac
+> Task :app:dexBuilderRelease
+> Task :app:mergeReleaseArtProfile
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseGlobalSynthetics
+> Task :app:mergeReleaseAssets
+> Task :app:compressReleaseAssets
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:compressReleaseJavaRes
+> Task :app:mergeReleaseJavaResource
+> Task :app:collectReleaseDependencies
+> Task :app:sdkReleaseDependencyData
+> Task :app:validateSigningRelease
+> Task :app:writeReleaseAppMetadata
+> Task :app:writeReleaseSigningConfigVersions
+> Task :app:optimizeReleaseResources
+> Task :app:mergeDexRelease
+> Task :app:compileReleaseArtProfile
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:assembleRelease
+
+[Incubating] Problems report is available at: file:///home/runner/work/Vphone-Android-/Vphone-Android-/android/build/gradle/vphone-android/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 2m 55s
+83 actionable tasks: 83 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
+-rw-r--r-- 1 runner runner 110110198 Dec 16 02:35 /home/runner/work/Vphone-Android-/Vphone-Android-/android/build/out/VPhone-Android-debug.apk
+-rw-r--r-- 1 runner runner  96472104 Dec 16 02:35 /home/runner/work/Vphone-Android-/Vphone-Android-/android/build/out/VPhone-Android.apk
+== apk-2-package: kode 0, 463 detik

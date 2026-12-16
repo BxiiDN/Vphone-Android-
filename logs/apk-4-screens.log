@@ -1,0 +1,91 @@
+$ android/scripts/ui-screenshots.sh
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugBuildConfig UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:processDebugNavigationResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:generateDebugRFile UP-TO-DATE
+> Task :app:compileDebugKotlin UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:compileDebugJavaWithJavac UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:compressDebugJavaRes UP-TO-DATE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:javaPreCompileDebugUnitTest
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:mergeDebugAssets UP-TO-DATE
+> Task :app:packageDebugUnitTestForUnitTest
+> Task :app:mergeDebugUnitTestManifest
+> Task :app:processDebugUnitTestManifest
+
+> Task :app:compileDebugUnitTestKotlin
+w: file:///home/runner/work/Vphone-Android-/Vphone-Android-/android/app/src/test/kotlin/com/vphone/android/ScreenshotTest.kt:91:19 'fun <reified A : ComponentActivity> createAndroidComposeRule(effectContext: CoroutineContext = ...): AndroidComposeTestRule<ActivityScenarioRule<A>, A>' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createAndroidComposeRule` instead. The v2 APIs use StandardT
+
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:compressDebugUnitTestJavaRes
+> Task :app:extractDebugUnitTestJavaRes
+> Task :app:generateDebugUnitTestConfig
+> Task :app:testDebugUnitTest
+
+[Incubating] Problems report is available at: file:///home/runner/work/Vphone-Android-/Vphone-Android-/android/build/gradle/vphone-android/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 1m 9s
+32 actionable tasks: 11 executed, 21 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
+create-pick-dark.png
+create-pick-light.png
+create-pick-tablet-dark.png
+create-progress-dark.png
+create-progress-light.png
+create-progress-tablet-dark.png
+create-progress-tablet-portrait-dark.png
+diagnostics-dark.png
+diagnostics-light.png
+error-dialog-dark.png
+error-dialog-light.png
+storage-dark.png
+storage-light.png
+transfer-card-dark.png
+transfer-card-light.png
+update-card-available-dark.png
+update-card-available-light.png
+update-card-downloading-dark.png
+update-card-downloading-light.png
+update-card-failed-dark.png
+update-card-failed-light.png
+vm-bottom-bar-dark.png
+vm-controls-menu-dark.png
+vm-end-panel-dark.png
+vm-list-add-menu-dark.png
+vm-list-add-menu-light.png
+vm-list-dark.png
+vm-list-empty-dark.png
+vm-list-empty-light.png
+vm-list-failure-dark.png
+vm-list-failure-light.png
+vm-list-light.png
+vm-list-tablet-dark.png
+vm-list-tablet-light.png
+vm-list-transfer-dark.png
+vm-list-transfer-light.png
+vm-log-dark.png
+vm-log-light.png
+vm-settings-dark.png
+vm-settings-light.png
+vm-settings-tablet-dark.png
+== apk-4-screens: kode 0, 70 detik

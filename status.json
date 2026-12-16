@@ -1,0 +1,17 @@
+{
+  "commit": "d5841210b73ccec29046245ee1074bb1b0fac05dea97ced1be1dfcf98c4f8063",
+  "run": "49699080366",
+  "jobs": {
+    "tests": "success",
+    "tests-arm64": "success",
+    "engine": "success",
+    "turnip": "success",
+    "create": "success",
+    "apk": "success",
+    "publish": "success"
+  },
+  "apk": {
+    "version": "0.8.5",
+    "signed": "true"
+  }
+}

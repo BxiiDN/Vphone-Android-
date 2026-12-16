@@ -1,0 +1,240 @@
+$ android/scripts/build-reims.sh
+info: syncing channel updates for nightly-2026-11-03-x86_64-unknown-linux-gnu
+info: latest update on 2026-11-03 for version 1.101.0-nightly (1c3a65069 2026-11-02)
+info: downloading 7 components
+warn: the missing active toolchain `nightly-2026-11-03-x86_64-unknown-linux-gnu` has been auto-installed
+warn: auto-installation is deprecated for most `rustup` commands
+warn: scripts relying on this behavior in `rustup` may stop working in the future
+warn: to install the active toolchain, use `rustup install` instead
+warn: see <https://github.com/rust-lang/rustup/issues/4836> for more info
+info: downloading component rust-std
+warning: unused workspace dependency `proptest`
+   --> Cargo.toml:102:1
+    |
+102 | proptest = "1.7"
+    | ^^^^^^^^
+    |
+    = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `proptest`
+warning: workspace (manifest) generated 1 warning
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded block-buffer v0.12.1
+  Downloaded equivalent v1.0.3
+  Downloaded time-core v0.1.9
+  Downloaded parking_lot v0.12.5
+  Downloaded smallvec v1.16.2
+  Downloaded unicode-ident v1.0.26
+  Downloaded deranged v0.5.9
+  Downloaded indexmap v2.14.2
+  Downloaded quick-xml v0.42.0
+  Downloaded ash v0.38.0+1.3.281
+  Downloaded serde_core v1.0.229
+  Downloaded bitflags v2.13.2
+  Downloaded scopeguard v1.2.0
+  Downloaded cc v1.5.1
+  Downloaded syn v3.0.6
+  Downloaded powerfmt v0.2.1
+  Downloaded rpkg-config v0.1.2
+  Downloaded base64 v0.23.1
+  Downloaded cpufeatures v0.3.1
+  Downloaded digest v0.10.7
+  Downloaded itoa v1.0.18
+  Downloaded tikv-jemallocator v0.7.0
+  Downloaded version_check v0.9.5
+  Downloaded cpufeatures v0.2.17
+  Downloaded digest v0.11.3
+  Downloaded lock_api v0.4.14
+  Downloaded zmij v1.0.23
+  Downloaded num-conv v0.2.2
+  Downloaded quote v1.0.47
+  Downloaded block-buffer v0.10.4
+  Downloaded crypto-common v0.1.7
+  Downloaded generic-array v0.14.7
+  Downloaded sha2 v0.11.1
+  Downloaded thiserror-impl v2.0.21
+  Downloaded cfg-if v1.0.5
+  Downloaded crypto-common v0.2.2
+  Downloaded plist v1.10.3
+  Downloaded sha2 v0.10.9
+  Downloaded shlex v2.0.1
+  Downloaded thiserror v2.0.21
+  Downloaded time-macros v0.2.32
+  Downloaded cmake v0.1.58
+  Downloaded libloading v0.8.9
+  Downloaded parking_lot_core v0.9.12
+  Downloaded proc-macro2 v1.0.107
+  Downloaded hybrid-array v0.4.15
+  Downloaded find-msvc-tools v0.1.14
+  Downloaded log v0.4.34
+  Downloaded zerocopy-derive v0.8.58
+  Downloaded memchr v2.8.3
+  Downloaded typenum v1.20.1
+  Downloaded serde_json v1.0.151
+  Downloaded hashbrown v0.17.1
+  Downloaded time v0.3.55
+  Downloaded syn v2.0.119
+  Downloaded zerocopy v0.8.58
+  Downloaded sdl3-sys v0.7.2+SDL-3.4.18
+  Downloaded tikv-jemalloc-sys v0.7.1+5.3.1-0-g81034ce1f1373e37dc865038e1bc8eeecf559ce8
+  Downloaded libc v0.2.189
+  Downloaded sdl3-src v3.4.18
+   Compiling libc v0.2.189
+   Compiling typenum v1.20.1
+   Compiling version_check v0.9.5
+   Compiling cfg-if v1.0.5
+   Compiling proc-macro2 v1.0.107
+   Compiling generic-array v0.14.7
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.26
+   Compiling memchr v2.8.3
+   Compiling hybrid-array v0.4.15
+   Compiling parking_lot_core v0.9.12
+   Compiling scopeguard v1.2.0
+   Compiling smallvec v1.16.2
+   Compiling lock_api v0.4.14
+   Compiling block-buffer v0.12.1
+   Compiling crypto-common v0.2.2
+   Compiling parking_lot v0.12.5
+   Compiling cpufeatures v0.3.1
+   Compiling serde_core v1.0.229
+   Compiling digest v0.11.3
+   Compiling zmij v1.0.23
+   Compiling ash v0.38.0+1.3.281
+   Compiling log v0.4.34
+   Compiling sha2 v0.11.1
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling syn v2.0.119
+   Compiling libloading v0.8.9
+   Compiling zerocopy v0.8.58
+   Compiling serde_json v1.0.151
+   Compiling metal2vulkan v0.2.0 (/home/runner/work/Vphone-Android-/Vphone-Android-/metal2vulkan/crates/metal2vulkan)
+   Compiling digest v0.10.7
+   Compiling syn v3.0.6
+   Compiling deranged v0.5.9
+   Compiling zerocopy-derive v0.8.58
+   Compiling thiserror v2.0.21
+   Compiling time-core v0.1.9
+   Compiling hashbrown v0.17.1
+   Compiling itoa v1.0.18
+   Compiling num-conv v0.2.2
+   Compiling equivalent v1.0.3
+   Compiling powerfmt v0.2.1
+   Compiling cpufeatures v0.2.17
+   Compiling sha2 v0.10.9
+   Compiling time v0.3.55
+   Compiling indexmap v2.14.2
+   Compiling thiserror-impl v2.0.21
+   Compiling metal2vulkan-air v0.2.0 (/home/runner/work/Vphone-Android-/Vphone-Android-/metal2vulkan/crates/metal2vulkan-air)
+   Compiling quick-xml v0.42.0
+   Compiling base64 v0.23.1
+   Compiling reims-vgpu-vulkan v0.1.0 (/home/runner/work/Vphone-Android-/Vphone-Android-/reims-vgpu/crates/reims-vgpu-vulkan)
+   Compiling plist v1.10.3
+   Compiling bitflags v2.13.2
+   Compiling reims-vgpu-core v0.1.0 (/home/runner/work/Vphone-Android-/Vphone-Android-/reims-vgpu/crates/reims-vgpu-core)
+   Compiling reims-vgpu-video-core v0.1.0 (/home/runner/work/Vphone-Android-/Vphone-Android-/reims-vgpu/crates/reims-vgpu-video-core)
+   Compiling reims-vgpu-window v0.1.0 (/home/runner/work/Vphone-Android-/Vphone-Android-/reims-vgpu/crates/reims-vgpu-window)
+   Compiling reims-graphics v0.1.0 (/home/runner/work/Vphone-Android-/Vphone-Android-/reims-vgpu/crates/reims-graphics)
+   Compiling reims-vgpu-video-codec v0.1.0 (/home/runner/work/Vphone-Android-/Vphone-Android-/reims-vgpu/crates/reims-vgpu-video-codec)
+   Compiling reims-vgpu-video-vulkan v0.1.0 (/home/runner/work/Vphone-Android-/Vphone-Android-/reims-vgpu/crates/reims-vgpu-video-vulkan)
+   Compiling metal2vulkan-runtime v0.2.0 (/home/runner/work/Vphone-Android-/Vphone-Android-/metal2vulkan/crates/metal2vulkan-runtime)
+warning: function `permitted` is never used
+    --> /home/runner/work/Vphone-Android-/Vphone-Android-/metal2vulkan/crates/metal2vulkan-runtime/src/host_memory.rs:1247:15
+     |
+1247 | pub(super) fn permitted(
+     |               ^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `copies as copies_guest_ram`, `copy_from_host_ram`, `copy_to_host_ram`, and `ram_over`
+  --> crates/reims-vgpu-vulkan/src/os/linux.rs:34:5
+   |
+34 |     copies as copies_guest_ram, copy_from_host_ram, copy_to_host_ram, ram_over,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^  ^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `ranges` is never read
+  --> crates/reims-vgpu-vulkan/src/os/linux/host_ram.rs:47:5
+   |
+42 | pub(crate) struct LeasedRam {
+   |                   --------- field in this struct
+...
+47 |     ranges: Vec<(u64, u64)>,
+   |     ^^^^^^
+   |
+   = note: `LeasedRam` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `holds` is never used
+  --> crates/reims-vgpu-vulkan/src/os/linux/host_ram.rs:53:8
+   |
+51 | impl LeasedRam {
+   | -------------- method in this implementation
+52 |     /// Whether `run`, host addresses, lies in one of its ranges.
+53 |     fn holds(&self, run: &Range<u64>) -> bool {
+   |        ^^^^^
+
+warning: function `live_leases` is never used
+   --> crates/reims-vgpu-vulkan/src/os/linux/host_ram.rs:168:4
+    |
+168 | fn live_leases() -> Vec<Arc<LeasedRam>> {
+    |    ^^^^^^^^^^^
+
+warning: function `copies` is never used
+   --> crates/reims-vgpu-vulkan/src/os/linux/host_ram.rs:175:15
+    |
+175 | pub(crate) fn copies(device: &rt::Device) -> bool {
+    |               ^^^^^^
+
+warning: function `ram_over` is never used
+   --> crates/reims-vgpu-vulkan/src/os/linux/host_ram.rs:182:15
+    |
+182 | pub(crate) fn ram_over(device: &rt::Device, runs: &[Range<u64>]) -> Option<Arc<rt::HostRam>> {
+    |               ^^^^^^^^
+
+warning: struct `RunsCopyRefused` is never constructed
+   --> crates/reims-vgpu-vulkan/src/os/linux/host_ram.rs:193:19
+    |
+193 | pub(crate) struct RunsCopyRefused;
+    |                   ^^^^^^^^^^^^^^^
+
+warning: function `copy_from_host_ram` is never used
+   --> crates/reims-vgpu-vulkan/src/os/linux/host_ram.rs:197:15
+    |
+197 | pub(crate) fn copy_from_host_ram(
+    |               ^^^^^^^^^^^^^^^^^^
+
+warning: function `refused` is never used
+   --> crates/reims-vgpu-vulkan/src/os/linux/host_ram.rs:208:4
+    |
+208 | fn refused(error: rt::Error) -> RunsCopyRefused {
+    |    ^^^^^^^
+
+warning: function `copy_to_host_ram` is never used
+   --> crates/reims-vgpu-vulkan/src/os/linux/host_ram.rs:215:15
+    |
+215 | pub(crate) fn copy_to_host_ram(
+    |               ^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> crates/reims-vgpu-vulkan/src/perf_counts.rs:52:5
+   |
+52 |     pub shadow_texels_back: u64,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: requested on the command line with `-W missing-docs`
+
+warning: `reims-vgpu-vulkan` (lib) generated 11 warnings (run `cargo fix --lib -p reims-vgpu-vulkan` to apply 1 suggestion)
+   Compiling reims-vgpu v0.1.0 (/home/runner/work/Vphone-Android-/Vphone-Android-/reims-vgpu/crates/reims-vgpu)
+warning: `metal2vulkan-runtime` (lib) generated 1 warning
+   Compiling reims-vgpu-c v0.1.0 (/home/runner/work/Vphone-Android-/Vphone-Android-/reims-vgpu/crates/reims-vgpu-c)
+note: link against the following native artifacts when linking against this static library. The order and any duplication can be significant on some platforms
+
+note: native-static-libs: -landroid -ldl -llog -lunwind -ldl -lm -lc
+
+    Finished `release` profile [optimized + debuginfo] target(s) in 6m 00s
+reims-vgpu dist: /home/runner/work/Vphone-Android-/Vphone-Android-/android/build/out/reims-dist (Libs.private: -landroid -ldl -llog -lunwind -ldl -lm -lc -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384)
+-rw-r--r-- 1 runner runner 1117722058 Dec 16 02:21 /home/runner/work/Vphone-Android-/Vphone-Android-/android/build/out/reims-dist/lib/libreims_vgpu.a
+== engine-3-reims: kode 0, 381 detik

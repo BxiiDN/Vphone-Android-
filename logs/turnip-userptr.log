@@ -1,0 +1,4 @@
+$ android/scripts/test-turnip-userptr.sh
+userptr_thread_test: ok
+userptr_thread_test: ok
+== turnip-userptr: kode 0, 1 detik
