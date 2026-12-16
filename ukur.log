@@ -1,0 +1,70 @@
+kernel 43368448
+slide 0x2bee4000 segmen ['__TEXT', '__PRELINK_TEXT', '__DATA_CONST', '__DATA_SPTM', '__TEXT_EXEC', '__TEXT_BOOT_EXEC', '__PRELINK_INFO', '__DATA', '__LINKEDIT']
+
+== 0xfffffe00353e1324 foff 0x24f9324 fungsi 0x24f9324 ukuran 0x24
+   panggilan: bl 0xfffffe00094fd320
+      +28 '%s:%d Assertion failed: %s'
+
+== 0xfffffe0034d1a228 foff 0x1e32228 fungsi 0x1e32228 ukuran 0xb8
+   panggilan: bl 0xfffffe0008e36224
+     +160 'serial_console.c'
+     +176 'Bad cons_ops_index: %d @%s:%d'
+
+== 0xfffffe0034c059d8 foff 0x1d1d9d8 fungsi 0x1d1d9b0 ukuran 0xec
+   panggilan: bl 0xfffffe0008d219d4
+
+== 0xfffffe0034c046b8 foff 0x1d1c6b8 fungsi 0x1d1c624 ukuran 0x10b8
+   panggilan: blraa 0xfffffe0008d206b4
+       +4 '0123456789abcdef0123456789ABCDEF'
+      -36 '0123456789abcdef0123456789ABCDEF'
+     +864 '0123456789abcdef'
+    +1516 '0123456789abcdef0123456789ABCDEF'
+    +2012 '0123456789abcdef0123456789ABCDEF'
+    +2088 '0123456789abcdef0123456789ABCDEF'
+    +2208 '0123456789abcdef'
+    +2348 '0123456789abcdef0123456789ABCDEF'
+    +2404 '0123456789abcdef0123456789ABCDEF'
+    +2620 '0123456789abcdef'
+    +2748 '0123456789abcdef0123456789ABCDEF'
+    +2920 '0123456789abcdef0123456789ABCDEF'
+    +2944 '0123456789abcdef0123456789ABCDEF'
+    +3052 '0123456789abcdef0123456789ABCDEF'
+
+== 0xfffffe00353e13ec foff 0x24f93ec fungsi 0x24f93ec ukuran 0x4c
+   panggilan: bl 0xfffffe00094fd3e8
+
+== 0xfffffe00353efad4 foff 0x2507ad4 fungsi 0x2507a0c ukuran 0x150
+   panggilan: bl 0xfffffe000950bad0
+      -16 'userspace panic: %s'
+
+== 0xfffffe00350cb0c8 foff 0x21e30c8 fungsi 0x21e2b14 ukuran 0x5e4
+   panggilan: bl 0xfffffe00091e70c4
+      +24 'kern_shutdown.c'
+      +40 'system_shutdown cluster_push_err failed with ENOSPC %d times\n @%s:%d'
+     -152 'if_down_all'
+     -312 'bufferclean'
+     -460 'vfs_unmountall'
+     -568 'proc_shutdown'
+     -688 'vfs_unmountall'
+     -816 'shutdown.trace'
+     -880 '/var/log/shutdown/shutdown.trace'
+    -1028 'proc_shutdown'
+
+== 0xfffffe00350fadfc foff 0x2212dfc fungsi 0x2212d0c ukuran 0x160
+   panggilan: bl 0xfffffe0009216df8
+      +72 'user space RB_PANIC message copyin failed'
+
+== 0xfffffe00352212b0 foff 0x23392b0 fungsi 0x2338ff0 ukuran 0x3bc
+   panggilan: blraa 0xfffffe000933d2ac
+
+== 0xfffffe0034d51ce0 foff 0x1e69ce0 fungsi 0x1e69bac ukuran 0x164
+   panggilan: cbz 0xfffffe0008e6dcdc
+
+== 0xfffffe0034bdfce8 foff 0x1cf7ce8 fungsi 0x1cf7884 ukuran 0x46c
+   panggilan: b 0xfffffe0008cfbce4
+      -40 '%s: debug exceptions enabled in kernel mode @%s:%d'
+      -56 'ml_set_interrupts_enabled_with_debug'
+      -64 'machine_routines_common.c'
+     -360 '/var/log/panic.trace'
+     -992 'Kernel panicked very early before serial init, spinning forever...\n'
+    -1004 'panic: %s\n'
