@@ -17,7 +17,7 @@ jobs:
       - name: Ukur
         run: |
           set -o pipefail
-          { sudo apt-get update -q && sudo apt-get install -qy liblzfse-dev libarchive-dev libssl-dev liblzma-dev zlib1g-dev pkg-config && android/ci/setup.sh swift; } 2>&1 | tail -5
+          { sudo apt-get update -q && sudo apt-get install -qy liblzfse-dev libarchive-dev libssl-dev liblzma-dev zlib1g-dev pkg-config; } 2>&1 | tail -5
           android/ukur/ukur.sh 2>&1 | tee /tmp/ukur.log
       - name: Hasil
         if: always()
