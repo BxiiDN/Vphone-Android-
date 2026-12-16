@@ -1,0 +1,93 @@
+VPHONE_CLOCK_DIV=n: jam guest (QEMU_CLOCK_VIRTUAL) berjalan 1/n kecepatan jam tablet.
+
+Dipakai saat penyiapan iOS di CPU yang lambat: semua batas waktu iOS (migrasi data, GPU, peluncuran)
+ikut lebih panjang n kali. Batas tunggu timer dikembalikan dalam waktu tablet, supaya loop utama
+tidak bangun terlalu cepat. Tanpa variabelnya perilaku tidak berubah.
+
+diff --git a/include/qemu/timer.h b/include/qemu/timer.h
+--- a/include/qemu/timer.h
++++ b/include/qemu/timer.h
+@@ -805,6 +805,17 @@
+  * Low level clock functions
+  */
+ 
++/**
++ * vphone_clock_div:
++ *
++ * VPHONE_CLOCK_DIV=n (1 to 16, default 1): the guest's clock, QEMU_CLOCK_VIRTUAL,
++ * runs at 1/n of the host's. Everything the guest times with it (the generic
++ * timer and its counters, the devices' timers) slows down together, so a guest
++ * whose emulated CPUs are too slow for its own time limits gets n times as
++ * long for each. Read once, before the first use of the clock.
++ */
++int vphone_clock_div(void);
++
+ /* get host real time in nanosecond */
+ static inline int64_t get_clock_realtime(void)
+ {
+diff --git a/util/qemu-timer.c b/util/qemu-timer.c
+--- a/util/qemu-timer.c
++++ b/util/qemu-timer.c
+@@ -205,6 +205,32 @@
+         main_loop_tlg.tl[type]);
+ }
+ 
++int vphone_clock_div(void)
++{
++    static int div;
++    int d = qatomic_read(&div);
++
++    if (unlikely(!d)) {
++        const char *e = getenv("VPHONE_CLOCK_DIV");
++
++        d = e ? atoi(e) : 1;
++        d = d < 1 ? 1 : MIN(d, 16);
++        qatomic_set(&div, d);
++    }
++    return d;
++}
++
++/* The host's time until `delta` of the clock has passed. */
++static int64_t vphone_host_delta(QEMUClockType type, int64_t delta)
++{
++    int d = vphone_clock_div();
++
++    if (d == 1 || (type != QEMU_CLOCK_VIRTUAL && type != QEMU_CLOCK_VIRTUAL_RT)) {
++        return delta;
++    }
++    return delta > INT64_MAX / d ? INT64_MAX : delta * d;
++}
++
+ /*
+  * As above, but return -1 for no deadline, and do not cap to 2^32
+  * as we know the result is always positive.
+@@ -240,7 +266,7 @@
+         return 0;
+     }
+ 
+-    return delta;
++    return vphone_host_delta(timer_list->clock->type, delta);
+ }
+ 
+ /* Calculate the soonest deadline across all timerlists attached
+diff --git a/system/cpu-timers.c b/system/cpu-timers.c
+--- a/system/cpu-timers.c
++++ b/system/cpu-timers.c
+@@ -77,7 +77,7 @@
+ 
+     time = timers_state.cpu_clock_offset;
+     if (timers_state.cpu_ticks_enabled) {
+-        time += get_clock();
++        time += get_clock() / vphone_clock_div();
+     }
+ 
+     return time;
+@@ -110,7 +110,7 @@
+                        &timers_state.vm_clock_lock);
+     if (!timers_state.cpu_ticks_enabled) {
+         timers_state.cpu_ticks_offset -= cpu_get_host_ticks();
+-        timers_state.cpu_clock_offset -= get_clock();
++        timers_state.cpu_clock_offset -= get_clock() / vphone_clock_div();
+         timers_state.cpu_ticks_enabled = 1;
+     }
+     seqlock_write_unlock(&timers_state.vm_clock_seqlock,

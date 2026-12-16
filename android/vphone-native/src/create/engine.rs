@@ -225,6 +225,8 @@ pub struct Engine {
     phase_started: Mutex<Option<active::ActiveInstant>>,
     /// The vCPU samples since the first boot's last load line.
     vcpu_window: Mutex<VcpuWindow>,
+    /// How many of the GPU device's lines this boot's log has.
+    gpu_lines: std::sync::atomic::AtomicUsize,
 }
 
 /// A log being followed into the step's log, with what marks its lines there.
@@ -232,6 +234,11 @@ struct Followed {
     mirror: Mirror,
     prefix: &'static str,
 }
+
+/// Marks the GPU device's and QEMU's own messages (stderr) in the step's log.
+const GPU_PREFIX: &str = "[gpu] ";
+/// How many of them a boot's log takes; the last ones are in its failure's report either way.
+const GPU_LINES: usize = 3000;
 
 /// In the error of a helper that was killed from outside the app ([`Engine::run_lib`]).
 pub const ENDED_BY_ANDROID: &str = "ended by Android";
@@ -287,6 +294,7 @@ impl Engine {
             usb: Mutex::new(Vec::new()),
             pause: Mutex::new(false),
             mirror: Mutex::new(Vec::new()),
+            gpu_lines: Default::default(),
             restore_rate: Mutex::new(mirror::RestoreRate::new()),
             followed_paths: Mutex::new(Vec::new()),
             vm_held,
@@ -502,6 +510,14 @@ impl Engine {
         for followed in guard.iter_mut() {
             for line in followed.mirror.drain() {
                 if followed.prefix == "[qemu] " && mirror::is_qemu_noise(&line) {
+                    continue;
+                }
+                if followed.prefix == GPU_PREFIX {
+                    match self.gpu_lines.fetch_add(1, Ordering::SeqCst).cmp(&GPU_LINES) {
+                        std::cmp::Ordering::Less => self.append_log(&format!("{GPU_PREFIX}{line}")),
+                        std::cmp::Ordering::Equal => self.append_log("[gpu] (more messages than this log takes)"),
+                        std::cmp::Ordering::Greater => {}
+                    }
                     continue;
                 }
                 if followed.prefix.is_empty() {
@@ -832,7 +848,27 @@ impl Engine {
     fn stop_stalled(&self, facts: String) {
         self.append_log("[vm] the VM has stalled:");
         self.append_log(&facts);
+        self.append_gpu_tail();
         self.sup.stop_stalled(facts);
+    }
+
+    /// The GPU device's last messages, where a report's copy of this log ends.
+    fn append_gpu_tail(&self) {
+        let tail = crate::runtime::log_tail(&self.sup.serial_log().with_file_name("stderr.log").to_string_lossy(), 5000);
+        if !tail.trim().is_empty() {
+            self.append_log("[gpu] the last messages:");
+            tail.trim().lines().for_each(|l| self.append_log(&format!("{GPU_PREFIX}{l}")));
+        }
+    }
+
+    /// Fails the running boot when the guest's kernel has panicked, by the reason it printed.
+    fn stop_panicked(&self, reason: &str) {
+        // The panic's last lines reach the step's log before the VM goes.
+        self.pump_mirror();
+        self.append_log("[vm] the guest's kernel panicked, and the VM was stopped:");
+        self.append_log(reason);
+        self.append_gpu_tail();
+        self.sup.stop_stalled(format!("iOS stopped itself with a kernel panic:\n{reason}"));
     }
 
     /// A boot with the display failed; later boots of this VM go without one, and why.
@@ -959,6 +995,7 @@ struct Sampler {
     watch: vitals::Watch,
     last_proc: Option<vitals::ProcStats>,
     was_alive: bool,
+    panic: super::vm::panic::PanicWatch,
     /// Ticks per second of `/proc/*/stat`'s CPU times.
     hz: u64,
     vcpus: u32,
@@ -973,6 +1010,7 @@ impl Sampler {
             watch: vitals::Watch::new(Instant::now()),
             last_proc: None,
             was_alive: false,
+            panic: Default::default(),
             hz,
             vcpus: super::vm::create_config().vcpus,
         }
@@ -1051,6 +1089,13 @@ impl Sampler {
                     }
                 }
             }
+            // A restore's own tool follows that boot; the first boot has nobody else to notice.
+            if e.snapshot().step == FIRST_BOOT_STEP {
+                if let Some(reason) = self.panic.look(&e.sup.serial_log(), now) {
+                    e.stop_panicked(&reason);
+                    return;
+                }
+            }
             if let Some(still) = self.watch.stalled_for(vitals::STALL_LIMIT) {
                 let last = crate::runtime::log_tail(&e.sup.serial_log().to_string_lossy(), 1500);
                 let facts = self.watch.describe_stall(still, &out.usb_stage, &last);
@@ -1089,7 +1134,20 @@ impl Host for Engine {
         let threads = Followed { mirror: Mirror::from_start(&run.join(super::vm::THREADS_LOG)), prefix: "[vm] " };
         // Started over by each boot's QEMU, which has it open by now.
         let qemu = Followed { mirror: Mirror::from_start(&run.join(QEMU_LOG)), prefix: "[qemu] " };
-        *self.mirror.lock().unwrap() = vec![guest, usb, threads, qemu, mux];
+        let mut all = vec![guest, usb, threads, qemu, mux];
+        if matches!(kind, VmKind::FirstBoot { .. }) {
+            // What the GPU said in the boot this one follows: the versions before 0.8.5 kept it
+            // out of every log.
+            let before = crate::runtime::log_tail(&run.join("stderr.previous.log").to_string_lossy(), 12 * 1024);
+            if !before.trim().is_empty() {
+                self.append_log("[gpu] the end of the previous boot's messages:");
+                before.trim().lines().for_each(|l| self.append_log(&format!("[gpu] (previous) {l}")));
+                self.append_log("[gpu] this boot:");
+            }
+            all.push(Followed { mirror: Mirror::from_start(&run.join("stderr.log")), prefix: GPU_PREFIX });
+        }
+        self.gpu_lines.store(0, Ordering::SeqCst);
+        *self.mirror.lock().unwrap() = all;
         Ok(())
     }
     fn stop_vm(&self, _vm: &Path) -> Result<(), String> {

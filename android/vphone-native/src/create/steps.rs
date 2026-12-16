@@ -463,6 +463,11 @@ fn cfw(e: &Arc<Engine>) -> Result<(), String> {
     outcome(e, installer::cfw(&params)).map(drop)
 }
 
+/// The panic iOS's migration makes when one of its plugins takes longer than it is given.
+const MIGRATION_PANIC: &str = "userspace panic: datamigrator";
+/// How many boots the migration gets in one run of the step.
+const MIGRATION_RETRIES: u32 = 4;
+
 fn first_boot(e: &Arc<Engine>) -> Result<(), String> {
     e.status(true, |s| s.message = "First boot: iOS migrates its data".into());
     let params = installer::FirstBoot {
@@ -477,7 +482,21 @@ fn first_boot(e: &Arc<Engine>) -> Result<(), String> {
     } else {
         "background daemons: all kept on, as chosen"
     });
-    outcome(e, installer::first_boot(&params))?;
+    // iOS's migration keeps what it has finished, so a start after it ran out of time goes on
+    // from there: with more done, less is left to take too long.
+    for left in (0..MIGRATION_RETRIES).rev() {
+        match outcome(e, installer::first_boot(&params)) {
+            Err(m) if m.contains(MIGRATION_PANIC) && left > 0 => {
+                e.append_log(&format!("iOS's data migration ran out of its own time; starting iOS again to go on with it ({left} more after this one)"));
+                e.status(true, |s| s.message = "First boot again: iOS goes on with its data migration".into());
+                e.sup.stop()?;
+            }
+            other => {
+                other?;
+                break;
+            }
+        }
+    }
     // The VM leaves through a clean shutdown; the person launches it in the app's VM screen.
     e.status(true, |s| s.message = "Shutting the VM down cleanly".into());
     let _ = e.vphoned_rpc("system.shutdown", json!({"force": true}), Duration::from_secs(60));

@@ -24,6 +24,7 @@ pub use vphone_create_steps::host::VmKind;
 
 pub mod diag;
 pub mod display;
+pub mod panic;
 pub mod vitals;
 
 const TAG: &str = "vphone-create";
@@ -205,6 +206,16 @@ pub fn ramdisk_spec(
     spec
 }
 
+/// How many times slower than the phone's the guest's clock runs while iOS sets itself up
+/// (QEMU's `VPHONE_CLOCK_DIV`). iOS ends what takes longer than its own limits: its data migration
+/// panics the kernel over a plugin that hangs, and its GPU driver resets the GPU after ten
+/// seconds. On a Snapdragon 870 the emulated CPUs passed both. With the clock slowed every limit
+/// is that much longer, and iOS does less periodic work for the time it gets. Only for the small
+/// devices, as faster ones were set up without; a normal start always runs in real time.
+fn setup_clock_div(cfg: &VmConfig) -> u32 {
+    if cfg.ram_on_storage { 4 } else { 1 }
+}
+
 /// The first boot: the normal launcher's arguments. The GPU stays attached either way; without
 /// `display` it draws nowhere (QEMU's `REIMS_VGPU_WINDOW=0`).
 pub fn first_boot_spec(
@@ -226,6 +237,9 @@ pub fn first_boot_spec(
         })
         .collect();
     let mut spec = finish_spec(launch.args, env, run, paths, true);
+    // Why a guest's GPU work failed is said at this level and nowhere else.
+    spec.env.push(("REIMS_VGPU_LOG".into(), "warn".into()));
+    spec.env.push(("VPHONE_CLOCK_DIV".into(), setup_clock_div(cfg).to_string()));
     spec.hint_vcpus = if cfg.performance_hints { cfg.vcpus } else { 0 };
     spec
 }
@@ -794,6 +808,11 @@ impl Supervisor {
         };
         let json = serde_json::to_vec_pretty(&spec).map_err(|e| e.to_string())?;
         fs::write(spec_path(&self.paths), json).map_err(|e| e.to_string())?;
+        // Kept for a look at what the last boot said, and out of the way of what reads this one's:
+        // an old panic is not this boot's.
+        for name in ["serial", "stderr"] {
+            let _ = fs::rename(run.join(format!("{name}.log")), run.join(format!("{name}.previous.log")));
+        }
         self.process.start(&spec_path(&self.paths), run)?;
 
         // The pid is written just before QEMU starts, so one that is already gone died at startup.
@@ -983,6 +1002,12 @@ mod tests {
             spec.env.iter().find(|(k, _)| k == "REIMS_VGPU_WINDOW").map(|(_, v)| v.as_str()),
             Some("0")
         );
+        let clock = |cfg: &VmConfig| {
+            let spec = first_boot_spec(&b, cfg, &paths(), &dir.join(".runs-boot"), false);
+            spec.env.iter().find(|(k, _)| k == "VPHONE_CLOCK_DIV").map(|(_, v)| v.clone())
+        };
+        assert_eq!(clock(&VmConfig { ram_on_storage: false, ..cfg() }).as_deref(), Some("1"));
+        assert_eq!(clock(&VmConfig { ram_on_storage: true, ..cfg() }).as_deref(), Some("4"));
     }
 
     #[test]

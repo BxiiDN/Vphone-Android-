@@ -38,6 +38,16 @@ pub const PHASES: [(&str, &str); 6] = [
 /// What every load line starts with.
 pub const LOAD_MARK: &str = "[load] ";
 pub const SAMPLE_EVERY: Duration = Duration::from_secs(30);
+/// Asking costs the guest the CPU its setup needs: on a Snapdragon 870 the agent's answers took
+/// half of one of its four CPUs. So the next question waits this many times as long as the last
+/// answer took, and no longer than [`REST_MOST`].
+const REST: u32 = 8;
+const REST_MOST: Duration = Duration::from_secs(300);
+
+/// How long to leave the guest alone after an answer that took `took`, normally `least`.
+pub fn rest_after(took: Duration, least: Duration) -> Duration {
+    (took * REST).clamp(least, REST_MOST.max(least))
+}
 const TOP: usize = 5;
 const RPC: Duration = Duration::from_secs(60);
 
@@ -182,6 +192,7 @@ impl<'a> Monitor<'a> {
         let mut userspace = false;
         let mut last_line = Instant::now();
         let mut last_top: Option<(Instant, CpuTimes)> = None;
+        let mut every = SAMPLE_EVERY;
         while !self.stop.load(Ordering::SeqCst) && !self.host.cancelled() {
             std::thread::sleep(Duration::from_secs(1));
             if !userspace && self.host.guest_userspace_seen() {
@@ -191,10 +202,10 @@ impl<'a> Monitor<'a> {
                     phase(self.host, "launchd");
                 }
             }
-            if last_line.elapsed() < SAMPLE_EVERY || !self.host.vm_alive() {
+            if last_line.elapsed() < every || !self.host.vm_alive() {
                 continue;
             }
-            last_line = Instant::now();
+            let asked = Instant::now();
             let mut parts = vec![format!("t+{}s", started.elapsed().as_secs())];
             let agent = *self.agent_up.lock().unwrap();
             if agent {
@@ -220,6 +231,8 @@ impl<'a> Monitor<'a> {
                 parts.push(vcpus);
             }
             self.host.log(&format!("{LOAD_MARK}{}", parts.join(" | ")));
+            every = rest_after(asked.elapsed(), SAMPLE_EVERY);
+            last_line = Instant::now();
         }
     }
 }
@@ -230,6 +243,14 @@ mod tests {
 
     fn times(rows: &[(i64, &str, f64)]) -> CpuTimes {
         rows.iter().map(|(pid, name, cpu)| ((*pid, (*name).to_owned()), *cpu)).collect()
+    }
+
+    #[test]
+    fn a_slow_guest_is_asked_less_often() {
+        let s = Duration::from_secs;
+        assert_eq!(rest_after(Duration::from_millis(300), SAMPLE_EVERY), SAMPLE_EVERY);
+        assert_eq!(rest_after(s(20), SAMPLE_EVERY), s(160));
+        assert_eq!(rest_after(s(150), s(10)), REST_MOST);
     }
 
     #[test]

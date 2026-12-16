@@ -858,13 +858,22 @@ fn first_boot_flow(params: &FirstBoot, monitor: &firstboot::Monitor) -> Result<(
     firstboot::phase(host, "migration");
     // The trimmed profile waits for the migration: launchd only honours it at a job's next load,
     // so it would not shorten this boot, and no migration has been run with it in place.
+    // The preferences below, already now: what reads them at its start reads them at the next one,
+    // and a migration too slow for iOS's own limits is started again with them in place.
+    let rpc = |method: &str, p: serde_json::Value| host.vphoned_rpc(method, p, Duration::from_secs(60));
+    host.log(&crate::prefs::apply_to_vm(&rpc, params.vm, [true, true]).1);
     // Asked every 10 s: the answer is a few preference reads in the guest, and each one not asked
-    // is up to that long of a finished migration waited on.
-    while !guest::data_migration_done(host) {
+    // is up to that long of a finished migration waited on. Less often where answers are slow.
+    loop {
+        let asked = Instant::now();
+        if guest::data_migration_done(host) {
+            break;
+        }
+        let rest = firstboot::rest_after(asked.elapsed(), Duration::from_secs(10)).min(Duration::from_secs(60));
         if !host.vm_alive() {
             bail!("QEMU exited during the first boot; see {}\n{}", host.serial_log().display(), host.diagnostics());
         }
-        cancellable_sleep(host, Duration::from_secs(10))?;
+        cancellable_sleep(host, rest)?;
     }
     firstboot::phase(host, "setup");
     guest::skip_setup(host)?;
@@ -878,7 +887,6 @@ fn first_boot_flow(params: &FirstBoot, monitor: &firstboot::Monitor) -> Result<(
     firstboot::phase(host, "finish");
     // The preferences that spare the emulated CPUs (`prefs`), as a new VM's settings have them.
     // Never fails the boot: what was not set is said, and set after the first unlock in the app.
-    let rpc = |method: &str, p: serde_json::Value| host.vphoned_rpc(method, p, Duration::from_secs(60));
     host.log(&crate::prefs::apply_to_vm(&rpc, params.vm, [true, true]).1);
     guest::auto_lock_never(host)?;
     if params.scale == 3 {

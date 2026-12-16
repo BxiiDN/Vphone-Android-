@@ -36,9 +36,10 @@ pub fn skip_setup(host: &dyn Host) -> Result<Value> {
     rpc(host, "setup.skip", json!({"force": true}))
 }
 
-/// Up to 40 tries, 15 s apart, as `unlock_vm` does; false if it never unlocks.
+/// Up to 120 tries, 15 s apart (`unlock_vm` makes 40; a slow phone's guest is still starting
+/// SpringBoard then); false if it never unlocks.
 pub fn unlock(host: &dyn Host) -> bool {
-    for _ in 0..40 {
+    for _ in 0..120 {
         if host.cancelled() {
             return false;
         }

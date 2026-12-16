@@ -1,5 +1,17 @@
 # Catatan perubahan
 
+## 0.8.5
+
+- **Jam iOS berjalan 4 kali lebih lambat selama penyiapan** di perangkat 8 GB (`VPHONE_CLOCK_DIV`). Di Pad 6
+  migrasi data iOS melewati batas waktunya sendiri, lalu iOS berhenti dengan
+  `datamigrator plugin SpringBoard.migrator hang`. Semua batas waktu iOS kini ikut lebih panjang. Setelah
+  penyiapan selesai, jam kembali normal.
+- Bila migrasi tetap kehabisan waktu, iOS dijalankan lagi sendiri untuk melanjutkannya, paling banyak 4 kali.
+- *Kernel panic* dikenali langsung beserta kalimat penyebabnya, tidak lagi menunggu 15 menit.
+- Pesan mesin GPU masuk ke log langkah (`[gpu]`), termasuk akhir pesan dari boot sebelumnya.
+- Agen guest ditanya lebih jarang bila jawabannya lambat; di Pad 6 pertanyaan itu memakan setengah CPU iOS.
+- Pengaturan tampilan ringan dan batas peluncuran aplikasi dipasang sejak agen menjawab, bukan di akhir.
+
 ## 0.8.4
 
 - **GPU memakai RAM guest di kernel 4.19** (Xiaomi Pad 6). Boot pertama berhenti saat iOS mengirim gambar

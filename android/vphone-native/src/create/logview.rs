@@ -55,7 +55,7 @@ pub const FILTER_ERRORS: i32 = 4;
 
 /// Who wrote a line, and the line without the mark the step log gave it.
 pub fn split_source(line: &str) -> (u8, &str) {
-    if let Some(body) = ["[guest] ", "[vm] ", "[qemu] "].iter().find_map(|p| line.strip_prefix(p)) {
+    if let Some(body) = ["[guest] ", "[vm] ", "[qemu] ", "[gpu] "].iter().find_map(|p| line.strip_prefix(p)) {
         (SRC_GUEST, body)
     } else if let Some(body) = ["[usb] ", "[mux] "].iter().find_map(|p| line.strip_prefix(p)) {
         (SRC_USB, body)
